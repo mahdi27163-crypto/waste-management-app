@@ -107,6 +107,19 @@ tbody tr:last-child td { border-bottom: none; }
 tfoot tr { background: #f8fafc; font-weight: 800; }
 tfoot td { border-top: 2px solid #cbd5e1; color: #0f172a; }
 
+/* Master data management tables */
+#master .master-list-card{border:1px solid var(--border);border-radius:12px;padding:14px;background:#fff;min-width:0}
+#master .master-list-card h3{margin:0 0 10px;font-size:15px}
+#master .master-add-row{margin:0 0 12px;align-items:center}
+#master .master-add-row input{min-width:90px;flex:1}
+#master .master-add-row button{white-space:nowrap}
+#master .master-table-wrap{box-shadow:none;border-radius:9px}
+#master .master-table-wrap table{min-width:360px;width:100%;font-size:12px}
+#master .master-table-wrap th,#master .master-table-wrap td{padding:8px 7px}
+#master .master-table-wrap input{min-width:75px;padding:7px 8px;font-size:12px}
+#master .master-table-wrap button{margin:2px}
+@media(max-width:700px){#master .grid{grid-template-columns:1fr!important}#master .master-add-row{flex-direction:row}#master .master-add-row button{width:auto}}
+
 /* ============ LOGIN ============ */
 #authGate { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, #0f172a, #1e3a8a); display: flex; align-items: center; justify-content: center; padding: 20px; }
 #authGate .auth-card { width: min(420px, 100%); background: white; border-radius: 20px; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); animation: fadeInUp 0.5s ease; }
@@ -1025,31 +1038,36 @@ html body #dashboardManagement .dashboard-chart-title p{color:#24477e!important}
 <section id="master" class="panel">
   <div class="card">
     <h2>مدیریت اطلاعات پایه</h2>
-    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
-      <div style="border:1px solid var(--border);padding:16px;border-radius:12px">
-        <h3 style="margin-top:0">پرسنل</h3>
-        <div class="actions" style="margin-top:0"><input id="newCode" placeholder="کد"><input id="newName" placeholder="نام"><button id="btn-add-person" type="button">افزودن</button></div>
-        <div id="list-people" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"></div>
+    <div class="notice" style="margin-bottom:14px">برای تغییر هر ردیف، گزینه «ویرایش» را بزنید. افزودن، ویرایش و حذف ابتدا در برنامه اعمال می‌شود؛ در پایان حتماً «ذخیره تغییرات» را بزنید تا در شیت MasterData ثبت شود.</div>
+    <div class="actions" style="margin-top:0;align-items:center">
+      <button class="success" id="saveMasterChangesBtn" type="button">ذخیره تغییرات اطلاعات پایه</button>
+      <span id="masterSaveStatus" style="font-size:12px;color:var(--text-muted)">اطلاعات پایه بارگذاری شده است.</span>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px">
+      <div class="master-list-card">
+        <h3>پرسنل</h3>
+        <div class="actions master-add-row"><input id="newCode" placeholder="کد پرسنلی"><input id="newName" placeholder="نام و نام خانوادگی"><button id="btn-add-person" type="button">افزودن</button></div>
+        <div class="table-wrap master-table-wrap"><table><thead><tr><th>ردیف</th><th>کد پرسنلی</th><th>نام و نام خانوادگی</th><th>عملیات</th></tr></thead><tbody id="list-people"></tbody></table></div>
       </div>
-      <div style="border:1px solid var(--border);padding:16px;border-radius:12px">
-        <h3 style="margin-top:0">ایستگاه‌ها</h3>
-        <div class="actions" style="margin-top:0"><input id="new-stations" placeholder="نام"><button id="btn-add-stations" type="button">افزودن</button></div>
-        <div id="list-stations" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div class="master-list-card">
+        <h3>ایستگاه‌ها</h3>
+        <div class="actions master-add-row"><input id="new-stations" placeholder="نام ایستگاه"><button id="btn-add-stations" type="button">افزودن</button></div>
+        <div class="table-wrap master-table-wrap"><table><thead><tr><th>ردیف</th><th>نام ایستگاه</th><th>عملیات</th></tr></thead><tbody id="list-stations"></tbody></table></div>
       </div>
-      <div style="border:1px solid var(--border);padding:16px;border-radius:12px">
-        <h3 style="margin-top:0">قطعات</h3>
-        <div class="actions" style="margin-top:0"><input id="new-parts" placeholder="نام"><button id="btn-add-parts" type="button">افزودن</button></div>
-        <div id="list-parts" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div class="master-list-card">
+        <h3>قطعات</h3>
+        <div class="actions master-add-row"><input id="new-parts" placeholder="نام قطعه"><button id="btn-add-parts" type="button">افزودن</button></div>
+        <div class="table-wrap master-table-wrap"><table><thead><tr><th>ردیف</th><th>نام قطعه</th><th>عملیات</th></tr></thead><tbody id="list-parts"></tbody></table></div>
       </div>
-      <div style="border:1px solid var(--border);padding:16px;border-radius:12px">
-        <h3 style="margin-top:0">محصولات</h3>
-        <div class="actions" style="margin-top:0"><input id="new-products" placeholder="نام"><button id="btn-add-products" type="button">افزودن</button></div>
-        <div id="list-products" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div class="master-list-card">
+        <h3>محصولات</h3>
+        <div class="actions master-add-row"><input id="new-products" placeholder="نام محصول"><button id="btn-add-products" type="button">افزودن</button></div>
+        <div class="table-wrap master-table-wrap"><table><thead><tr><th>ردیف</th><th>نام محصول</th><th>عملیات</th></tr></thead><tbody id="list-products"></tbody></table></div>
       </div>
-      <div style="border:1px solid var(--border);padding:16px;border-radius:12px">
-        <h3 style="margin-top:0">علت‌ها</h3>
-        <div class="actions" style="margin-top:0"><input id="new-causes" placeholder="نام"><button id="btn-add-causes" type="button">افزودن</button></div>
-        <div id="list-causes" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div class="master-list-card">
+        <h3>علت‌های ضایعات</h3>
+        <div class="actions master-add-row"><input id="new-causes" placeholder="نام علت ضایعات"><button id="btn-add-causes" type="button">افزودن</button></div>
+        <div class="table-wrap master-table-wrap"><table><thead><tr><th>ردیف</th><th>نام علت ضایعات</th><th>عملیات</th></tr></thead><tbody id="list-causes"></tbody></table></div>
       </div>
     </div>
   </div>
@@ -1745,29 +1763,87 @@ function renderReports() {
   renderReportBarChart('operatorWasteChart',operatorEntries.map(function(e){return [(e.code?e.code+' - ':'')+(e.name||'بدون نام'),e.weight];}),10);
 }
 
+var masterEditState = { key: null, index: -1 };
+var masterServerSnapshot = null;
+function cloneMasterData_(value){return JSON.parse(JSON.stringify(value||{}));}
+function markMasterDirty_(){
+  var status=document.getElementById('masterSaveStatus');
+  if(status) status.textContent='تغییرات ذخیره‌نشده وجود دارد.';
+  saveDB();
+}
+function masterEmptyRow_(cols){return '<tr><td colspan="'+cols+'" style="color:var(--text-muted)">موردی ثبت نشده است.</td></tr>';}
 function renderMasterLists() {
-  document.getElementById("list-people").innerHTML = db.master.people.map(function(p, i) { return '<span style="background:#e0f2fe;padding:4px 10px;border-radius:6px;font-size:12px;display:inline-flex;align-items:center;gap:5px">' + esc(p.code) + ' - ' + esc(p.name) + ' <button type="button" onclick="removeMasterItem(\'people\', ' + i + ')" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:16px;padding:0">×</button></span>'; }).join("");
-  ["stations","parts","products","causes"].forEach(function(k) {
-    document.getElementById("list-" + k).innerHTML = db.master[k].map(function(v, i) { return '<span style="background:#e0f2fe;padding:4px 10px;border-radius:6px;font-size:12px;display:inline-flex;align-items:center;gap:5px">' + esc(v) + ' <button type="button" onclick="removeMasterItem(\'' + k + '\', ' + i + ')" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:16px;padding:0">×</button></span>'; }).join("");
+  var peopleBody=document.getElementById('list-people');
+  if(peopleBody){
+    peopleBody.innerHTML=(db.master.people||[]).map(function(p,i){
+      var editing=masterEditState.key==='people'&&masterEditState.index===i;
+      if(editing) return '<tr><td>'+fmt(i+1)+'</td><td><input id="master-edit-code" value="'+esc(p.code)+'"></td><td><input id="master-edit-name" value="'+esc(p.name)+'"></td><td><button class="success small" type="button" onclick="applyMasterEdit(\'people\','+i+')">اعمال</button><button class="secondary small" type="button" onclick="cancelMasterEdit()">انصراف</button></td></tr>';
+      return '<tr><td>'+fmt(i+1)+'</td><td>'+esc(p.code)+'</td><td>'+esc(p.name)+'</td><td><button class="secondary small" type="button" onclick="editMasterItem(\'people\','+i+')">ویرایش</button><button class="danger small" type="button" onclick="removeMasterItem(\'people\','+i+')">حذف</button></td></tr>';
+    }).join('')||masterEmptyRow_(4);
+  }
+  ['stations','parts','products','causes'].forEach(function(k){
+    var body=document.getElementById('list-'+k); if(!body)return;
+    body.innerHTML=(db.master[k]||[]).map(function(v,i){
+      var editing=masterEditState.key===k&&masterEditState.index===i;
+      if(editing) return '<tr><td>'+fmt(i+1)+'</td><td><input id="master-edit-value" value="'+esc(v)+'"></td><td><button class="success small" type="button" onclick="applyMasterEdit(\''+k+'\','+i+')">اعمال</button><button class="secondary small" type="button" onclick="cancelMasterEdit()">انصراف</button></td></tr>';
+      return '<tr><td>'+fmt(i+1)+'</td><td>'+esc(v)+'</td><td><button class="secondary small" type="button" onclick="editMasterItem(\''+k+'\','+i+')">ویرایش</button><button class="danger small" type="button" onclick="removeMasterItem(\''+k+'\','+i+')">حذف</button></td></tr>';
+    }).join('')||masterEmptyRow_(3);
   });
 }
-
+function editMasterItem(key,index){masterEditState={key:key,index:index};renderMasterLists();}
+function cancelMasterEdit(){masterEditState={key:null,index:-1};renderMasterLists();}
+function applyMasterEdit(key,index){
+  if(key==='people'){
+    var code=String(document.getElementById('master-edit-code').value||'').trim();
+    var name=String(document.getElementById('master-edit-name').value||'').trim();
+    if(!code||!name){alert('کد و نام پرسنل الزامی است.');return;}
+    if((db.master.people||[]).some(function(p,i){return i!==index&&String(p.code).trim().toLowerCase()===code.toLowerCase();})){alert('این کد پرسنلی قبلاً ثبت شده است.');return;}
+    db.master.people[index]={code:code,name:name};
+  }else{
+    var value=String(document.getElementById('master-edit-value').value||'').replace(/\s+/g,' ').trim();
+    if(!value){alert('عنوان نمی‌تواند خالی باشد.');return;}
+    if((db.master[key]||[]).some(function(v,i){return i!==index&&String(v).trim().toLowerCase()===value.toLowerCase();})){alert('این مورد قبلاً ثبت شده است.');return;}
+    db.master[key][index]=value;
+  }
+  masterEditState={key:null,index:-1};markMasterDirty_();renderMasterLists();renderSelects();renderReasons();renderEntryHistory();renderRecords();
+}
 function addMasterItem(key) {
-  var input = document.getElementById("new-" + key); var val = input.value.trim();
-  if (!val) return;
-  if (db.master[key].indexOf(val) >= 0) { alert("این مورد از قبل وجود دارد."); return; }
-  db.master[key].push(val); input.value = ""; saveDB(); saveMasterDataToServer().catch(function(e){alert('ذخیره اطلاعات پایه در سرور انجام نشد: '+e.message);}); renderMasterLists(); renderSelects(); renderReasons(); renderEntryHistory(); renderRecords();
+  var input=document.getElementById('new-'+key);var val=String(input.value||'').replace(/\s+/g,' ').trim();
+  if(!val)return;
+  if((db.master[key]||[]).some(function(x){return String(x).trim().toLowerCase()===val.toLowerCase();})){alert('این مورد از قبل وجود دارد.');return;}
+  db.master[key].push(val);input.value='';markMasterDirty_();renderMasterLists();renderSelects();renderReasons();renderEntryHistory();renderRecords();
 }
-
 function addPersonItem() {
-  var codeEl = document.getElementById("newCode"); var nameEl = document.getElementById("newName");
-  var code = codeEl.value.trim(); var name = nameEl.value.trim();
-  if (!code || !name) { alert("کد و نام را وارد کنید."); return; }
-  if (db.master.people.some(function(p){return String(p.code).trim().toLowerCase() === code.toLowerCase();})) { alert("این کد قبلاً ثبت شده است."); return; }
-  db.master.people.push({ code: code, name: name }); codeEl.value = ""; nameEl.value = ""; saveDB(); saveMasterDataToServer().catch(function(e){alert('ذخیره اطلاعات پایه در سرور انجام نشد: '+e.message);}); renderMasterLists(); renderSelects(); renderReasons();
+  var codeEl=document.getElementById('newCode'),nameEl=document.getElementById('newName');
+  var code=String(codeEl.value||'').trim(),name=String(nameEl.value||'').trim();
+  if(!code||!name){alert('کد و نام را وارد کنید.');return;}
+  if((db.master.people||[]).some(function(p){return String(p.code).trim().toLowerCase()===code.toLowerCase();})){alert('این کد قبلاً ثبت شده است.');return;}
+  db.master.people.push({code:code,name:name});codeEl.value='';nameEl.value='';markMasterDirty_();renderMasterLists();renderSelects();renderReasons();
 }
-
-function removeMasterItem(key, index) { if (confirm("این مورد حذف شود؟")) { db.master[key].splice(index, 1); saveDB(); saveMasterDataToServer().catch(function(e){alert('ذخیره اطلاعات پایه در سرور انجام نشد: '+e.message);}); renderMasterLists(); renderSelects(); renderReasons(); renderEntryHistory(); renderRecords(); } }
+function removeMasterItem(key,index){
+  var label=key==='people'?((db.master.people[index]||{}).name||'پرسنل'):String(db.master[key][index]||'');
+  if(!confirm('آیا «'+label+'» حذف شود؟ تغییر پس از زدن دکمه ذخیره در سرور ثبت می‌شود.'))return;
+  db.master[key].splice(index,1);masterEditState={key:null,index:-1};markMasterDirty_();renderMasterLists();renderSelects();renderReasons();renderEntryHistory();renderRecords();
+}
+function saveMasterChanges(){
+  if(!auth||auth.role!=='admin'){alert('ویرایش اطلاعات پایه فقط برای مدیر سامانه مجاز است.');return;}
+  if(!navigator.onLine){alert('برای ذخیره اطلاعات پایه باید اتصال اینترنت برقرار باشد.');return;}
+  var btn=document.getElementById('saveMasterChangesBtn'),status=document.getElementById('masterSaveStatus');
+  if(btn){btn.disabled=true;btn.textContent='در حال ذخیره...';}
+  apiCall('saveMasterData',{master:db.master}).then(function(result){
+    if(result&&result.master)db.master=result.master;
+    masterServerSnapshot=cloneMasterData_(db.master);saveDB();
+    if(status)status.textContent='اطلاعات پایه با موفقیت در Google Sheets ذخیره شد.';
+    renderMasterLists();renderSelects();renderReasons();renderEntryHistory();renderRecords();
+    alert('اطلاعات پایه با موفقیت ذخیره شد.');
+  }).catch(function(err){
+    if(masterServerSnapshot){db.master=cloneMasterData_(masterServerSnapshot);saveDB();}
+    renderMasterLists();renderSelects();renderReasons();renderEntryHistory();renderRecords();
+    if(status)status.textContent='ذخیره انجام نشد؛ اطلاعات قبلی بازیابی شد.';
+    alert('ذخیره اطلاعات پایه انجام نشد: '+(err&&err.message?err.message:'خطای نامشخص')+'\n\nاگر علت ضایعاتی وزن غیرصفر داشته باشد، حذف یا تغییر نام آن مجاز نیست.');
+  }).finally(function(){if(btn){btn.disabled=false;btn.textContent='ذخیره تغییرات اطلاعات پایه';}});
+}
+document.getElementById('saveMasterChangesBtn').addEventListener('click',saveMasterChanges);
 
 document.getElementById("btn-add-person").addEventListener("click", addPersonItem);
 ["stations","parts","products","causes"].forEach(function(k){ document.getElementById("btn-add-" + k).addEventListener("click", function(){ addMasterItem(k); }); });
@@ -1792,7 +1868,7 @@ document.querySelectorAll(".tab").forEach(function(b) {
 ["reportFrom","reportTo","reportProduct","reportStation"].forEach(function(id){ document.getElementById(id).addEventListener("input", renderReports); });
 
 // ============ تقویم شمسی ============
-var jalaliFmt = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", month: "numeric", day: "numeric" });
+var jalaliFmt = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC" });
 function jalaliParts(g) { var a = jalaliFmt.formatToParts(g), o = {}; a.forEach(function(x) { if (x.type === "year" || x.type === "month" || x.type === "day") o[x.type] = Number(x.value); }); return o; }
 function latinDigits(v) { return String(v).replace(/[۰-۹]/g, function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);}).replace(/[٠-٩]/g, function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}); }
 function toJalaliText(iso) {
@@ -1803,7 +1879,9 @@ function toJalaliText(iso) {
   if(m && Number(m[1])>=1200 && Number(m[1])<=1600) return String(Number(m[1]))+"/"+String(Number(m[2])).padStart(2,"0")+"/"+String(Number(m[3])).padStart(2,"0");
   var parts = raw.split("-").map(Number);
   if(parts.length!==3 || !parts.every(Number.isFinite)) return raw.replace(/-/g,"/");
-  var p = jalaliParts(new Date(parts[0], parts[1] - 1, parts[2], 12));
+  // Date-only ISO values are calendar dates, not local timestamps. Parse at
+  // UTC noon so browser timezone cannot move the displayed day.
+  var p = jalaliParts(new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12)));
   return p.year + "/" + String(p.month).padStart(2, "0") + "/" + String(p.day).padStart(2, "0");
 }
 function jalaliToISO(value) {
@@ -1994,12 +2072,13 @@ function loadMasterDataFromServer(){
       var clean=data.master;
       ['people','stations','parts','products','causes'].forEach(function(k){if(!Array.isArray(clean[k]))clean[k]=[];});
       db.master=clean;
+      masterServerSnapshot=cloneMasterData_(db.master);
       localStorage.setItem(MASTER_KEY,JSON.stringify(db.master));
       renderSelects();renderReasons();renderMasterLists();
       return true;
     }
     // First initialization only: publish the already configured admin master lists.
-    if(auth.role==='admin') return apiCall('saveMasterData',{master:db.master}).then(function(){return true;});
+    if(auth.role==='admin') return apiCall('saveMasterData',{master:db.master}).then(function(){masterServerSnapshot=cloneMasterData_(db.master);return true;});
     return false;
   });
 }
@@ -2366,16 +2445,27 @@ function permanentlyDeleteArchivedRecord(owner,id,archiveRow){
 
 function restoreDeletedRecord(owner,id,archiveRow){
   if(!confirm('این رکورد بازیابی شود؟'))return;
-  apiCall('restoreDeletedRecord',{owner:owner,id:id,archiveRow:archiveRow}).then(function(){
+  apiCall('restoreDeletedRecord',{owner:owner,id:id,archiveRow:archiveRow}).then(function(restoreResult){
+    if(!restoreResult || !restoreResult.restored) throw new Error('سرور بازیابی رکورد را تأیید نکرد.');
     return apiCall('listRecords',{}).then(function(data){
       if(!data || !Array.isArray(data.records))throw new Error('داده معتبر نیست.');
-      var incoming=data.records; var current=db.records||[]; var byKey={};
+      var key=String(owner)+'|'+String(id);
+      var incoming=data.records;
+      var restored=incoming.find(function(r){return String(r.owner||owner)+'|'+String(r.id)===key;});
+      if(!restored) throw new Error('رکورد بازیابی شد، اما در فهرست سوابق سرور دریافت نشد؛ برای جلوگیری از نمایش تاریخ قدیمی، حافظه محلی تغییر نکرد.');
+      // The server's canonical ISO date is authoritative; discard any stale
+      // browser-cache copy of this record instead of merging it back.
+      if(restoreResult.restoredDateISO) restored.date=restoreResult.restoredDateISO;
+      var byKey={};
       incoming.forEach(function(r){byKey[String(r.owner||owner)+'|'+String(r.id)]=r;});
-      current.forEach(function(r){var key=String(r.owner||auth.username)+'|'+String(r.id); if(!Object.prototype.hasOwnProperty.call(byKey,key))byKey[key]=r;});
-      suppressQueue=true; db.records=Object.keys(byKey).map(function(k){return byKey[k];}); localStorage.setItem(DB_KEY,JSON.stringify({records: db.records}));
-      knownRecords={}; db.records.forEach(function(r){knownRecords[String(r.owner||auth.username)+'|'+String(r.id)]=JSON.stringify(r);}); renderRecords(); renderEntryHistory(); return loadDeletedRecords();
+      suppressQueue=true;
+      db.records=Object.keys(byKey).map(function(k){return byKey[k];});
+      localStorage.setItem(DB_KEY,JSON.stringify({records:db.records}));
+      knownRecords={};
+      db.records.forEach(function(r){knownRecords[String(r.owner||auth.username)+'|'+String(r.id)]=JSON.stringify(r);});
+      renderRecords(); renderEntryHistory(); return loadDeletedRecords();
     });
-  }).then(function(){ alert('بازیابی شد.'); }).catch(function(e){ alert('خطا: '+e.message); }).finally(function(){suppressQueue=false;});
+  }).then(function(){ alert('بازیابی شد. تاریخ رکورد از تاریخ اصلی ذخیره‌شده در سرور بارگذاری شد.'); }).catch(function(e){ alert('خطا: '+e.message); }).finally(function(){suppressQueue=false;});
 }
 
 
