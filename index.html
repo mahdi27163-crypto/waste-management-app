@@ -2442,13 +2442,17 @@ function syncNow(silent){
 }
 
 function logout(){
-  // This button closes the Android app only; it is deliberately not a logout.
-  // Keep the offline session, saved credentials, biometric setting and sync queue intact.
-  if (window.WasteApp && typeof window.WasteApp.closeApp === 'function') {
-    window.WasteApp.closeApp();
-  } else {
-    alert('برای بستن برنامه از دکمه بازگشت گوشی یا بستن پنجره استفاده کنید.');
-  }
+  // Return to the login screen without deleting the saved offline session,
+  // password verifier, biometric enrollment, local records or sync queue.
+  auth = null;
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('authGate').style.display = 'flex';
+  var pass = document.getElementById('loginPass');
+  if (pass) pass.value = '';
+  var status = document.getElementById('authStatus');
+  if (status) status.textContent = 'از حساب کاربری خارج شدید. برای ورود دوباره اطلاعات خود را وارد کنید.';
+  var user = document.getElementById('loginUser');
+  if (user) user.focus();
 }
 
 function loadDeletedRecords(){
@@ -2958,4 +2962,53 @@ button.success{background:linear-gradient(120deg,#087eb2,#079caa)}
 #authGate[style*="display: none"]{display:none!important}
 /* Keep the embedded factory-photo background while allowing the login overlay to hide after sign-in. */
 #authGate[style*="display: none"]{display:none!important}
+
+/* v40: right-side page navigation, direct logout-to-login, and tables fitted to their cards. */
+@media(min-width:901px){
+  body #mainApp{display:block;position:relative;width:auto!important;max-width:none!important;margin:22px 270px 34px 22px!important;padding:0!important}
+  body #mainApp>nav.tabs{
+    position:fixed!important;top:132px!important;right:18px!important;left:auto!important;bottom:18px!important;
+    width:230px!important;max-width:230px!important;height:auto!important;max-height:calc(100vh - 150px)!important;
+    display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;
+    overflow-y:auto!important;overflow-x:hidden!important;z-index:1001!important
+  }
+  body header{padding-right:285px!important;padding-left:28px!important;text-align:right!important}
+}
+@media(max-width:900px){
+  body #mainApp{width:calc(100% - 20px)!important;max-width:none!important;margin:12px 10px 24px!important;padding:0!important}
+  body #mainApp>nav.tabs{
+    position:sticky!important;top:4px!important;right:auto!important;left:auto!important;bottom:auto!important;
+    width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    z-index:1001!important
+  }
+  body header{padding:20px 15px!important;text-align:center!important}
+}
+/* Records and report tables: fit the available card width; wrap cell text instead of requiring horizontal dragging. */
+body #mainApp .table-wrap,
+body #mainApp .table-responsive,
+body #mainApp .table-container{
+  width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:visible!important;
+  box-sizing:border-box!important
+}
+body #mainApp .table-wrap table,
+body #mainApp .table-responsive table,
+body #mainApp .table-container table{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  table-layout:fixed!important;border-collapse:collapse!important
+}
+body #mainApp .table-wrap th,body #mainApp .table-wrap td,
+body #mainApp .table-responsive th,body #mainApp .table-responsive td,
+body #mainApp .table-container th,body #mainApp .table-container td{
+  min-width:0!important;max-width:none!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+  padding:6px 4px!important;font-size:clamp(8px,.72vw,11px)!important;line-height:1.35!important
+}
+@media(max-width:700px){
+  body #mainApp .table-wrap th,body #mainApp .table-wrap td,
+  body #mainApp .table-responsive th,body #mainApp .table-responsive td,
+  body #mainApp .table-container th,body #mainApp .table-container td{
+    padding:5px 2px!important;font-size:9px!important
+  }
+}
 </style>
