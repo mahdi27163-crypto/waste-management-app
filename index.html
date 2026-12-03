@@ -2745,6 +2745,105 @@ loadLoginUsers();
   });
 })();
 </script>
+
+<style id="factory-industrial-sidebar-redesign">
+/* Factory-inspired visual refresh: presentation only; existing app logic and data flow remain untouched. */
+:root{
+ --primary:#0b8fc5;--primary-light:#38bdf8;--primary-dark:#075985;
+ --bg-gradient:linear-gradient(135deg,#dceaf2 0%,#e8f1f5 100%);
+ --card-bg:rgba(255,255,255,.88);--border:rgba(203,221,232,.82);
+ --text-main:#102b3f;--text-muted:#587184;--radius:18px;
+}
+html{min-height:100%;background:#dceaf2}
+body{
+ position:relative;min-height:100vh;
+ background:linear-gradient(115deg,rgba(7,28,48,.70),rgba(8,66,94,.48)),
+ url("https://d31u1w5651ly23.cloudfront.net/articulos/articulos-1641201.jpg") center center/cover fixed no-repeat;
+ background-color:#dceaf2;color:#102b3f;
+}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(135deg,rgba(4,24,44,.20),rgba(0,125,170,.10))}
+header{
+ text-align:right;padding:24px 285px 24px 28px;
+ background:linear-gradient(110deg,rgba(7,29,53,.94),rgba(5,105,145,.88));
+ border:0;border-bottom:1px solid rgba(255,255,255,.22);
+ box-shadow:0 12px 35px rgba(0,0,0,.18);backdrop-filter:blur(14px)
+}
+header h1{font-size:23px;letter-spacing:-.3px}
+header p{color:#d7eef8}
+.wrap#mainApp{
+ width:auto;max-width:none;margin:22px 270px 34px 22px;padding:0;
+}
+#mainApp>.notice{
+ border:1px solid rgba(255,255,255,.4)!important;
+ background:rgba(231,247,252,.88)!important;border-radius:15px;
+ box-shadow:0 8px 25px rgba(3,25,45,.12);backdrop-filter:blur(12px)
+}
+.tabs{
+ position:fixed;z-index:1001;top:132px;right:18px;bottom:18px;
+ width:230px;max-height:calc(100vh - 150px);overflow-y:auto;
+ display:flex;flex-direction:column;align-items:stretch;gap:8px;
+ padding:18px 12px;border-radius:22px;
+ background:linear-gradient(165deg,rgba(8,34,65,.96),rgba(4,89,126,.94));
+ border:1px solid rgba(255,255,255,.18);
+ box-shadow:0 18px 45px rgba(0,0,0,.28);backdrop-filter:blur(18px)
+}
+.tabs:before{content:"سامانه ثبت و کنترل ضایعات";display:block;color:#fff;
+ font-size:15px;font-weight:800;text-align:center;padding:8px 5px 16px;
+ margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,.18)}
+.tab{
+ width:100%;justify-content:flex-start;text-align:right;padding:13px 15px;
+ border:1px solid transparent;border-radius:12px;color:#d9edf7;
+ background:transparent;font-size:13px;font-weight:700;transition:.2s
+}
+.tab:hover{background:rgba(255,255,255,.12);color:#fff;transform:translateX(-2px)}
+.tab.active{background:linear-gradient(110deg,#168fc1,#12a8ba);color:#fff;
+ box-shadow:0 7px 18px rgba(0,0,0,.18);border-color:rgba(255,255,255,.18)}
+.card,.dashboard-shell{
+ background:rgba(255,255,255,.90);border:1px solid rgba(255,255,255,.58);
+ border-radius:20px;box-shadow:0 14px 36px rgba(3,24,43,.16);
+ backdrop-filter:blur(16px)
+}
+.card{padding:24px}
+h2{color:#12334a}
+input,select,textarea,.date-display{
+ background:rgba(255,255,255,.94);border-color:#c5d8e3;border-radius:12px
+}
+.stat,.reason{background:rgba(241,249,252,.90);border-color:#c9dce6}
+.table-wrap{border-color:#c6d9e3;background:rgba(255,255,255,.96)}
+th{background:#eaf4f8;color:#24465b}
+#authGate{
+ background:linear-gradient(115deg,rgba(4,24,45,.76),rgba(3,72,102,.58)),
+ url("https://www.automotrix.com.ar/adm/enviosMasivos/Plantillas/NEWSLETTER/2015/2015-08/Cachan.jpg") center/cover no-repeat;
+ backdrop-filter:blur(2px)
+}
+#authGate .auth-card{
+ background:rgba(255,255,255,.91);border:1px solid rgba(255,255,255,.65);
+ border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.34);
+ backdrop-filter:blur(18px)
+}
+#authGate h2{color:#123b58}
+#authGate .auth-card>p{color:#587184}
+button.success{background:linear-gradient(120deg,#087eb2,#079caa)}
+@media(max-width:900px){
+ header{padding:20px 18px;text-align:center}
+ .wrap#mainApp{margin:14px 14px 24px;width:auto}
+ .tabs{
+  position:sticky;top:6px;right:auto;bottom:auto;width:auto;max-height:none;
+  flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+  margin:12px 14px;padding:8px;border-radius:15px
+ }
+ .tabs:before{display:none}
+ .tab{width:auto;min-width:max-content;justify-content:center;padding:10px 13px}
+}
+@media(max-width:560px){
+ header h1{font-size:19px}
+ .card{padding:16px;border-radius:16px}
+ .tabs{margin:8px 10px}
+ .tab{font-size:12px;padding:9px 11px}
+}
+</style>
+
 </body></html>
 <style id="v39-pdf-station-grid-layout">
 @media print{
