@@ -3061,4 +3061,38 @@ body #mainApp .table-container td button{
     min-width:68px!important;padding:5px 4px!important;font-size:9px!important
   }
 }
+
+
+/* v41: final unified layout, centered controls and responsive two-line tables */
+html,body{min-width:320px!important}
+body{background-attachment:fixed!important}
+@media(min-width:901px){
+  body #mainApp.wrap{display:grid!important;direction:rtl!important;grid-template-columns:220px minmax(0,1fr)!important;grid-template-areas:"nav notice" "nav panel"!important;column-gap:16px!important;row-gap:12px!important;width:calc(100% - 32px)!important;max-width:1760px!important;margin:14px auto 28px!important;padding:0!important;box-sizing:border-box!important;align-items:start!important}
+  body #mainApp>nav.tabs{grid-area:nav!important;position:sticky!important;top:12px!important;width:220px!important;max-width:220px!important;min-width:0!important;max-height:calc(100vh - 24px)!important;margin:0!important}
+  body #mainApp>.notice,body #mainApp>.panel{min-width:0!important;width:100%!important;margin:0!important}
+  body #mainApp>.notice{grid-area:notice!important}body #mainApp>.panel{grid-area:panel!important}
+}
+@media(max-width:900px){
+  body #mainApp.wrap{display:flex!important;flex-direction:column!important;width:calc(100% - 16px)!important;max-width:none!important;margin:8px auto 20px!important;gap:10px!important}
+  body #mainApp>nav.tabs{position:sticky!important;top:4px!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important}
+  body #mainApp>.notice,body #mainApp>.panel{width:100%!important;min-width:0!important}
+}
+body #mainApp>.panel.active{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+body #mainApp>.panel>.card,body #mainApp>.panel .card{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+body #mainApp table,body #mainApp th,body #mainApp td,body #mainApp .table-wrap,body #mainApp .table-wrap table{text-align:center!important}
+body #mainApp th,body #mainApp td{vertical-align:middle!important}
+body #mainApp input:not([type=checkbox]):not([type=radio]),body #mainApp select,body #mainApp textarea,body #mainApp .date-display{text-align:center!important;text-align-last:center!important}
+body #mainApp .field label,body #mainApp .card>h2{text-align:center!important}
+body #mainApp .table-wrap,body #mainApp .table-responsive,body #mainApp .table-container{display:block!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:visible!important;box-sizing:border-box!important}
+body #mainApp .table-wrap table,body #mainApp .table-responsive table,body #mainApp .table-container table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+body #mainApp .table-wrap th,body #mainApp .table-wrap td,body #mainApp .table-responsive th,body #mainApp .table-responsive td,body #mainApp .table-container th,body #mainApp .table-container td{min-width:0!important;max-width:none!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:normal!important;text-align:center!important;vertical-align:middle!important;padding:6px 3px!important;font-size:10px!important;line-height:1.35!important}
+body #mainApp .table-wrap td,body #mainApp .table-responsive td,body #mainApp .table-container td{display:table-cell!important}
+body #mainApp .table-wrap td button,body #mainApp .table-responsive td button,body #mainApp .table-container td button{display:inline-block!important;max-width:100%!important;white-space:normal!important;padding:3px 4px!important;margin:1px!important;font-size:9px!important;line-height:1.25!important}
+body #mainApp .table-wrap td.text-left{text-align:center!important}
+@media(max-width:700px){
+ body #mainApp .table-wrap th,body #mainApp .table-wrap td,body #mainApp .table-responsive th,body #mainApp .table-responsive td,body #mainApp .table-container th,body #mainApp .table-container td{padding:4px 2px!important;font-size:8px!important;line-height:1.25!important}
+ body #mainApp .table-wrap td button,body #mainApp .table-responsive td button,body #mainApp .table-container td button{font-size:8px!important;padding:2px!important}
+}
+body #dashboardManagement table,body #dashboardManagement th,body #dashboardManagement td{text-align:center!important;vertical-align:middle!important}
+
 </style>
