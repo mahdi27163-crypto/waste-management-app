@@ -845,6 +845,53 @@ html body #dashboardManagement .dashboard-chart-title p{color:#24477e!important}
 <meta name="apple-mobile-web-app-title" content="ثبت ضایعات">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+<style id="reference-matched-factory-layout-v2">
+:root{--rf-blue:#075a9c;--rf-navy:#062f60;--rf-text:#102d4c;--rf-border:#d7e2ec}
+html,body{min-height:100%;font-family:Tahoma,Arial,sans-serif;color:var(--rf-text)}
+body{background:linear-gradient(90deg,rgba(2,25,48,.20),rgba(4,36,65,.08),rgba(2,25,48,.20)),url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2200&q=88") center/cover fixed no-repeat!important}
+body>header{min-height:145px!important;padding:25px 7% 25px 300px!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:right!important;color:#fff!important;border:0!important;border-radius:0 0 24px 24px!important;background:linear-gradient(100deg,rgba(4,36,76,.96),rgba(5,91,157,.88)),url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2200&q=88") center/cover!important;box-shadow:0 8px 25px #08284955!important}
+body>header h1{font-size:clamp(23px,2.2vw,34px)!important;font-weight:900!important;color:#fff!important}
+body>header p{color:#e7f4ff!important;font-weight:700}
+#mainApp.wrap{display:grid!important;grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"user nav" "content nav";gap:14px 18px;width:min(1580px,calc(100% - 44px))!important;max-width:none!important;margin:15px auto 30px!important;padding:0!important;align-items:start}
+#mainApp>.notice{grid-area:user;display:flex;align-items:center;gap:12px;margin:0!important;padding:10px 15px!important;min-height:58px;background:rgba(248,252,255,.94)!important;color:#173b61!important;border:1px solid #fff!important;border-radius:14px!important;box-shadow:0 5px 18px #092b4a22!important;backdrop-filter:blur(12px)}
+#mainApp>.tabs{grid-area:nav;position:sticky!important;top:14px!important;width:260px!important;max-height:calc(100vh - 28px);overflow:auto;display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important;padding:15px 12px!important;border:1px solid #ffffff66!important;border-radius:21px!important;background:linear-gradient(165deg,rgba(4,37,77,.98),rgba(5,83,137,.97))!important;box-shadow:0 12px 30px #001c3d55!important;backdrop-filter:blur(14px)}
+#mainApp>.tabs:before{content:"سامانه ثبت و کنترل ضایعات";display:block;color:white;text-align:center;font-size:17px;font-weight:900;padding:9px 3px 17px;margin-bottom:7px;border-bottom:1px solid #ffffff30}
+#mainApp>.tabs .tab{width:100%!important;min-height:48px;display:flex!important;align-items:center;justify-content:flex-start!important;gap:11px;padding:10px 13px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#eaf5ff!important;font-weight:800!important;text-align:right!important;white-space:nowrap}
+#mainApp>.tabs .tab:before{content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#82c9f3;box-shadow:0 0 0 5px #ffffff18}
+#mainApp>.tabs .tab.active{background:linear-gradient(100deg,#087bc4,#119bd0)!important;color:#fff!important;border-color:#ffffff30!important;box-shadow:0 5px 14px #001c3d44}
+#mainApp>.tabs .tab:hover{background:#ffffff18!important}
+#mainApp>.panel{grid-area:content;min-width:0;width:100%;margin:0!important}
+#mainApp>.panel>.card,#mainApp>.panel .card{background:rgba(255,255,255,.97)!important;border:1px solid #ffffff!important;border-radius:18px!important;padding:22px!important;box-shadow:0 9px 28px #0423442b!important;backdrop-filter:blur(12px)}
+#mainApp>.panel>.card>h2{margin:-22px -22px 20px!important;padding:18px 22px!important;min-height:65px;color:#fff!important;font-size:19px!important;font-weight:900!important;border-radius:17px 17px 0 0!important;background:linear-gradient(105deg,#073b78,#086ab0 58%,#07548d)!important}
+#mainApp .field label{font-size:12px!important;font-weight:800!important;color:#294a69!important}
+#mainApp input:not([type=checkbox]):not([type=radio]),#mainApp select,#mainApp textarea,#mainApp .date-display{min-height:43px!important;padding:9px 12px!important;border:1px solid #d5e0eb!important;border-radius:10px!important;background:#fff!important;color:#102b4c!important;box-shadow:inset 0 1px 2px #0e304608!important;font-size:13px!important}
+#mainApp input:focus,#mainApp select:focus,#mainApp textarea:focus{border-color:#2188ca!important;box-shadow:0 0 0 3px #2188ca20!important}
+#mainApp .grid{gap:13px!important}
+#mainApp .reasons{gap:10px!important}
+#mainApp .stat{border:1px solid #dce7ef!important;border-radius:13px!important;background:linear-gradient(145deg,#f8fbfd,#edf5fa)!important}
+#mainApp .stat strong{color:#0a4f89!important}
+#mainApp button{border-radius:10px!important;font-weight:800!important}
+#mainApp button.success{background:linear-gradient(110deg,#0877c4,#0860a6)!important;color:white!important}
+#mainApp button.secondary{background:#f8fbfe!important;color:#16456e!important;border:1px solid #d4e0ea!important}
+#mainApp .table-wrap{border:1px solid #d5e1eb!important;border-radius:13px!important;box-shadow:0 4px 14px #0c2e4c12!important}
+#mainApp th{background:#e8f1f8!important;color:#153f67!important;border-color:#d4e1eb!important}
+#mainApp td{border-color:#e1e9f0!important}
+#authGate{position:fixed!important;inset:0!important;z-index:9999!important;display:block!important;overflow:auto;padding:0!important;background:linear-gradient(90deg,#041b3338,#07244018,#0419313d),url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2200&q=88") center/cover no-repeat!important}
+#authGate:before{content:"شرکت رادیاتورسازی ایران     |     سامانه ثبت ضایعات";position:absolute;top:20px;left:2%;right:2%;height:125px;display:flex;align-items:center;justify-content:center;padding:18px 30px;border:1px solid #ffffffaa;border-radius:27px;background:linear-gradient(100deg,#04254ef5,#075b9beF);color:#fff;font-size:clamp(20px,2.1vw,33px);font-weight:900;text-align:center;box-shadow:0 8px 25px #001b3d55}
+#authGate:after{content:"مدیریت سامانه\A\A＋  ثبت ضایعات\A\A▤  سوابق ثبت\A\A▥  گزارش‌گیری\A\A♟  مدیریت کاربران\A\A▦  اطلاعات پایه\A\A⚙  تنظیمات";white-space:pre-line;position:absolute;top:23%;right:2%;width:22%;min-width:215px;padding:20px;border:1px solid #ffffffc9;border-radius:20px;background:#f8fcfff0;color:#103b65;font-size:clamp(14px,1.3vw,19px);font-weight:900;line-height:2.15;text-align:right;box-shadow:0 14px 35px #00193344;backdrop-filter:blur(14px)}
+#authGate .auth-card{position:absolute!important;left:6%!important;right:auto!important;top:23%!important;transform:none!important;width:min(470px,42vw)!important;max-height:72vh;overflow:auto;padding:26px 30px!important;border:1px solid #ffffffd9!important;border-radius:22px!important;background:#f7fafff2!important;box-shadow:0 15px 40px #00193355!important;backdrop-filter:blur(15px)}
+#authGate .auth-card:before{content:"ورود به سامانه";display:block;text-align:center;margin:-26px -30px 22px;padding:17px;color:#fff;font-size:21px;font-weight:900;background:linear-gradient(100deg,#073d7b,#086ab4);border-radius:21px 21px 0 0}
+#authGate h2{display:none!important}
+#authGate p{color:#365875!important;font-weight:600}
+#authGate .field label{display:block;color:#163f67;font-weight:800;margin-bottom:5px}
+#authGate select,#authGate input:not([type=checkbox]){min-height:48px!important;border:1px solid #c8d8e7!important;border-radius:12px!important;background:#fff!important;color:#102d4b!important;font-size:15px!important}
+#authGate #loginBtn{min-height:52px!important;border-radius:13px!important;background:linear-gradient(100deg,#0877c4,#0757a1)!important;font-size:17px!important;box-shadow:0 6px 15px #054a8540!important}
+@media(max-width:900px){body{background-attachment:scroll!important}body>header{min-height:105px!important;padding:18px!important;text-align:center!important;align-items:center!important}#mainApp.wrap{display:flex!important;flex-direction:column!important;width:calc(100% - 20px)!important;margin:10px auto 24px!important;gap:10px!important}#mainApp>.notice{width:100%;flex-wrap:wrap}#mainApp>.tabs{position:sticky!important;top:4px!important;width:100%!important;max-height:none!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;padding:8px!important;border-radius:13px!important;z-index:1000}#mainApp>.tabs:before{display:none!important}#mainApp>.tabs .tab{width:auto!important;min-width:max-content!important;min-height:42px;padding:8px 12px!important}#mainApp>.panel{width:100%!important}#authGate:before{top:9px;left:9px;right:9px;height:78px;font-size:17px;padding:10px}#authGate:after{display:none}#authGate .auth-card{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:min(470px,calc(100% - 24px))!important;max-height:none;margin:105px auto 18px!important;padding:22px!important}#authGate .auth-card:before{margin:-22px -22px 18px}}
+@media(max-width:600px){#mainApp>.panel>.card,#mainApp>.panel .card{padding:15px!important}#mainApp>.panel>.card>h2{margin:-15px -15px 16px!important;padding:14px 15px!important;font-size:16px!important}#mainApp .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#authGate .auth-card{margin-top:100px!important}}
+@media(max-width:390px){#mainApp .grid{grid-template-columns:1fr!important}}
+</style>
+
 </head>
 <body>
 
