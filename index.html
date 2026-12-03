@@ -2953,4 +2953,7 @@ button.success{background:linear-gradient(120deg,#087eb2,#079caa)}
  #authGate{padding:14px!important;background-attachment:scroll!important}
  #authGate .auth-card{width:min(420px,100%)!important;padding:22px!important;max-height:calc(100dvh - 28px)!important}
 }
+
+/* Let the authenticated app hide the login gate; avoid the !important overlay trapping users after sign-in. */
+#authGate[style*="display: none"]{display:none!important}
 </style>
