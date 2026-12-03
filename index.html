@@ -1251,7 +1251,7 @@ function verifyOfflineCredential(username,password){
 
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function num(v) { var s = String(v == null ? "" : v).replace(/[۰-۹]/g, function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);}).replace(/[٠-٩]/g, function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/,/g, "."); var n = Number(s); return Number.isFinite(n) && n > 0 ? n : 0; }
-function fmt(n) { return Number(n || 0).toLocaleString("fa-IR", { maximumFractionDigits: 2 }); }
+function fmt(n) { return Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
 function total(r) { return (r.weights || []).reduce(function(a,b){return a + num(b);}, 0); }
 
 // Canonical cause key: Persian/Arabic Yeh and Kaf, spacing and legacy SETUP aliases
