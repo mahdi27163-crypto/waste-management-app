@@ -2984,7 +2984,7 @@ button.success{background:linear-gradient(120deg,#087eb2,#079caa)}
   }
   body header{padding:20px 15px!important;text-align:center!important}
 }
-/* Records and report tables: fit the available card width; wrap cell text instead of requiring horizontal dragging. */
+/* Records and report tables: stay inside the card; keep each cell on one line and truncate overflow cleanly. */
 body #mainApp .table-wrap,
 body #mainApp .table-responsive,
 body #mainApp .table-container{
@@ -3000,15 +3000,22 @@ body #mainApp .table-container table{
 body #mainApp .table-wrap th,body #mainApp .table-wrap td,
 body #mainApp .table-responsive th,body #mainApp .table-responsive td,
 body #mainApp .table-container th,body #mainApp .table-container td{
-  min-width:0!important;max-width:none!important;white-space:normal!important;
-  overflow-wrap:anywhere!important;word-break:normal!important;
-  padding:6px 4px!important;font-size:clamp(8px,.72vw,11px)!important;line-height:1.35!important
+  min-width:0!important;max-width:0!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  overflow-wrap:normal!important;word-break:keep-all!important;
+  padding:6px 3px!important;font-size:clamp(8px,.68vw,10px)!important;line-height:1.2!important
+}
+body #mainApp .table-wrap th,body #mainApp .table-responsive th,body #mainApp .table-container th{
+  font-size:clamp(8px,.66vw,10px)!important;font-weight:800!important
+}
+body #mainApp .table-wrap td button,body #mainApp .table-responsive td button,body #mainApp .table-container td button{
+  max-width:100%!important;padding:4px 3px!important;font-size:9px!important;white-space:nowrap!important
 }
 @media(max-width:700px){
   body #mainApp .table-wrap th,body #mainApp .table-wrap td,
   body #mainApp .table-responsive th,body #mainApp .table-responsive td,
   body #mainApp .table-container th,body #mainApp .table-container td{
-    padding:5px 2px!important;font-size:9px!important
+    padding:4px 2px!important;font-size:8px!important
   }
 }
 </style>
