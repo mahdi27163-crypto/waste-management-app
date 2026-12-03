@@ -2984,38 +2984,81 @@ button.success{background:linear-gradient(120deg,#087eb2,#079caa)}
   }
   body header{padding:20px 15px!important;text-align:center!important}
 }
-/* Records and report tables: stay inside the card; keep each cell on one line and truncate overflow cleanly. */
+/* Stable desktop layout: reserve a real column for navigation and keep content separate. */
+@media(min-width:901px){
+  body #mainApp.wrap{
+    display:grid!important;
+    direction:rtl!important;
+    grid-template-columns:230px minmax(0,1fr)!important;
+    grid-template-areas:"nav notice" "nav panel"!important;
+    gap:14px 18px!important;
+    width:calc(100% - 36px)!important;
+    max-width:1580px!important;
+    margin:15px auto 30px!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+    align-items:start!important
+  }
+  body #mainApp>.notice{grid-area:notice!important;min-width:0!important;width:100%!important}
+  body #mainApp>nav.tabs{
+    grid-area:nav!important;
+    position:sticky!important;
+    top:14px!important;
+    right:auto!important;left:auto!important;bottom:auto!important;
+    width:230px!important;max-width:230px!important;min-width:0!important;
+    height:auto!important;max-height:calc(100vh - 28px)!important;
+    display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+    align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;
+    z-index:20!important;margin:0!important
+  }
+  body #mainApp>.panel{grid-area:panel!important;min-width:0!important;width:100%!important;margin:0!important}
+}
+@media(max-width:900px){
+  body #mainApp.wrap{
+    display:flex!important;flex-direction:column!important;
+    width:calc(100% - 20px)!important;max-width:none!important;
+    margin:10px auto 24px!important;gap:10px!important
+  }
+  body #mainApp>nav.tabs{
+    position:sticky!important;top:4px!important;
+    width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    overflow-x:auto!important;overflow-y:hidden!important;z-index:20!important
+  }
+  body #mainApp>.notice,body #mainApp>.panel{width:100%!important;min-width:0!important}
+}
+/* Wide records remain readable: horizontal scrolling is confined to the table card, never the page. */
 body #mainApp .table-wrap,
 body #mainApp .table-responsive,
 body #mainApp .table-container{
-  width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:visible!important;
-  box-sizing:border-box!important
+  display:block!important;width:100%!important;max-width:100%!important;
+  overflow-x:auto!important;overflow-y:visible!important;
+  box-sizing:border-box!important;-webkit-overflow-scrolling:touch
 }
 body #mainApp .table-wrap table,
 body #mainApp .table-responsive table,
 body #mainApp .table-container table{
-  width:100%!important;min-width:0!important;max-width:100%!important;
-  table-layout:fixed!important;border-collapse:collapse!important
+  width:max-content!important;min-width:100%!important;max-width:none!important;
+  table-layout:auto!important;border-collapse:collapse!important
 }
 body #mainApp .table-wrap th,body #mainApp .table-wrap td,
 body #mainApp .table-responsive th,body #mainApp .table-responsive td,
 body #mainApp .table-container th,body #mainApp .table-container td{
-  min-width:0!important;max-width:0!important;
-  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
-  overflow-wrap:normal!important;word-break:keep-all!important;
-  padding:6px 3px!important;font-size:clamp(8px,.68vw,10px)!important;line-height:1.2!important
+  min-width:72px!important;max-width:none!important;
+  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:normal!important;word-break:normal!important;
+  padding:7px 6px!important;font-size:10px!important;line-height:1.35!important
 }
-body #mainApp .table-wrap th,body #mainApp .table-responsive th,body #mainApp .table-container th{
-  font-size:clamp(8px,.66vw,10px)!important;font-weight:800!important
-}
-body #mainApp .table-wrap td button,body #mainApp .table-responsive td button,body #mainApp .table-container td button{
-  max-width:100%!important;padding:4px 3px!important;font-size:9px!important;white-space:nowrap!important
+body #mainApp .table-wrap td button,
+body #mainApp .table-responsive td button,
+body #mainApp .table-container td button{
+  max-width:none!important;padding:4px 6px!important;font-size:10px!important;white-space:nowrap!important
 }
 @media(max-width:700px){
   body #mainApp .table-wrap th,body #mainApp .table-wrap td,
   body #mainApp .table-responsive th,body #mainApp .table-responsive td,
   body #mainApp .table-container th,body #mainApp .table-container td{
-    padding:4px 2px!important;font-size:8px!important
+    min-width:68px!important;padding:5px 4px!important;font-size:9px!important
   }
 }
 </style>
