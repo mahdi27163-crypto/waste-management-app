@@ -1649,7 +1649,7 @@ function buildTableHead(headId, causeNames) {
   var causesHTML = names.map(function(c){return '<th class="numeric-cell cause-numeric-cell">' + esc(c) + '</th>';}).join("");
   var showOwner = !!(auth && auth.role==='admin' && headId==='recordsHead');
   head.innerHTML = '<tr>' +
-    '<th rowspan="2" class="numeric-cell">ردیف</th><th rowspan="2" class="numeric-cell">تاریخ ثبت</th><th rowspan="2" class="numeric-cell">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2" class="numeric-cell">کد دستگاه</th>' +
+    '<th rowspan="2" class="numeric-cell">ردیف</th><th rowspan="2">تاریخ ثبت</th><th rowspan="2" class="numeric-cell">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2" class="numeric-cell">کد دستگاه</th>' +
     '<th colspan="2">مشخصه محصول</th><th rowspan="2" class="numeric-cell">تعداد</th>' +
     '<th colspan="' + names.length + '" class="bg-green">علت / وزن (گرم)</th>' +
     '<th rowspan="2" class="numeric-cell total">جمع کل</th><th rowspan="2">توضیحات</th>' + (showOwner?'<th rowspan="2">ثبت‌کننده</th>':'') + '<th rowspan="2">عملیات</th></tr><tr>' +
@@ -1679,7 +1679,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
         ? '<td><button class="small secondary" onclick="editRecord(\'' + r.id + '\')">ویرایش</button> <button class="small danger" onclick="deleteRecord(\'' + r.id + '\')">حذف</button></td>'
         : '<td></td>';
       var ownerCell = (auth && auth.role==='admin' && bodyId==='recordsBody') ? '<td>' + esc(r.createdBy || r.owner || '—') + '</td>' : '';
-      return '<tr><td>' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td dir="ltr">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td>' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td>' + fmt(r.quantity) + '</td>' + causeCols + '<td class="total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
+      return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
     }).join("");
 
     if (foot) {
@@ -1690,7 +1690,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
         return '<td class="numeric-cell cause-numeric-cell">' + (s > 0 ? fmt(s) : '') + '</td>';
       }).join("");
       var ownerFoot = (auth && auth.role==='admin' && bodyId==='recordsBody') ? '<td></td>' : '';
-      foot.innerHTML = '<tr><td colspan="8">جمع کل</td><td>' + fmt(sumQty) + '</td>' + causeSums + '<td class="total">' + fmt(sumTotal) + '</td><td></td>' + ownerFoot + '<td></td></tr>';
+      foot.innerHTML = '<tr><td colspan="8">جمع کل</td><td class="numeric-cell">' + fmt(sumQty) + '</td>' + causeSums + '<td class="numeric-cell total">' + fmt(sumTotal) + '</td><td></td>' + ownerFoot + '<td></td></tr>';
     }
   }
 
