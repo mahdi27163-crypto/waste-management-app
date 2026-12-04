@@ -3184,7 +3184,7 @@ loadLoginUsers();
 // Ordinary Chrome and desktop browser layouts are intentionally unchanged.
 (function () {
   var ua = navigator.userAgent || '';
-  var isAndroidWebView = /Android/i.test(ua) && (/\\bwv\\b/i.test(ua) || /Version\\/[\\d.]+.*Chrome\\/[\\d.]+.*Mobile Safari/i.test(ua));
+  var isAndroidWebView = /Android/i.test(ua) && (/\bwv\b/i.test(ua) || /Version\/[\d.]+.*Chrome\/[\d.]+.*Mobile Safari/i.test(ua));
   if (!isAndroidWebView) return;
   document.documentElement.classList.add('android-webview');
   var style = document.createElement('style');
