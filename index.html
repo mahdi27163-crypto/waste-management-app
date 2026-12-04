@@ -3484,4 +3484,40 @@ html body #mainApp .table-wrap:has(> #entryRecordsTable),
 html body #mainApp .table-wrap:has(> #recordsTable){
   width:100%!important;max-width:100%!important;overflow-x:auto!important;
 }
+
+/* FINAL OVERRIDE: numeric columns must match the operator-code column exactly. */
+html body #mainApp #entryRecordsTable,
+html body #mainApp #recordsTable {
+  table-layout: fixed !important;
+}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(1),
+html body #mainApp #entryRecordsTable colgroup col:nth-child(3),
+html body #mainApp #entryRecordsTable colgroup col:nth-child(6),
+html body #mainApp #entryRecordsTable colgroup col:nth-child(9),
+html body #mainApp #recordsTable colgroup col:nth-child(1),
+html body #mainApp #recordsTable colgroup col:nth-child(3),
+html body #mainApp #recordsTable colgroup col:nth-child(6),
+html body #mainApp #recordsTable colgroup col:nth-child(9) {
+  width: 50px !important; min-width: 50px !important; max-width: 50px !important;
+}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(n+10):nth-child(-n+17),
+html body #mainApp #recordsTable colgroup col:nth-child(n+10):nth-child(-n+17) {
+  width: 50px !important; min-width: 50px !important; max-width: 50px !important;
+}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(18),
+html body #mainApp #recordsTable colgroup col:nth-child(18) {
+  width: 50px !important; min-width: 50px !important; max-width: 50px !important;
+}
+html body #mainApp #entryRecordsTable th.numeric-cell,
+html body #mainApp #entryRecordsTable td.numeric-cell,
+html body #mainApp #recordsTable th.numeric-cell,
+html body #mainApp #recordsTable td.numeric-cell,
+html body #mainApp #entryRecordsTable th.cause-numeric-cell,
+html body #mainApp #entryRecordsTable td.cause-numeric-cell,
+html body #mainApp #recordsTable th.cause-numeric-cell,
+html body #mainApp #recordsTable td.cause-numeric-cell {
+  width: 50px !important; min-width: 50px !important; max-width: 50px !important;
+  box-sizing: border-box !important; padding-left: 2px !important; padding-right: 2px !important;
+  text-align: center !important; white-space: normal !important; overflow-wrap: anywhere !important;
+}
 </style>
