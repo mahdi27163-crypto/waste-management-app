@@ -1056,6 +1056,12 @@ html body #recordsTable td:nth-child(8){min-width:92px!important}
   <button class="tab" data-tab="master">اطلاعات پایه</button>
   <button class="tab" data-tab="admin" id="adminTab" style="display:none">مدیریت</button>
 </nav>
+<div id="mobilePageToolbar" class="mobile-page-toolbar" aria-label="نوار صفحه">
+  <button type="button" id="mobileHomeButton" class="mobile-home-button" aria-label="بازگشت به منوی صفحات" title="منوی صفحات">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9a1.2 1.2 0 0 1-1.2 1.2h-5.1v-6.2H9.3V21H4.2A1.2 1.2 0 0 1 3 19.8z"/></svg>
+  </button>
+  <strong id="mobilePageTitle">صفحه انتخاب‌شده</strong>
+</div>
 
 <section id="entry" class="panel active">
   <div class="card">
@@ -2548,8 +2554,15 @@ function showApp(){
   document.querySelectorAll('.tabs .tab').forEach(function(tab){ tab.style.display=(tab.dataset.tab==='admin'?(auth.role==='admin'?'':'none'):(allowed.indexOf(tab.dataset.tab)>=0?'':'none')); });
   document.querySelectorAll('.panel').forEach(function(panel){ if(panel.id!=='admin' && allowed.indexOf(panel.id)<0) panel.classList.remove('active'); });
   var initialTab=['entry','records','dashboardManagement','reportBuilder','master'].find(function(id){return allowed.indexOf(id)>=0;}) || 'entry';
-  document.querySelectorAll('.tabs .tab').forEach(function(tab){if(tab.dataset.tab===initialTab)tab.classList.add('active');});
-  var initialPanel=document.getElementById(initialTab); if(initialPanel)initialPanel.classList.add('active');
+  var mobileWorkspace=window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+  if(mobileWorkspace){
+    document.querySelectorAll('.tabs .tab,.panel').forEach(function(x){x.classList.remove('active');});
+    document.getElementById('mainApp').classList.add('mobile-menu-open');
+    document.getElementById('mainApp').classList.remove('mobile-page-open');
+  }else{
+    document.querySelectorAll('.tabs .tab').forEach(function(tab){if(tab.dataset.tab===initialTab)tab.classList.add('active');});
+    var initialPanel=document.getElementById(initialTab); if(initialPanel)initialPanel.classList.add('active');
+  }
   renderAll(); updateSyncStatus();
   if(auth.role==='admin' || (auth.permissions||[]).indexOf('reports')>=0) refreshDashboardData(true);
 }
@@ -3876,6 +3889,69 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   html body #reportBuilder #customReportTable td{font-size:12px!important;padding:9px 10px!important}
 }
 </style>
+<style id="mobile-fullscreen-page-navigation">
+@media(max-width:900px){
+  body #mainApp.wrap{display:flex!important;flex-direction:column!important;gap:10px!important;width:calc(100% - 12px)!important;margin:8px 6px 16px!important;padding:0!important;max-width:none!important}
+  body #mainApp.mobile-menu-open>nav.tabs{display:flex!important;position:relative!important;top:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;max-height:none!important;overflow:visible!important;flex-direction:column!important;gap:9px!important;padding:14px!important;border-radius:18px!important}
+  body #mainApp.mobile-menu-open>nav.tabs .tab{display:flex!important;width:100%!important;min-width:0!important;min-height:54px!important;justify-content:space-between!important;padding:13px 16px!important;font-size:15px!important;white-space:normal!important}
+  body #mainApp.mobile-menu-open>.notice,body #mainApp.mobile-menu-open>.panel,body #mainApp.mobile-menu-open>.mobile-page-toolbar{display:none!important}
+  body #mainApp.mobile-page-open>nav.tabs{display:none!important}
+  body #mainApp.mobile-page-open>.notice{display:flex!important;order:1!important;flex-wrap:wrap!important;gap:6px!important;padding:7px 9px!important;margin:0!important;font-size:11px!important}
+  body #mainApp.mobile-page-open>.mobile-page-toolbar{display:flex!important;order:0!important;align-items:center!important;gap:12px!important;min-height:48px!important;padding:6px 10px!important;border-radius:13px!important;background:linear-gradient(110deg,#073b78,#087bc4)!important;color:#fff!important;box-shadow:0 4px 14px #04234430!important}
+  body #mainApp.mobile-page-open>.panel{display:block!important;order:2!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+  body #mainApp.mobile-page-open>.panel:not(.active){display:none!important}
+  body #mainApp.mobile-page-open>.mobile-page-toolbar #mobilePageTitle{font-size:15px!important;font-weight:900!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+  body #mainApp.mobile-page-open .mobile-home-button{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;padding:8px!important;border:1px solid #ffffff55!important;border-radius:10px!important;background:#ffffff20!important;color:#fff!important}
+  body #mainApp.mobile-page-open .mobile-home-button svg{width:23px!important;height:23px!important;fill:currentColor!important}
+  body #mainApp.mobile-page-open>.panel>.card{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+  body #mainApp .mobile-page-toolbar{display:none}
+}
+</style>
+<script id="mobile-fullscreen-page-navigation-script">
+(function(){
+  var app=document.getElementById('mainApp');
+  var nav=app&&app.querySelector('nav.tabs');
+  var toolbar=document.getElementById('mobilePageToolbar');
+  var title=document.getElementById('mobilePageTitle');
+  var home=document.getElementById('mobileHomeButton');
+  if(!app||!nav||!toolbar||!home)return;
+  function isMobile(){return !!(window.matchMedia&&window.matchMedia('(max-width: 900px)').matches);}
+  function showSelectedPage(tab){
+    if(!isMobile())return;
+    var panel=document.getElementById(tab.dataset.tab);
+    if(!panel)return;
+    app.classList.remove('mobile-menu-open');
+    app.classList.add('mobile-page-open');
+    title.textContent=tab.textContent.trim();
+    var notice=app.querySelector('.notice');
+    if(notice)notice.style.display='';
+  }
+  function showPageMenu(){
+    if(!isMobile())return;
+    app.classList.remove('mobile-page-open');
+    app.classList.add('mobile-menu-open');
+    app.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+    app.querySelectorAll('.tabs .tab').forEach(function(t){t.classList.remove('active');});
+    var notice=app.querySelector('.notice');
+    if(notice)notice.style.display='none';
+    window.scrollTo(0,0);
+  }
+  nav.addEventListener('click',function(e){
+    var tab=e.target.closest('.tab');
+    if(!tab||tab.style.display==='none')return;
+    window.setTimeout(function(){showSelectedPage(tab);},0);
+  });
+  home.addEventListener('click',showPageMenu);
+  var observer=new MutationObserver(function(){
+    if(app.style.display!=='none'&&isMobile()&&!app.classList.contains('mobile-page-open')&&!app.classList.contains('mobile-menu-open'))showPageMenu();
+  });
+  observer.observe(app,{attributes:true,attributeFilter:['style']});
+  window.addEventListener('resize',function(){
+    if(!isMobile()){app.classList.remove('mobile-menu-open','mobile-page-open');var notice=app.querySelector('.notice');if(notice)notice.style.display='';}
+  });
+  if(isMobile()&&app.style.display!=='none')showPageMenu();
+})();
+</script>
 <!-- Android APK final navigation override -->
 <script>
 (function(){
