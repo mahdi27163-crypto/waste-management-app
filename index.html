@@ -3818,6 +3818,64 @@ html body #mainApp #recordsTable td.cause-numeric-cell {
   text-align: center !important; white-space: normal !important; overflow-wrap: anywhere !important;
 }
 </style>
+<style id="mobile-custom-report-table-fix">
+/* Mobile: keep the management report readable and scroll it horizontally. */
+html body #reportBuilder .table-wrap:has(> #customReportTable){
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-x:contain!important;
+  touch-action:pan-x pan-y!important;
+  direction:rtl!important;
+  border:1px solid #cbd5e1!important;
+  border-radius:10px!important;
+}
+html body #reportBuilder #customReportTable{
+  display:table!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  table-layout:auto!important;
+  border-collapse:collapse!important;
+  direction:rtl!important;
+}
+html body #reportBuilder #customReportTable th,
+html body #reportBuilder #customReportTable td{
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+  min-width:72px!important;
+  width:auto!important;
+  max-width:none!important;
+  padding:9px 10px!important;
+  line-height:1.5!important;
+  vertical-align:middle!important;
+}
+html body #reportBuilder #customReportTable th:first-child,
+html body #reportBuilder #customReportTable td:first-child{
+  min-width:118px!important;
+  text-align:right!important;
+}
+html body #reportBuilder #customReportTable th.numeric-cell,
+html body #reportBuilder #customReportTable td.numeric-cell{
+  min-width:76px!important;
+  text-align:center!important;
+  direction:ltr!important;
+  font-variant-numeric:tabular-nums!important;
+}
+@media(max-width:700px){
+  html body #reportBuilder .dashboard-custom-report-card{min-width:0!important;max-width:100%!important;overflow:hidden!important;padding:10px!important}
+  html body #reportBuilder .table-wrap:has(> #customReportTable){margin-left:-2px!important;margin-right:-2px!important;width:calc(100% + 4px)!important;max-width:calc(100% + 4px)!important}
+  html body #reportBuilder #customReportTable th,
+  html body #reportBuilder #customReportTable td{font-size:12px!important;padding:9px 10px!important}
+}
+</style>
 <!-- Android APK final navigation override -->
 <script>
 (function(){
