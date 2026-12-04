@@ -1141,6 +1141,19 @@ html body #recordsTable td:nth-child(8){min-width:92px!important}
       <div class="report-chart dashboard-chart"><div class="dashboard-chart-title"><div><h3>اپراتورها</h3><p>مقایسه وزن ضایعات اپراتورها</p></div><span>گرم</span></div><div id="operatorWasteChart"></div></div>
     </div>
 
+    <div class="dashboard-table-card dashboard-custom-report-card" style="margin:18px 0">
+      <h3>گزارش‌ساز انتخابی مدیریت</h3>
+      <p class="station-cause-report-note">گزارش را بر اساس بُعد دلخواه بسازید؛ همه رکوردهای منطبق با بازه تاریخ و فیلترهای بالا در جدول و نمودار لحاظ می‌شوند.</p>
+      <div class="grid dashboard-filters" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:12px 0">
+        <div class="field"><label for="reportDimension">گزارش بر اساس</label><select id="reportDimension">
+          <option value="machine">کد دستگاه</option><option value="operator">اپراتور</option><option value="station">ایستگاه / قسمت</option><option value="product">محصول</option><option value="cause">علت ضایعات</option>
+        </select></div>
+        <div class="field"><label>مبنای محاسبه</label><select id="reportMeasure"><option value="weight">وزن ضایعات (گرم)</option><option value="quantity">تعداد ضایعات</option><option value="records">تعداد ثبت‌ها</option></select></div>
+      </div>
+      <div class="table-wrap" style="max-width:100%;overflow:auto"><table id="customReportTable"><thead id="customReportHead"></thead><tbody id="customReportBody"></tbody></table></div>
+      <div class="pareto-card"><h4 class="pareto-title" id="customReportChartTitle">نمودار پاراتو</h4><div id="customReportChart" class="pareto-chart" style="overflow-x:auto;max-width:100%"></div></div>
+    </div>
+
     <div class="dashboard-section-heading dashboard-table-heading"><div><span class="dashboard-section-icon">▥</span><div><h3>گزارش‌های تفکیکی</h3><p>جزئیات عملکرد بر اساس اپراتور، دستگاه، علت و محصول</p></div></div></div>
     <div class="dashboard-tables-grid">
       <div class="dashboard-table-card dashboard-table-span station-cause-report-card"><h3>گزارش تجمیعی ایستگاه‌ها بر اساس علت ضایعات</h3><p class="station-cause-report-note">تعداد رکوردها و مجموع وزن هر علت به گرم؛ مطابق فیلترهای انتخاب‌شده داشبورد</p><div class="pareto-card"><h4 class="pareto-title">نمودار پاراتو ضایعات به تفکیک ایستگاه</h4><div id="stationParetoChart" class="pareto-chart"></div></div><div class="table-wrap station-cause-report-wrap"><table id="stationCauseReportTable"><thead id="stationCauseReportHead"></thead><tbody id="stationCauseReportBody"></tbody></table></div></div>
@@ -1866,7 +1879,18 @@ function renderReports() {
     var code=String(r.personCode||'').trim(), name=String(r.personName||'').trim(), opKey=code+'|'+name;
     if(!operators[opKey])operators[opKey]={code:code,name:name,count:0,weight:0};
     operators[opKey].count+=1; operators[opKey].weight+=total(r);
-    var machine=String(r.machine||'').trim()||'بدون کد دستگاه';
+    var machineValue = r.machine;
+    if (machineValue == null || String(machineValue).trim() === '') {
+      machineValue = r.machineCode != null ? r.machineCode :
+        (r.machine_code != null ? r.machine_code :
+        (r.deviceCode != null ? r.deviceCode :
+        (r.device_code != null ? r.device_code :
+        (r.machineId != null ? r.machineId :
+        (r.machine_id != null ? r.machine_id :
+        (r['کد دستگاه'] != null ? r['کد دستگاه'] :
+        (r['کد‌دستگاه'] != null ? r['کد‌دستگاه'] : r['کد ماشین'])))))));
+    }
+    var machine=String(machineValue == null ? '' : machineValue).trim()||'بدون کد دستگاه';
     if(!machines[machine])machines[machine]={count:0,weight:0};
     machines[machine].count+=1; machines[machine].weight+=total(r);
     var recordCauses=Array.isArray(r.causes)?r.causes:db.master.causes;
@@ -1890,7 +1914,7 @@ function renderReports() {
   document.getElementById('machineReport').innerHTML=machineEntries.length
     ?machineEntries.map(function(e){return '<tr><td>'+esc(e[0])+'</td><td class="total">'+fmt(e[2])+'</td></tr>';}).join('')
     :'<tr><td colspan="2" style="text-align:center">داده‌ای نیست</td></tr>';
-  renderParetoChart('machineParetoChart',machineEntries.map(function(e){return [e[0],e[2]];}),14);
+  renderUnboundedPareto('machineParetoChart',machineEntries.map(function(e){return {label:e[0],value:e[2]};}),'وزن ضایعات (گرم)');
   function fill(id,items){document.getElementById(id).innerHTML=items.length?items.map(function(e){return '<tr><td>'+esc(e[0])+'</td><td class="total">'+fmt(e[1])+'</td></tr>';}).join(''):'<tr><td colspan="2" style="text-align:center">داده‌ای نیست</td></tr>';}
   var productEntries=groupSum(rows,'product').filter(function(e){return Number(e[1])>0;}).sort(function(a,b){return b[1]-a[1];});
   fill('productReport',productEntries);
@@ -1924,6 +1948,83 @@ function renderReports() {
   renderReportColumnChart('dailyWasteChart',dailyEntries,14);
   renderReportTrend('monthlyWasteChart',monthlyEntries);
   renderReportBarChart('operatorWasteChart',operatorEntries.map(function(e){return [(e.code?e.code+' - ':'')+(e.name||'بدون نام'),e.weight];}),10);
+  renderCustomReport(rows);
+}
+
+
+function reportDimensionLabel(key){
+  return ({machine:'کد دستگاه',operator:'اپراتور',station:'ایستگاه / قسمت',product:'محصول',cause:'علت ضایعات'})[key]||'گروه';
+}
+function reportMachineValue(r){
+  var v=r.machine;
+  if(v==null||String(v).trim()===''){
+    var keys=['machineCode','machine_code','deviceCode','device_code','machineId','machine_id','کد دستگاه','کد‌دستگاه','کد ماشین'];
+    for(var i=0;i<keys.length;i++){if(r[keys[i]]!=null&&String(r[keys[i]]).trim()!==''){v=r[keys[i]];break;}}
+  }
+  return String(v==null?'':v).trim()||'بدون کد دستگاه';
+}
+function reportGroupRows(rows,dimension,measure){
+  var groups={};
+  function add(key,label,weight,quantity,recordCount){
+    key=String(key==null?'':key).trim()||'بدون مقدار';
+    if(!groups[key])groups[key]={label:label||key,weight:0,quantity:0,records:0};
+    groups[key].weight+=Number(weight)||0;
+    groups[key].quantity+=Number(quantity)||0;
+    groups[key].records+=Number(recordCount)||0;
+  }
+  rows.forEach(function(r){
+    var w=total(r),q=num(r.quantity);
+    if(dimension==='cause'){
+      var names=Array.isArray(r.causes)?r.causes:(Array.isArray(db.master.causes)?db.master.causes:[]);
+      var weights=Array.isArray(r.weights)?r.weights:[];
+      names.forEach(function(c,i){var cw=num(weights[i]);if(cw>0)add(c,c,cw,q,1);});
+      return;
+    }
+    if(dimension==='machine'){var m=reportMachineValue(r);add(m,m,w,q,1);}
+    else if(dimension==='operator'){
+      var code=String(r.personCode||'').trim(),name=String(r.personName||'').trim();
+      var label=(code?code+' - ':'')+(name||'بدون نام');
+      add(code+'|'+name,label,w,q,1);
+    }else if(dimension==='station'){var st=String(r.station||'').trim()||'بدون ایستگاه';add(st,st,w,q,1);}
+    else if(dimension==='product'){var pr=String(r.product||'').trim()||'بدون محصول';add(pr,pr,w,q,1);}
+  });
+  return Object.keys(groups).map(function(k){
+    var g=groups[k],value=measure==='quantity'?g.quantity:(measure==='records'?g.records:g.weight);
+    return {key:k,label:g.label,weight:g.weight,quantity:g.quantity,records:g.records,value:value};
+  }).filter(function(g){return g.value>0;}).sort(function(a,b){return b.value-a.value||a.label.localeCompare(b.label,'fa');});
+}
+function renderUnboundedPareto(hostId,entries,measureLabel){
+  var host=document.getElementById(hostId);if(!host)return;host.style.overflowX='auto';host.style.maxWidth='100%';
+  var data=(entries||[]).filter(function(e){return e.value>0;});
+  if(!data.length){host.innerHTML='<div class="chart-empty">داده‌ای برای نمایش وجود ندارد</div>';return;}
+  var w=Math.max(900,data.length*58),left=58,right=58,top=28,plotH=250,bottom=145,h=top+plotH+bottom;
+  var plotW=w-left-right,step=plotW/data.length,barW=Math.max(2,Math.min(34,step*.58));
+  var max=data[0].value,totalValue=data.reduce(function(a,e){return a+e.value;},0),cum=0,parts=[],pts=[];
+  [0,.25,.5,.75,1].forEach(function(t){var y=top+plotH-t*plotH;parts.push('<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#d5e9e7" stroke-dasharray="4 5"/><text x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#64818b">'+esc(fmt(max*t))+'</text><text x="'+(w-right+8)+'" y="'+(y+4)+'" font-size="10" fill="#0e817d">'+Math.round(t*100)+'٪</text>');});
+  data.forEach(function(e,i){
+    var x=left+step*i+(step-barW)/2,bh=plotH*e.value/max,y=top+plotH-bh;cum+=e.value;
+    var pct=cum/totalValue*100,c=['#0f9b8e','#168fa3','#147d9b','#2563a6'][i%4];
+    parts.push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" fill="'+c+'"><title>'+esc(e.label+': '+fmt(e.value)+' '+measureLabel)+'</title></rect>');
+    parts.push('<text x="'+(x+barW/2)+'" y="'+(top+plotH+10)+'" text-anchor="start" dominant-baseline="hanging" direction="rtl" unicode-bidi="plaintext" transform="rotate(-90 '+(x+barW/2)+' '+(top+plotH+10)+')" font-size="10" font-weight="700" fill="#496779"><title>'+esc(e.label)+'</title>'+esc(e.label)+'</text>');
+    pts.push([x+barW/2,top+plotH-plotH*pct/100,pct]);
+  });
+  parts.push('<polyline points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="none" stroke="#e28a22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>');
+  pts.forEach(function(p){parts.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#fff" stroke="#d97706" stroke-width="2"><title>درصد تجمعی: '+p[2].toFixed(1)+'٪</title></circle>');});
+  host.innerHTML='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="نمودار پاراتو '+esc(measureLabel)+'">'+parts.join('')+'</svg><div class="pareto-legend"><span><i class="pareto-key" style="background:#0f9b8e"></i>'+esc(measureLabel)+'</span><span><i class="pareto-key" style="background:#e28a22"></i>درصد تجمعی</span></div>';
+}
+function renderCustomReport(rows){
+  var dimension=document.getElementById('reportDimension');
+  var measure=document.getElementById('reportMeasure');
+  var dim=dimension?dimension.value:'machine',met=measure?measure.value:'weight';
+  var measureLabel=met==='quantity'?'تعداد ضایعات (عدد)':(met==='records'?'تعداد ثبت‌ها':'وزن ضایعات (گرم)');
+  var entries=reportGroupRows(rows,dim,met);
+  var title='گزارش '+reportDimensionLabel(dim)+' بر اساس '+measureLabel;
+  var head=document.getElementById('customReportHead'),body=document.getElementById('customReportBody');
+  var chartTitle=document.getElementById('customReportChartTitle');
+  if(chartTitle)chartTitle.textContent='نمودار پاراتو '+title;
+  if(head)head.innerHTML='<tr><th>ردیف</th><th>'+esc(reportDimensionLabel(dim))+'</th><th>وزن (گرم)</th><th>تعداد ضایعات</th><th>تعداد ثبت</th><th>'+esc(measureLabel)+'</th></tr>';
+  if(body)body.innerHTML=entries.length?entries.map(function(e,i){return '<tr><td>'+fmt(i+1)+'</td><td>'+esc(e.label)+'</td><td>'+fmt(e.weight)+'</td><td>'+fmt(e.quantity)+'</td><td>'+fmt(e.records)+'</td><td class="total">'+fmt(e.value)+'</td></tr>';}).join(''):'<tr><td colspan="6" style="text-align:center">برای فیلترهای انتخاب‌شده داده‌ای وجود ندارد</td></tr>';
+  renderUnboundedPareto('customReportChart',entries,measureLabel);
 }
 
 var masterEditState = { key: null, index: -1 };
@@ -2028,7 +2129,7 @@ document.querySelectorAll(".tab").forEach(function(b) {
 });
 
 ["fromDate","toDate","filterProduct","searchText"].forEach(function(id){ document.getElementById(id).addEventListener("input", renderRecords); });
-["reportFrom","reportTo","reportProduct","reportStation"].forEach(function(id){ document.getElementById(id).addEventListener("input", renderReports); });
+["reportFrom","reportTo","reportProduct","reportStation","reportDimension","reportMeasure"].forEach(function(id){ var el=document.getElementById(id); if(el)el.addEventListener("input", renderReports); });
 
 // ============ تقویم شمسی ============
 var jalaliFmt = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC" });
