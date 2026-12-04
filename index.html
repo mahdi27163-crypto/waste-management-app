@@ -2554,7 +2554,7 @@ function showApp(){
   document.querySelectorAll('.tabs .tab').forEach(function(tab){ tab.style.display=(tab.dataset.tab==='admin'?(auth.role==='admin'?'':'none'):(allowed.indexOf(tab.dataset.tab)>=0?'':'none')); });
   document.querySelectorAll('.panel').forEach(function(panel){ if(panel.id!=='admin' && allowed.indexOf(panel.id)<0) panel.classList.remove('active'); });
   var initialTab=['entry','records','dashboardManagement','reportBuilder','master'].find(function(id){return allowed.indexOf(id)>=0;}) || 'entry';
-  var mobileWorkspace=window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+  var mobileWorkspace=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'') || !!(window.matchMedia && (window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches));
   if(mobileWorkspace){
     document.querySelectorAll('.tabs .tab,.panel').forEach(function(x){x.classList.remove('active');});
     document.getElementById('mainApp').classList.add('mobile-menu-open');
@@ -3892,7 +3892,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
 
 <!-- Unified mobile navigation: one controller and one set of styles -->
 <style id="mobile-navigation-unified-v63">
-@media (max-width: 900px) {
+@media (max-width: 900px), (pointer: coarse) {
   body { overflow-x: hidden !important; }
   body > header { display: none !important; }
 
@@ -4110,7 +4110,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   app.dataset.mobileNavUnified = '1';
 
   function isMobile() {
-    return isAndroidWebView || !!(window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
+    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'') || !!(window.matchMedia && (window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches));
   }
   function showMenu() {
     app.classList.remove('mobile-page-open');
