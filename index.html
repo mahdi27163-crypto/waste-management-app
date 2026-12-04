@@ -4240,3 +4240,109 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   });
 })();
 </script>
+
+
+<!-- Hotfix 62: keep the application root visible in both mobile navigation states -->
+<style id="mobile-navigation-visibility-hotfix-62">
+@media (max-width: 900px) {
+  html.android-webview body #mainApp.mobile-menu-open,
+  body #mainApp.mobile-menu-open {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 14px 12px !important;
+    box-sizing: border-box !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: auto !important;
+    background: #f1f5f9 !important;
+  }
+  html.android-webview body #mainApp.mobile-menu-open > nav.tabs,
+  body #mainApp.mobile-menu-open > nav.tabs {
+    display: flex !important;
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 1 auto !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    width: min(440px, 94vw) !important;
+    max-width: 440px !important;
+    max-height: calc(100dvh - 28px) !important;
+    overflow-y: auto !important;
+    margin: auto !important;
+    padding: 18px !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+  html.android-webview body #mainApp.mobile-menu-open > nav.tabs > .tab,
+  body #mainApp.mobile-menu-open > nav.tabs > .tab {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    white-space: normal !important;
+  }
+  html.android-webview body #mainApp.mobile-menu-open > .notice,
+  html.android-webview body #mainApp.mobile-menu-open > .panel,
+  html.android-webview body #mainApp.mobile-menu-open > .mobile-page-toolbar,
+  body #mainApp.mobile-menu-open > .notice,
+  body #mainApp.mobile-menu-open > .panel,
+  body #mainApp.mobile-menu-open > .mobile-page-toolbar {
+    display: none !important;
+  }
+  html.android-webview body #mainApp.mobile-page-open,
+  body #mainApp.mobile-page-open {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    overflow: auto !important;
+    background: #f1f5f9 !important;
+  }
+  html.android-webview body #mainApp.mobile-page-open > nav.tabs,
+  body #mainApp.mobile-page-open > nav.tabs { display: none !important; }
+  html.android-webview body #mainApp.mobile-page-open > .mobile-page-toolbar,
+  body #mainApp.mobile-page-open > .mobile-page-toolbar {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    min-height: 50px !important;
+    align-items: center !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10000 !important;
+  }
+  html.android-webview body #mainApp.mobile-page-open > .notice,
+  body #mainApp.mobile-page-open > .notice { display: none !important; }
+  html.android-webview body #mainApp.mobile-page-open > .panel,
+  body #mainApp.mobile-page-open > .panel {
+    display: none !important;
+    flex: 1 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  html.android-webview body #mainApp.mobile-page-open > .panel.active,
+  body #mainApp.mobile-page-open > .panel.active { display: block !important; }
+}
+</style>
