@@ -907,6 +907,89 @@ body>header p{color:#e7f4ff!important;font-weight:700}
 #entryRecordsTable th:nth-child(7),#entryRecordsTable td:nth-child(7),#recordsTable th:nth-child(7),#recordsTable td:nth-child(7),#entryRecordsTable th:nth-child(8),#entryRecordsTable td:nth-child(8),#recordsTable th:nth-child(8),#recordsTable td:nth-child(8){min-width:105px!important}
 #entryRecordsTable th.total,#entryRecordsTable td.total,#recordsTable th.total,#recordsTable td.total{width:68px!important;min-width:68px!important;max-width:68px!important}
 </style>
+
+<style id="records-numeric-columns-final-fix">
+/* Final scoped override: compact numeric columns, readable dynamic cause/weight columns. */
+html body #entryRecordsTable,
+html body #recordsTable{
+  width:max-content!important;
+  min-width:100%!important;
+  max-width:none!important;
+  table-layout:auto!important;
+}
+html body #entryRecordsTable th,
+html body #entryRecordsTable td,
+html body #recordsTable th,
+html body #recordsTable td{
+  min-width:78px!important;
+  width:auto!important;
+  max-width:none!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  padding:6px 5px!important;
+  box-sizing:border-box!important;
+}
+html body #entryRecordsTable th.numeric-cell:not(.cause-numeric-cell),
+html body #entryRecordsTable td.numeric-cell:not(.cause-numeric-cell),
+html body #recordsTable th.numeric-cell:not(.cause-numeric-cell),
+html body #recordsTable td.numeric-cell:not(.cause-numeric-cell){
+  width:50px!important;
+  min-width:50px!important;
+  max-width:50px!important;
+  padding:5px 2px!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  font-variant-numeric:tabular-nums!important;
+}
+html body #entryRecordsTable th.cause-numeric-cell,
+html body #entryRecordsTable td.cause-numeric-cell,
+html body #recordsTable th.cause-numeric-cell,
+html body #recordsTable td.cause-numeric-cell{
+  width:66px!important;
+  min-width:66px!important;
+  max-width:66px!important;
+  padding:5px 3px!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  font-variant-numeric:tabular-nums!important;
+}
+html body #entryRecordsTable th:nth-child(1),
+html body #entryRecordsTable td:nth-child(1),
+html body #recordsTable th:nth-child(1),
+html body #recordsTable td:nth-child(1){width:42px!important;min-width:42px!important;max-width:42px!important}
+html body #entryRecordsTable th:nth-child(2),
+html body #entryRecordsTable td:nth-child(2),
+html body #recordsTable th:nth-child(2),
+html body #recordsTable td:nth-child(2){width:86px!important;min-width:86px!important;max-width:86px!important}
+html body #entryRecordsTable th:nth-child(3),
+html body #entryRecordsTable td:nth-child(3),
+html body #recordsTable th:nth-child(3),
+html body #recordsTable td:nth-child(3){width:48px!important;min-width:48px!important;max-width:48px!important}
+html body #entryRecordsTable th:nth-child(4),
+html body #entryRecordsTable td:nth-child(4),
+html body #recordsTable th:nth-child(4),
+html body #recordsTable td:nth-child(4){min-width:112px!important}
+html body #entryRecordsTable th:nth-child(5),
+html body #entryRecordsTable td:nth-child(5),
+html body #recordsTable th:nth-child(5),
+html body #recordsTable td:nth-child(5){min-width:92px!important}
+html body #entryRecordsTable th:nth-child(6),
+html body #entryRecordsTable td:nth-child(6),
+html body #recordsTable th:nth-child(6),
+html body #recordsTable td:nth-child(6){width:54px!important;min-width:54px!important;max-width:54px!important}
+html body #entryRecordsTable th:nth-child(7),
+html body #entryRecordsTable td:nth-child(7),
+html body #recordsTable th:nth-child(7),
+html body #recordsTable td:nth-child(7),
+html body #entryRecordsTable th:nth-child(8),
+html body #entryRecordsTable td:nth-child(8),
+html body #recordsTable th:nth-child(8),
+html body #recordsTable td:nth-child(8){min-width:92px!important}
+</style>
 </head>
 <body>
 
@@ -1563,7 +1646,7 @@ function buildTableHead(headId, causeNames) {
   var head = document.getElementById(headId);
   if (!head) return;
   var names = Array.isArray(causeNames) ? causeNames : db.master.causes;
-  var causesHTML = names.map(function(c){return '<th class="numeric-cell">' + esc(c) + '</th>';}).join("");
+  var causesHTML = names.map(function(c){return '<th class="numeric-cell cause-numeric-cell">' + esc(c) + '</th>';}).join("");
   var showOwner = !!(auth && auth.role==='admin' && headId==='recordsHead');
   head.innerHTML = '<tr>' +
     '<th rowspan="2" class="numeric-cell">ردیف</th><th rowspan="2" class="numeric-cell">تاریخ ثبت</th><th rowspan="2" class="numeric-cell">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2" class="numeric-cell">کد دستگاه</th>' +
@@ -1590,7 +1673,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
       rCauses.forEach(function(c, idx){ var k=causeKey(c), v=num(rWeights[idx]); if(!Object.prototype.hasOwnProperty.call(weightByCause,k) || v!==0) weightByCause[k]=v; });
       var causeCols = tableCauses.map(function(c) {
         var val = num(weightByCause[causeKey(c)]);
-        return '<td class="numeric-cell">' + (val > 0 ? fmt(val) : '') + '</td>';
+        return '<td class="numeric-cell cause-numeric-cell">' + (val > 0 ? fmt(val) : '') + '</td>';
       }).join("");
       var actionsHtml = showActions
         ? '<td><button class="small secondary" onclick="editRecord(\'' + r.id + '\')">ویرایش</button> <button class="small danger" onclick="deleteRecord(\'' + r.id + '\')">حذف</button></td>'
@@ -1604,7 +1687,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
       var sumQty = records.reduce(function(s, r){return s + num(r.quantity);}, 0);
       var causeSums = tableCauses.map(function(c) {
         var s = records.reduce(function(acc, r){ var idx = (r.causes || []).findIndex(function(name){return causeKey(name)===causeKey(c);}); return acc + (idx >= 0 ? num(r.weights && r.weights[idx]) : 0); }, 0);
-        return '<td class="numeric-cell">' + (s > 0 ? fmt(s) : '') + '</td>';
+        return '<td class="numeric-cell cause-numeric-cell">' + (s > 0 ? fmt(s) : '') + '</td>';
       }).join("");
       var ownerFoot = (auth && auth.role==='admin' && bodyId==='recordsBody') ? '<td></td>' : '';
       foot.innerHTML = '<tr><td colspan="8">جمع کل</td><td>' + fmt(sumQty) + '</td>' + causeSums + '<td class="total">' + fmt(sumTotal) + '</td><td></td>' + ownerFoot + '<td></td></tr>';
