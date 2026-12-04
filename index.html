@@ -4087,6 +4087,20 @@ html body #reportBuilder #customReportTable td.numeric-cell{
 <script id="mobile-navigation-unified-v63-controller">
 (function () {
   'use strict';
+  /* Identify the packaged Android WebView independently of its layout viewport. */
+  var ua = navigator.userAgent || '';
+  var isAndroidWebView = /Android/i.test(ua) && (/(;\s*wv\)|\bwv\b)/i.test(ua) || /WasteControl/i.test(ua));
+  if (isAndroidWebView) {
+    document.documentElement.classList.add('android-webview');
+    document.body.classList.add('android-webview');
+    var viewport = document.querySelector('meta[name="viewport"]');
+    if (!viewport) {
+      viewport = document.createElement('meta');
+      viewport.name = 'viewport';
+      document.head.appendChild(viewport);
+    }
+    viewport.content = 'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover';
+  }
   var app = document.getElementById('mainApp');
   if (!app || app.dataset.mobileNavUnified === '1') return;
   var nav = app.querySelector('nav.tabs');
@@ -4096,7 +4110,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   app.dataset.mobileNavUnified = '1';
 
   function isMobile() {
-    return !!(window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
+    return isAndroidWebView || !!(window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
   }
   function showMenu() {
     app.classList.remove('mobile-page-open');
