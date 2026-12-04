@@ -892,6 +892,21 @@ body>header p{color:#e7f4ff!important;font-weight:700}
 @media(max-width:390px){#mainApp .grid{grid-template-columns:1fr!important}}
 </style>
 
+<style id="v28-readable-numeric-record-columns">
+/* Readable compact numeric columns; preserve enough room for text and cause headers. */
+#entryRecordsTable,#recordsTable{width:max-content!important;min-width:100%!important;max-width:none!important;table-layout:auto!important}
+#entryRecordsTable th,#entryRecordsTable td,#recordsTable th,#recordsTable td{min-width:0!important;max-width:none!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;padding:7px 5px!important;vertical-align:middle!important}
+#entryRecordsTable th.numeric-cell,#entryRecordsTable td.numeric-cell,#recordsTable th.numeric-cell,#recordsTable td.numeric-cell{width:72px!important;min-width:72px!important;max-width:72px!important;padding:6px 3px!important;text-align:center!important;white-space:normal!important;overflow-wrap:break-word!important}
+#entryRecordsTable th:nth-child(1),#entryRecordsTable td:nth-child(1),#recordsTable th:nth-child(1),#recordsTable td:nth-child(1){width:44px!important;min-width:44px!important;max-width:44px!important}
+#entryRecordsTable th:nth-child(2),#entryRecordsTable td:nth-child(2),#recordsTable th:nth-child(2),#recordsTable td:nth-child(2){width:88px!important;min-width:88px!important;max-width:88px!important}
+#entryRecordsTable th:nth-child(3),#entryRecordsTable td:nth-child(3),#recordsTable th:nth-child(3),#recordsTable td:nth-child(3){width:54px!important;min-width:54px!important;max-width:54px!important}
+#entryRecordsTable th:nth-child(6),#entryRecordsTable td:nth-child(6),#recordsTable th:nth-child(6),#recordsTable td:nth-child(6){width:64px!important;min-width:64px!important;max-width:64px!important}
+#entryRecordsTable th:nth-child(9),#entryRecordsTable td:nth-child(9),#recordsTable th:nth-child(9),#recordsTable td:nth-child(9){width:58px!important;min-width:58px!important;max-width:58px!important}
+#entryRecordsTable th:nth-child(4),#entryRecordsTable td:nth-child(4),#recordsTable th:nth-child(4),#recordsTable td:nth-child(4){min-width:112px!important}
+#entryRecordsTable th:nth-child(5),#entryRecordsTable td:nth-child(5),#recordsTable th:nth-child(5),#recordsTable td:nth-child(5){min-width:88px!important}
+#entryRecordsTable th:nth-child(7),#entryRecordsTable td:nth-child(7),#recordsTable th:nth-child(7),#recordsTable td:nth-child(7),#entryRecordsTable th:nth-child(8),#entryRecordsTable td:nth-child(8),#recordsTable th:nth-child(8),#recordsTable td:nth-child(8){min-width:105px!important}
+#entryRecordsTable th.total,#entryRecordsTable td.total,#recordsTable th.total,#recordsTable td.total{width:68px!important;min-width:68px!important;max-width:68px!important}
+</style>
 </head>
 <body>
 
@@ -1551,10 +1566,10 @@ function buildTableHead(headId, causeNames) {
   var causesHTML = names.map(function(c){return '<th class="numeric-cell">' + esc(c) + '</th>';}).join("");
   var showOwner = !!(auth && auth.role==='admin' && headId==='recordsHead');
   head.innerHTML = '<tr>' +
-    '<th rowspan="2">ردیف</th><th rowspan="2">تاریخ ثبت</th><th rowspan="2">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2">کد دستگاه</th>' +
-    '<th colspan="2">مشخصه محصول</th><th rowspan="2">تعداد</th>' +
+    '<th rowspan="2" class="numeric-cell">ردیف</th><th rowspan="2" class="numeric-cell">تاریخ ثبت</th><th rowspan="2" class="numeric-cell">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2" class="numeric-cell">کد دستگاه</th>' +
+    '<th colspan="2">مشخصه محصول</th><th rowspan="2" class="numeric-cell">تعداد</th>' +
     '<th colspan="' + names.length + '" class="bg-green">علت / وزن (گرم)</th>' +
-    '<th rowspan="2">جمع کل</th><th rowspan="2">توضیحات</th>' + (showOwner?'<th rowspan="2">ثبت‌کننده</th>':'') + '<th rowspan="2">عملیات</th></tr><tr>' +
+    '<th rowspan="2" class="numeric-cell total">جمع کل</th><th rowspan="2">توضیحات</th>' + (showOwner?'<th rowspan="2">ثبت‌کننده</th>':'') + '<th rowspan="2">عملیات</th></tr><tr>' +
     '<th>قطعه</th><th>محصول</th>' + causesHTML + '</tr>';
 }
 
