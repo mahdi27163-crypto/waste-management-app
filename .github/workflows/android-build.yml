@@ -3,7 +3,9 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
+      - 'index.html'
       - 'WasteControlAndroid_ReadyProject.zip'
       - '.github/workflows/android-build.yml'
 
@@ -26,19 +28,71 @@ jobs:
       - name: Extract Android project
         run: unzip -o WasteControlAndroid_ReadyProject.zip -d .
 
+      - name: Inject the current web app into Android assets
+        shell: bash
+        run: |
+          test -s index.html
+          mkdir -p AndroidApp/app/src/main/assets
+          cp index.html AndroidApp/app/src/main/assets/index.html
+          if [ -f sw.js ]; then cp sw.js AndroidApp/app/src/main/assets/sw.js; fi
+          test -s AndroidApp/app/src/main/assets/index.html
+          cmp -s index.html AndroidApp/app/src/main/assets/index.html
+
+      - name: Keep the previous installation and mark this APK as the updated app
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          gradle = Path("AndroidApp/app/build.gradle")
+          source = gradle.read_text(encoding="utf-8")
+          pattern = re.compile(r'(?m)^(\\s*applicationId\\s*(?:=\\s*)?)(["\\'])([^"\\']+)\\2')
+          match = pattern.search(source)
+          if not match:
+              raise SystemExit("applicationId was not found in AndroidApp/app/build.gradle")
+          old_id = match.group(3)
+          new_id = old_id if old_id.endswith(".updated") else old_id + ".updated"
+          source = source[:match.start(3)] + new_id + source[match.end(3):]
+          gradle.write_text(source, encoding="utf-8")
+          print(f"Android applicationId: {old_id} -> {new_id}")
+
+          manifest = Path("AndroidApp/app/src/main/AndroidManifest.xml")
+          xml = manifest.read_text(encoding="utf-8")
+          label = 'android:label="سامانه ثبت ضایعات (نسخه جدید)"'
+          app = re.search(r'<application\\b[^>]*>', xml, re.S)
+          if not app:
+              raise SystemExit("application element was not found in AndroidManifest.xml")
+          tag = app.group(0)
+          if re.search(r'android:label\\s*=', tag):
+              tag = re.sub(r'android:label\\s*=\\s*("[^"]*"|\\'[^\\']*\\')', label, tag, count=1)
+          else:
+              tag = tag[:-1] + " " + label + ">"
+          xml = xml[:app.start()] + tag + xml[app.end():]
+          manifest.write_text(xml, encoding="utf-8")
+          PY
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build debug APK
+      - name: Build APK
         working-directory: AndroidApp
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK output
+        run: |
+          test -s AndroidApp/app/build/outputs/apk/debug/app-debug.apk
+          sha256sum AndroidApp/app/build/outputs/apk/debug/app-debug.apk > AndroidApp/app/build/outputs/apk/debug/app-debug.apk.sha256
+          ls -lh AndroidApp/app/build/outputs/apk/debug/app-debug.apk*
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: WasteControl-Android-APK
-          path: AndroidApp/app/build/outputs/apk/debug/app-debug.apk
+          name: WasteControl-Android-APK-Updated
+          path: |
+            AndroidApp/app/build/outputs/apk/debug/app-debug.apk
+            AndroidApp/app/build/outputs/apk/debug/app-debug.apk.sha256
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
