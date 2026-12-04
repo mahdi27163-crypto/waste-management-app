@@ -3391,7 +3391,7 @@ header h1{
 }
 
 
-/* LAST OVERRIDE: records tables only. This follows every legacy table rule. */
+/* FINAL NUMERIC WIDTH RULE: every numeric column matches operator-code width exactly. */
 html body #mainApp .table-wrap:has(> #entryRecordsTable),
 html body #mainApp .table-wrap:has(> #recordsTable){
  display:block!important;width:100%!important;max-width:100%!important;
@@ -3408,36 +3408,40 @@ html body #mainApp #recordsTable th,html body #mainApp #recordsTable td{
  overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;
  word-break:normal!important;box-sizing:border-box!important;padding:6px 4px!important;line-height:1.35!important;
 }
-html body #mainApp #entryRecordsTable th.numeric-cell:not(.cause-numeric-cell),
-html body #mainApp #entryRecordsTable td.numeric-cell:not(.cause-numeric-cell),
-html body #mainApp #recordsTable th.numeric-cell:not(.cause-numeric-cell),
-html body #mainApp #recordsTable td.numeric-cell:not(.cause-numeric-cell){
- width:50px!important;min-width:50px!important;max-width:50px!important;text-align:center!important;
-}
+/* Operator code column is 50px; all numeric columns use the same exact width. */
+html body #mainApp #entryRecordsTable th.numeric-cell,
+html body #mainApp #entryRecordsTable td.numeric-cell,
+html body #mainApp #recordsTable th.numeric-cell,
+html body #mainApp #recordsTable td.numeric-cell,
 html body #mainApp #entryRecordsTable th.cause-numeric-cell,
 html body #mainApp #entryRecordsTable td.cause-numeric-cell,
 html body #mainApp #recordsTable th.cause-numeric-cell,
 html body #mainApp #recordsTable td.cause-numeric-cell{
  width:50px!important;min-width:50px!important;max-width:50px!important;
- white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;
+ text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;
 }
-html body #mainApp #entryRecordsTable th:nth-child(1),html body #mainApp #entryRecordsTable td:nth-child(1),
-html body #mainApp #recordsTable th:nth-child(1),html body #mainApp #recordsTable td:nth-child(1){width:50px!important;min-width:50px!important;max-width:50px!important}
-html body #mainApp #entryRecordsTable th:nth-child(2),html body #mainApp #entryRecordsTable td:nth-child(2),
-html body #mainApp #recordsTable th:nth-child(2),html body #mainApp #recordsTable td:nth-child(2){width:78px!important;min-width:78px!important;max-width:78px!important}
-html body #mainApp #entryRecordsTable th:nth-child(3),html body #mainApp #entryRecordsTable td:nth-child(3),
-html body #mainApp #recordsTable th:nth-child(3),html body #mainApp #recordsTable td:nth-child(3),
-html body #mainApp #entryRecordsTable th:nth-child(6),html body #mainApp #entryRecordsTable td:nth-child(6),
-html body #mainApp #recordsTable th:nth-child(6),html body #mainApp #recordsTable td:nth-child(6),
-html body #mainApp #entryRecordsTable th:nth-child(9),html body #mainApp #entryRecordsTable td:nth-child(9),
-html body #mainApp #recordsTable th:nth-child(9),html body #mainApp #recordsTable td:nth-child(9){width:50px!important;min-width:50px!important;max-width:50px!important}
-html body #mainApp #entryRecordsTable th:nth-child(4),html body #mainApp #entryRecordsTable td:nth-child(4),
-html body #mainApp #recordsTable th:nth-child(4),html body #mainApp #recordsTable td:nth-child(4){min-width:108px!important}
-html body #mainApp #entryRecordsTable th:nth-child(5),html body #mainApp #entryRecordsTable td:nth-child(5),
-html body #mainApp #recordsTable th:nth-child(5),html body #mainApp #recordsTable td:nth-child(5){min-width:92px!important}
-html body #mainApp #entryRecordsTable th:nth-child(7),html body #mainApp #entryRecordsTable td:nth-child(7),
-html body #mainApp #recordsTable th:nth-child(7),html body #mainApp #recordsTable td:nth-child(7),
-html body #mainApp #entryRecordsTable th:nth-child(8),html body #mainApp #entryRecordsTable td:nth-child(8),
-html body #mainApp #recordsTable th:nth-child(8),html body #mainApp #recordsTable td:nth-child(8){min-width:96px!important}
+/* Preserve non-numeric date and text columns. */
+html body #mainApp #entryRecordsTable th:nth-child(2),
+html body #mainApp #entryRecordsTable td:nth-child(2),
+html body #mainApp #recordsTable th:nth-child(2),
+html body #mainApp #recordsTable td:nth-child(2){
+ width:78px!important;min-width:78px!important;max-width:78px!important;
+}
+html body #mainApp #entryRecordsTable th:nth-child(4),
+html body #mainApp #entryRecordsTable td:nth-child(4),
+html body #mainApp #recordsTable th:nth-child(4),
+html body #mainApp #recordsTable td:nth-child(4){min-width:108px!important;width:auto!important;max-width:none!important}
+html body #mainApp #entryRecordsTable th:nth-child(5),
+html body #mainApp #entryRecordsTable td:nth-child(5),
+html body #mainApp #recordsTable th:nth-child(5),
+html body #mainApp #recordsTable td:nth-child(5){min-width:92px!important;width:auto!important;max-width:none!important}
+html body #mainApp #entryRecordsTable th:nth-child(7),
+html body #mainApp #entryRecordsTable td:nth-child(7),
+html body #mainApp #recordsTable th:nth-child(7),
+html body #mainApp #recordsTable td:nth-child(7),
+html body #mainApp #entryRecordsTable th:nth-child(8),
+html body #mainApp #entryRecordsTable td:nth-child(8),
+html body #mainApp #recordsTable th:nth-child(8),
+html body #mainApp #recordsTable td:nth-child(8){min-width:96px!important;width:auto!important;max-width:none!important}
 
 </style>
