@@ -85,6 +85,7 @@ jobs:
                       ready -> {
                           if (!"true".equals(ready)) {
                               Toast.makeText(MainActivity.this, "گزارش هنوز برای چاپ آماده نیست؛ دوباره چاپ را اجرا کنید.", Toast.LENGTH_LONG).show();
+                              webView.evaluateJavascript("if(window.__wasteV103PrintCleanup)window.__wasteV103PrintCleanup();", null);
                               return;
                           }
                           webView.postDelayed(() -> {
@@ -103,6 +104,7 @@ jobs:
                                   manager.print(jobName, webView.createPrintDocumentAdapter(jobName), attributes);
                               } catch (Exception e) {
                                   Toast.makeText(MainActivity.this, "ساخت PDF ناموفق بود: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                                  if (webView != null) webView.evaluateJavascript("if(window.__wasteV103PrintCleanup)window.__wasteV103PrintCleanup();", null);
                               }
                           }, 900);
                       });
@@ -118,7 +120,7 @@ jobs:
           back_pattern = re.compile(r"@Override public void onBackPressed\(\) \{\s*if \(webView != null && webView.canGoBack\(\)\) webView.goBack\(\);\s*else super\.onBackPressed\(\);\s*\}")
           back_replacement = """@Override public void onBackPressed() {
               if (webView != null) {
-                  webView.evaluateJavascript("(function(){if(window.__wasteV103PrintCleanup){window.__wasteV103PrintCleanup();return true;}return false;})()", result -> {
+                  webView.evaluateJavascript("(function(){return !!(window.__wasteV103PrintCleanup&&window.__wasteV103PrintCleanup());})()", result -> {
                       if (!"true".equals(result)) {
                           if (webView != null && webView.canGoBack()) webView.goBack();
                           else super.onBackPressed();
