@@ -115,7 +115,7 @@ jobs:
           if count != 1:
               raise SystemExit("Could not safely locate native print bridge in MainActivity.java")
           path.write_text(updated, encoding="utf-8")
-          back_pattern = re.compile(r"@Override public void onBackPressed\\(\\) \\{\\s*if \\(webView != null && webView.canGoBack\\(\\)\\) webView.goBack\\(\\);\\s*else super\\.onBackPressed\\(\\);\\s*\\}")
+          back_pattern = re.compile(r"@Override public void onBackPressed\(\) \{\s*if \(webView != null && webView.canGoBack\(\)\) webView.goBack\(\);\s*else super\.onBackPressed\(\);\s*\}")
           back_replacement = """@Override public void onBackPressed() {
               if (webView != null) {
                   webView.evaluateJavascript("(function(){if(window.__wasteV103PrintCleanup){window.__wasteV103PrintCleanup();return true;}return false;})()", result -> {
