@@ -81,7 +81,7 @@ jobs:
                   webView.requestLayout();
                   webView.invalidate();
                   webView.evaluateJavascript(
-                      "(function(){var r=document.getElementById('reportBuilder');var c=document.getElementById('customReportChart');var s=c&&c.querySelector('svg');var q=r&&r.getBoundingClientRect();return !!(document.body&&document.body.classList.contains('custom-report-printing')&&r&&q&&q.width>0&&q.height>0&&s);})()",
+                      "(function(){var r=document.getElementById('reportBuilder');var h=document.getElementById('wasteV103PrintHost');var t=document.getElementById('customReportTable');var b=t&&t.tBodies&&t.tBodies[0];return !!(document.body&&document.body.classList.contains('waste-v103-printing')&&r&&h&&r.parentNode===h&&t&&b&&b.rows.length>0);})()",
                       ready -> {
                           if (!"true".equals(ready)) {
                               Toast.makeText(MainActivity.this, "گزارش هنوز برای چاپ آماده نیست؛ دوباره چاپ را اجرا کنید.", Toast.LENGTH_LONG).show();
