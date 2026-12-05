@@ -28,6 +28,29 @@ jobs:
       - name: Extract Android project
         run: unzip -o WasteControlAndroid_ReadyProject.zip -d .
 
+      - name: Set native PDF printing to A4 landscape
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("AndroidApp")
+          sources = list(root.rglob("*.kt")) + list(root.rglob("*.java"))
+          pattern = re.compile(r"((?:PrintAttributes\\.)?MediaSize\\.ISO_A4)(?!\\s*\\.asLandscape\\(\\))")
+          found = []
+          for path in sources:
+              source = path.read_text(encoding="utf-8")
+              updated, count = pattern.subn(r"\\1.asLandscape()", source)
+              if count:
+                  path.write_text(updated, encoding="utf-8")
+                  found.append((path, count))
+          if not found:
+              raise SystemExit("Could not find the native A4 print media setting in AndroidApp source files.")
+          for path, count in found:
+              print(f"Set A4 landscape in {path} ({count} replacement(s))")
+          PY
+
       - name: Inject the current web app into Android assets
         shell: bash
         run: |
