@@ -115,7 +115,24 @@ jobs:
           if count != 1:
               raise SystemExit("Could not safely locate native print bridge in MainActivity.java")
           path.write_text(updated, encoding="utf-8")
-          print("Native WebView print now waits for report layout and uses A4 landscape.")
+          back_pattern = re.compile(r"@Override public void onBackPressed\\(\\) \\{\\s*if \\(webView != null && webView.canGoBack\\(\\)\\) webView.goBack\\(\\);\\s*else super\\.onBackPressed\\(\\);\\s*\\}")
+          back_replacement = """@Override public void onBackPressed() {
+              if (webView != null) {
+                  webView.evaluateJavascript("(function(){if(window.__wasteV103PrintCleanup){window.__wasteV103PrintCleanup();return true;}return false;})()", result -> {
+                      if (!"true".equals(result)) {
+                          if (webView != null && webView.canGoBack()) webView.goBack();
+                          else super.onBackPressed();
+                      }
+                  });
+              } else {
+                  super.onBackPressed();
+              }
+          }"""
+          source2, back_count = back_pattern.subn(lambda _: back_replacement, path.read_text(encoding="utf-8"), count=1)
+          if back_count != 1:
+              raise SystemExit("Could not safely patch Android back handling for print recovery.")
+          path.write_text(source2, encoding="utf-8")
+          print("Native WebView print now waits for report layout and restores the app on back/failure.")
           PY
 
       - name: Export patched Android native source
