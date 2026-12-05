@@ -3197,6 +3197,23 @@ loadLoginUsers();
 // Ordinary Chrome and desktop browser layouts are intentionally unchanged.
 (function () {
   var ua = navigator.userAgent || '';
+  /* Android WebView may report a desktop-width CSS viewport even on a phone.
+     Apply the mobile navigation stylesheet by device type, not media-query width. */
+  var mobileDevice = /Android|iPhone|iPad|iPod/i.test(ua);
+  if (mobileDevice) {
+    var mobileNavCss = document.getElementById('mobile-navigation-unified-v63');
+    if (mobileNavCss) {
+      var cssText = mobileNavCss.textContent || '';
+      var match = cssText.match(/^\\s*@media\\s*\\(max-width:\\s*900px\\)\\s*,\\s*\\(pointer:\\s*coarse\\)\\s*\\{([\\s\\S]*)\\}\\s*$/);
+      if (match) {
+        var forcedMobileStyle = document.createElement('style');
+        forcedMobileStyle.id = 'mobile-navigation-device-override';
+        forcedMobileStyle.textContent = match[1];
+        document.head.appendChild(forcedMobileStyle);
+      }
+    }
+    document.documentElement.classList.add('mobile-device');
+  }
   var isAndroidWebView = /Android/i.test(ua) && (/\bwv\b/i.test(ua) || /Version\/[\d.]+.*Chrome\/[\d.]+.*Mobile Safari/i.test(ua));
   if (!isAndroidWebView) return;
   document.documentElement.classList.add('android-webview');
