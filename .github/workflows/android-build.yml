@@ -66,7 +66,7 @@ jobs:
           import re
           path = Path("AndroidApp/app/src/main/java/ir/wastecontrol/app/MainActivity.java")
           source = path.read_text(encoding="utf-8")
-          pattern = re.compile(r"@JavascriptInterface public void printDashboardPdf\\(String title\\) \\{.*?\\n        \\}\\n    \\}\\n\\n    private class DownloadBridge", re.S)
+          pattern = re.compile(r"@JavascriptInterface public void printDashboardPdf\(String title\) \{.*?\n        \}\n    \}\n\n    private class DownloadBridge", re.S)
           replacement = '''@JavascriptInterface public void printDashboardPdf(String title) {
               runOnUiThread(() -> {
                   if (webView == null) {
