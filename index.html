@@ -5963,107 +5963,46 @@ html body.custom-report-printing #reportBuilder .pareto-card{
   body.custom-report-printing #reportBuilder *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 </style>
-<script id="waste-v91-single-node-print-controller">
-(function(){
-  'use strict';
-  function bind(){
-    var button=document.getElementById('printCustomReportBtn');
-    if(!button||button.dataset.v91Bound==='1')return;
-    button.dataset.v91Bound='1';
-    button.addEventListener('click',function(ev){
-      ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
-      var report=document.getElementById('reportBuilder');
-      var table=document.getElementById('customReportTable');
-      var tbody=table&&table.tBodies&&table.tBodies[0];
-      if(!report||!table||!tbody||!tbody.rows.length||
-         (tbody.textContent||'').indexOf('برای ساخت گزارش')>=0){
-        alert('ابتدا گزارش را با دکمه «ساخت گزارش» آماده کنید.');return;
-      }
-      var originalApp=document.getElementById('mainApp');
-      var page=report.querySelector('.report-builder-page');
-      var card=report.querySelector('.dashboard-custom-report-card');
-      if(!originalApp||!page||!card){alert('ساختار گزارش برای چاپ کامل نیست.');return;}
-      var parent=report.parentNode,next=report.nextSibling,oldAppId=originalApp.id;
-      var wrapper=document.createElement('div');
-      wrapper.id='mainApp';wrapper.className='wrap';
-      var meta=null,finished=false;
-      function cleanup(){
-        if(finished)return;finished=true;
-        try{
-          if(report.parentNode===wrapper)parent.insertBefore(report,next&&next.parentNode===parent?next:null);
-          if(wrapper.parentNode)wrapper.remove();
-          originalApp.id=oldAppId;
-          if(meta&&meta.parentNode)meta.parentNode.removeChild(meta);
-        }catch(e){}
-        document.body.classList.remove('custom-report-printing');
-        window.removeEventListener('afterprint',cleanup);
-        document.removeEventListener('visibilitychange',onVisibility);
-      }
-      function onVisibility(){
-        if(!document.hidden&&document.body.classList.contains('custom-report-printing'))setTimeout(cleanup,800);
-      }
-      try{
-        if(typeof addMeta==='function')meta=addMeta(card);
-        originalApp.id='mainAppBeforePrint';
-        document.body.appendChild(wrapper);
-        wrapper.appendChild(report); // Move the real report; do not clone duplicate IDs.
-        document.body.classList.add('custom-report-printing');
-        void wrapper.offsetHeight;void report.offsetHeight;void card.offsetHeight;
-      }catch(e){
-        cleanup();alert('آماده‌سازی چاپ ناموفق بود: '+(e.message||e));return;
-      }
-      window.addEventListener('afterprint',cleanup);
-      document.addEventListener('visibilitychange',onVisibility);
-      requestAnimationFrame(function(){requestAnimationFrame(function(){
-        try{
-          if(window.WasteApp&&typeof window.WasteApp.printDashboardPdf==='function'){
-            window.WasteApp.printDashboardPdf('گزارش مدیریت');
-          }else if(typeof window.print==='function'){window.print();}
-          else throw new Error('سرویس چاپ در این محیط در دسترس نیست.');
-        }catch(e){cleanup();alert('اجرای چاپ ناموفق بود: '+(e.message||e));return;}
-        setTimeout(cleanup,180000);
-      });});
-    },true);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
-  window.addEventListener('load',bind);
-})();
-</script>
+<!-- v91 controller removed: restore the existing v80 print flow, which matches the print CSS. -->
 
  
-<style id="waste-v91-final-menu-header">
+<style id="waste-v102-menu-userbar-and-print-restore">
 @media (max-width:900px),(pointer:coarse){
-  html body header.waste-app-header{
-    display:block!important;visibility:visible!important;
-    margin:8px 12px 4px!important;padding:12px 10px!important;
-    border:1px solid #9fc5e4!important;border-radius:12px!important;
-    background:#082b50!important;color:#fff!important;text-align:center!important;
-    box-shadow:0 5px 16px #001a3340!important;
-  }
-  html body header.waste-app-header h1{
-    display:block!important;margin:0!important;padding:0!important;
-    color:#fff!important;-webkit-text-fill-color:#fff!important;
-    font-size:18px!important;font-weight:900!important;line-height:1.5!important;
-  }
-  html body header.waste-app-header p{display:none!important}
   html body #mainApp.mobile-menu-open>.notice{
     display:flex!important;visibility:visible!important;opacity:1!important;
-    position:relative!important;order:0!important;width:100%!important;
-    min-height:52px!important;align-items:center!important;justify-content:center!important;
-    gap:10px!important;margin:0 0 8px!important;padding:7px 10px!important;
+    position:absolute!important;top:max(8px,env(safe-area-inset-top))!important;
+    bottom:auto!important;left:10px!important;right:10px!important;
+    width:auto!important;min-height:56px!important;box-sizing:border-box!important;
+    margin:0!important;padding:7px 9px!important;gap:7px!important;
+    flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;
     background:#082b50!important;color:#fff!important;border:1px solid #9fc5e4!important;
-    border-radius:12px!important;z-index:10000!important;
+    border-radius:12px!important;z-index:10001!important;
+  }
+  html body #mainApp.mobile-menu-open>.notice #whoAmI{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+    font-size:12px!important;font-weight:900!important;
+  }
+  html body #mainApp.mobile-menu-open>.notice #syncState{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    flex:0 0 auto!important;white-space:nowrap!important;
+    color:#dceeff!important;-webkit-text-fill-color:#dceeff!important;
+    font-size:10px!important;
   }
   html body #mainApp.mobile-menu-open>.notice #syncNow,
   html body #mainApp.mobile-menu-open>.notice #logoutBtn{
     display:inline-flex!important;visibility:visible!important;opacity:1!important;
-    position:static!important;min-width:105px!important;min-height:38px!important;
-    margin:0!important;padding:7px 14px!important;background:#123f6a!important;
+    position:static!important;flex:0 0 auto!important;width:auto!important;
+    min-width:76px!important;min-height:38px!important;margin:0!important;
+    padding:6px 9px!important;background:#123f6a!important;
     color:#fff!important;-webkit-text-fill-color:#fff!important;
     border:1px solid #d5e7f5!important;border-radius:9px!important;
-    font-size:13px!important;font-weight:800!important;white-space:nowrap!important;
+    font-size:11px!important;font-weight:900!important;white-space:nowrap!important;
   }
-  html body #mainApp.mobile-menu-open>.notice #whoAmI,
-  html body #mainApp.mobile-menu-open>.notice #syncState{display:none!important}
+  html body #mainApp.mobile-menu-open>nav.tabs:before{
+    content:"سامانه ثبت و کنترل ضایعات"!important;
+  }
 }
 </style>
