@@ -3193,51 +3193,7 @@ loadLoginUsers();
   });
 })();
 
-// Android APK WebView only: keep navigation as a compact right-side vertical rail.
-// Ordinary Chrome and desktop browser layouts are intentionally unchanged.
-(function () {
-  var ua = navigator.userAgent || '';
-  /* Android WebView may report a desktop-width CSS viewport even on a phone.
-     Apply the mobile navigation stylesheet by device type, not media-query width. */
-  var mobileDevice = /Android|iPhone|iPad|iPod/i.test(ua);
-  if (mobileDevice) {
-    var mobileNavCss = document.getElementById('mobile-navigation-unified-v63');
-    if (mobileNavCss) {
-      var cssText = mobileNavCss.textContent || '';
-      var match = cssText.match(/^\\s*@media\\s*\\(max-width:\\s*900px\\)\\s*,\\s*\\(pointer:\\s*coarse\\)\\s*\\{([\\s\\S]*)\\}\\s*$/);
-      if (match) {
-        var forcedMobileStyle = document.createElement('style');
-        forcedMobileStyle.id = 'mobile-navigation-device-override';
-        forcedMobileStyle.textContent = match[1];
-        document.head.appendChild(forcedMobileStyle);
-      }
-    }
-    document.documentElement.classList.add('mobile-device');
-  }
-  var isAndroidWebView = /Android/i.test(ua) && (/\bwv\b/i.test(ua) || /Version\/[\d.]+.*Chrome\/[\d.]+.*Mobile Safari/i.test(ua));
-  if (!isAndroidWebView) return;
-  document.documentElement.classList.add('android-webview');
-  var style = document.createElement('style');
-  style.id = 'android-webview-right-sidebar';
-  style.textContent = [
-    '@media (max-width: 900px) {',
-    'html.android-webview body #mainApp.wrap { display:grid!important; direction:rtl!important; grid-template-columns:minmax(104px,31vw) minmax(0,1fr)!important; grid-template-areas:"nav notice" "nav panel"!important; width:calc(100% - 12px)!important; max-width:none!important; margin:10px 6px 20px!important; padding:0!important; gap:8px!important; align-items:start!important; box-sizing:border-box!important; }',
-    'html.android-webview body #mainApp>.notice { grid-area:notice!important; width:100%!important; min-width:0!important; margin:0!important; }',
-    'html.android-webview body #mainApp>nav.tabs { grid-area:nav!important; position:sticky!important; top:8px!important; right:auto!important; left:auto!important; bottom:auto!important; width:auto!important; min-width:0!important; max-width:none!important; height:auto!important; max-height:calc(100dvh - 16px)!important; display:flex!important; flex-direction:column!important; flex-wrap:nowrap!important; align-items:stretch!important; justify-content:flex-start!important; overflow-y:auto!important; overflow-x:hidden!important; margin:0!important; padding:8px 5px!important; gap:6px!important; z-index:1001!important; }',
-    'html.android-webview body #mainApp>nav.tabs:before { display:block!important; font-size:10px!important; line-height:1.5!important; padding:5px 2px 8px!important; margin:0 0 3px!important; white-space:normal!important; }',
-    'html.android-webview body #mainApp>nav.tabs .tab { display:flex!important; width:100%!important; min-width:0!important; max-width:100%!important; min-height:38px!important; height:auto!important; justify-content:center!important; text-align:center!important; white-space:normal!important; overflow-wrap:anywhere!important; word-break:normal!important; padding:7px 4px!important; margin:0!important; font-size:10px!important; line-height:1.45!important; }',
-    'html.android-webview body #mainApp>.panel { grid-area:panel!important; width:100%!important; min-width:0!important; max-width:100%!important; margin:0!important; }',
-    'html.android-webview body>header { padding:16px 140px 16px 10px!important; text-align:right!important; }',
-    'html.android-webview body>header h1 { font-size:17px!important; }',
-    '}',
-    '@media (max-width:360px) {',
-    'html.android-webview body #mainApp.wrap { grid-template-columns:96px minmax(0,1fr)!important; gap:6px!important; width:calc(100% - 8px)!important; margin-right:4px!important; margin-left:4px!important; }',
-    'html.android-webview body #mainApp>nav.tabs .tab { font-size:9px!important; padding:6px 2px!important; }',
-    'html.android-webview body>header { padding-right:108px!important; }',
-    '}'
-  ].join('\n');
-  document.head.appendChild(style);
-})();
+// Android navigation is handled by the unified controller below.
 </script>
 
 <style id="factory-industrial-sidebar-redesign">
@@ -4107,6 +4063,21 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   /* Identify the packaged Android WebView independently of its layout viewport. */
   var ua = navigator.userAgent || '';
   var isAndroidWebView = /Android/i.test(ua) && (/(;\s*wv\)|\bwv\b)/i.test(ua) || /WasteControl/i.test(ua));
+  if (/Android|iPhone|iPad|iPod/i.test(ua)) {
+    document.documentElement.classList.add('mobile-device');
+    var mobileNavCss = document.getElementById('mobile-navigation-unified-v63');
+    if (mobileNavCss) {
+      var cssText = (mobileNavCss.textContent || '').trim();
+      var openBrace = cssText.indexOf('{');
+      var closeBrace = cssText.lastIndexOf('}');
+      if (openBrace >= 0 && closeBrace > openBrace) {
+        var forcedMobileStyle = document.createElement('style');
+        forcedMobileStyle.id = 'mobile-navigation-device-override';
+        forcedMobileStyle.textContent = cssText.slice(openBrace + 1, closeBrace);
+        document.head.appendChild(forcedMobileStyle);
+      }
+    }
+  }
   if (isAndroidWebView) {
     document.documentElement.classList.add('android-webview');
     document.body.classList.add('android-webview');
