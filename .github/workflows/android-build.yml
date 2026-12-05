@@ -19,6 +19,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Export Android native source for diagnosis
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-Native-Source-Diagnostic
+          path: AndroidApp/app/src/main/java/ir/wastecontrol/app/MainActivity.java
+          if-no-files-found: error
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
