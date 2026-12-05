@@ -1104,9 +1104,8 @@ html body #recordsTable td:nth-child(8){min-width:92px!important}
  </div>
 </div>
 
-<header>
-  <h1>شرکت پارس سهند رادیاتور</h1>
-  <p>سامانه ثبت و کنترل ضایعات</p>
+<header class="waste-app-header">
+  <h1>سامانه ثبت و کنترل ضایعات</h1>
 </header>
 
 <div class="wrap" id="mainApp" style="display:none">
@@ -4462,13 +4461,36 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'') || !!(window.matchMedia && (window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches));
   }
   function arrangeToolbarActions() {
-    /* Keep sync/logout in the menu's notice bar while the menu is visible.
-       Move them to the page toolbar only after a page has been selected. */
+    /* Menu: keep both actions visible in the navy notice bar.
+       Inner pages: move them to the persistent page toolbar. */
     var mobile = isMobile();
     var menuOpen = app.classList.contains('mobile-menu-open');
     var target = (mobile && !menuOpen) ? toolbar : notice;
     if (syncButton && syncButton.parentNode !== target) target.appendChild(syncButton);
     if (logoutButton && logoutButton.parentNode !== target) target.appendChild(logoutButton);
+    if (menuOpen) {
+      notice.style.setProperty('display','flex','important');
+      notice.style.setProperty('visibility','visible','important');
+      [syncButton,logoutButton].forEach(function(btn){
+        if(!btn)return;
+        btn.style.setProperty('display','inline-flex','important');
+        btn.style.setProperty('visibility','visible','important');
+        btn.style.setProperty('opacity','1','important');
+        btn.style.setProperty('position','static','important');
+        btn.style.setProperty('flex','0 0 auto','important');
+      });
+    } else {
+      notice.style.removeProperty('display');
+      notice.style.removeProperty('visibility');
+      [syncButton,logoutButton].forEach(function(btn){
+        if(!btn)return;
+        btn.style.removeProperty('display');
+        btn.style.removeProperty('visibility');
+        btn.style.removeProperty('opacity');
+        btn.style.removeProperty('position');
+        btn.style.removeProperty('flex');
+      });
+    }
   }
   arrangeToolbarActions();
   function showMenu() {
@@ -5941,44 +5963,55 @@ html body.custom-report-printing #reportBuilder .pareto-card{
   body.custom-report-printing #reportBuilder *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 </style>
-<script id="waste-v90-isolated-print-controller">
+<script id="waste-v91-single-node-print-controller">
 (function(){
   'use strict';
   function bind(){
-    var oldButton=document.getElementById('printCustomReportBtn');
-    if(!oldButton||oldButton.dataset.v90Bound==='1')return;
-    oldButton.dataset.v90Bound='1';
-    oldButton.addEventListener('click',function(ev){
+    var button=document.getElementById('printCustomReportBtn');
+    if(!button||button.dataset.v91Bound==='1')return;
+    button.dataset.v91Bound='1';
+    button.addEventListener('click',function(ev){
       ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
-      var source=document.getElementById('reportBuilder');
+      var report=document.getElementById('reportBuilder');
       var table=document.getElementById('customReportTable');
       var tbody=table&&table.tBodies&&table.tBodies[0];
-      if(!source||!table||!tbody||!tbody.rows.length||
+      if(!report||!table||!tbody||!tbody.rows.length||
          (tbody.textContent||'').indexOf('برای ساخت گزارش')>=0){
         alert('ابتدا گزارش را با دکمه «ساخت گزارش» آماده کنید.');return;
       }
       var originalApp=document.getElementById('mainApp');
-      if(!originalApp){alert('ساختار اصلی برنامه پیدا نشد.');return;}
-      var clone=source.cloneNode(true);
-      clone.id='reportBuilder';clone.classList.add('active');
-      clone.querySelectorAll('.custom-report-controls,.actions,.station-cause-report-note,button,input,select,label,.custom-report-scrollbar-v81,.custom-chart-scroll-controls-v80').forEach(function(n){n.remove();});
+      var page=report.querySelector('.report-builder-page');
+      var card=report.querySelector('.dashboard-custom-report-card');
+      if(!originalApp||!page||!card){alert('ساختار گزارش برای چاپ کامل نیست.');return;}
+      var parent=report.parentNode,next=report.nextSibling,oldAppId=originalApp.id;
       var wrapper=document.createElement('div');
       wrapper.id='mainApp';wrapper.className='wrap';
-      wrapper.appendChild(clone);
-      var oldId=originalApp.id,finished=false;
+      var meta=null,finished=false;
       function cleanup(){
         if(finished)return;finished=true;
+        try{
+          if(report.parentNode===wrapper)parent.insertBefore(report,next&&next.parentNode===parent?next:null);
+          if(wrapper.parentNode)wrapper.remove();
+          originalApp.id=oldAppId;
+          if(meta&&meta.parentNode)meta.parentNode.removeChild(meta);
+        }catch(e){}
         document.body.classList.remove('custom-report-printing');
-        if(wrapper.parentNode)wrapper.remove();
-        originalApp.id=oldId;
         window.removeEventListener('afterprint',cleanup);
         document.removeEventListener('visibilitychange',onVisibility);
       }
-      function onVisibility(){if(!document.hidden&&document.body.classList.contains('custom-report-printing'))setTimeout(cleanup,500);}
-      originalApp.id='mainAppBeforePrint';
-      document.body.appendChild(wrapper);
-      document.body.classList.add('custom-report-printing');
-      void wrapper.offsetHeight;void clone.offsetHeight;
+      function onVisibility(){
+        if(!document.hidden&&document.body.classList.contains('custom-report-printing'))setTimeout(cleanup,800);
+      }
+      try{
+        if(typeof addMeta==='function')meta=addMeta(card);
+        originalApp.id='mainAppBeforePrint';
+        document.body.appendChild(wrapper);
+        wrapper.appendChild(report); // Move the real report; do not clone duplicate IDs.
+        document.body.classList.add('custom-report-printing');
+        void wrapper.offsetHeight;void report.offsetHeight;void card.offsetHeight;
+      }catch(e){
+        cleanup();alert('آماده‌سازی چاپ ناموفق بود: '+(e.message||e));return;
+      }
       window.addEventListener('afterprint',cleanup);
       document.addEventListener('visibilitychange',onVisibility);
       requestAnimationFrame(function(){requestAnimationFrame(function(){
@@ -5988,7 +6021,7 @@ html body.custom-report-printing #reportBuilder .pareto-card{
           }else if(typeof window.print==='function'){window.print();}
           else throw new Error('سرویس چاپ در این محیط در دسترس نیست.');
         }catch(e){cleanup();alert('اجرای چاپ ناموفق بود: '+(e.message||e));return;}
-        setTimeout(cleanup,120000);
+        setTimeout(cleanup,180000);
       });});
     },true);
   }
@@ -5996,3 +6029,41 @@ html body.custom-report-printing #reportBuilder .pareto-card{
   window.addEventListener('load',bind);
 })();
 </script>
+
+ 
+<style id="waste-v91-final-menu-header">
+@media (max-width:900px),(pointer:coarse){
+  html body header.waste-app-header{
+    display:block!important;visibility:visible!important;
+    margin:8px 12px 4px!important;padding:12px 10px!important;
+    border:1px solid #9fc5e4!important;border-radius:12px!important;
+    background:#082b50!important;color:#fff!important;text-align:center!important;
+    box-shadow:0 5px 16px #001a3340!important;
+  }
+  html body header.waste-app-header h1{
+    display:block!important;margin:0!important;padding:0!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+    font-size:18px!important;font-weight:900!important;line-height:1.5!important;
+  }
+  html body header.waste-app-header p{display:none!important}
+  html body #mainApp.mobile-menu-open>.notice{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;order:0!important;width:100%!important;
+    min-height:52px!important;align-items:center!important;justify-content:center!important;
+    gap:10px!important;margin:0 0 8px!important;padding:7px 10px!important;
+    background:#082b50!important;color:#fff!important;border:1px solid #9fc5e4!important;
+    border-radius:12px!important;z-index:10000!important;
+  }
+  html body #mainApp.mobile-menu-open>.notice #syncNow,
+  html body #mainApp.mobile-menu-open>.notice #logoutBtn{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    position:static!important;min-width:105px!important;min-height:38px!important;
+    margin:0!important;padding:7px 14px!important;background:#123f6a!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+    border:1px solid #d5e7f5!important;border-radius:9px!important;
+    font-size:13px!important;font-weight:800!important;white-space:nowrap!important;
+  }
+  html body #mainApp.mobile-menu-open>.notice #whoAmI,
+  html body #mainApp.mobile-menu-open>.notice #syncState{display:none!important}
+}
+</style>
