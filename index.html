@@ -6124,6 +6124,7 @@ html body.custom-report-printing #reportBuilder .pareto-card{
       window.removeEventListener('afterprint',cleanup);
       document.removeEventListener('visibilitychange',onVisibility);
     }
+    window.__wasteV103PrintCleanup=cleanup;
     function onVisibility(){if(!document.hidden&&activeCleanup)setTimeout(cleanup,700);}
     button.addEventListener('click',function(){
       if(activeCleanup)cleanup();
@@ -6168,7 +6169,7 @@ html body.custom-report-printing #reportBuilder .pareto-card{
         document.addEventListener('visibilitychange',onVisibility);
         /* Invoke native PrintManager directly from the actual tap. */
         window.WasteApp.printDashboardPdf('گزارش ضایعات');
-        setTimeout(cleanup,180000);
+        setTimeout(function(){if(activeCleanup)cleanup();},20000);
       }catch(e){
         cleanup();
         alert('بازکردن چاپ/PDF ناموفق بود: '+(e&&e.message?e.message:'خطای نامشخص'));
