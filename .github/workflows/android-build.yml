@@ -69,7 +69,7 @@ jobs:
           whole_document_marker = "        webView = new WebView(this);"
           if whole_document_marker not in source:
               raise SystemExit("Could not locate WebView construction for whole-document printing fix.")
-          source = source.replace(whole_document_marker, "        WebView.enableSlowWholeDocumentDraw();\\n" + whole_document_marker, 1)
+          source = source.replace(whole_document_marker, "        WebView.enableSlowWholeDocumentDraw();\n" + whole_document_marker, 1)
           pattern = re.compile(r"@JavascriptInterface public void printDashboardPdf\(String title\) \{.*?\n        \}\n    \}\n\n    private class DownloadBridge", re.S)
           replacement = '''@JavascriptInterface public void printDashboardPdf(String title) {
               runOnUiThread(() -> {
