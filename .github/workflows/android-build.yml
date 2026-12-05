@@ -92,9 +92,9 @@ jobs:
                   }, 600);
               });
           }
-      }
+              }
 
-      private class DownloadBridge'''
+              private class DownloadBridge'''
           updated, count = pattern.subn(lambda _: replacement, source, count=1)
           if count != 1:
               raise SystemExit("Could not safely locate native print bridge in MainActivity.java")
