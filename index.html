@@ -5650,3 +5650,50 @@ html body.custom-report-printing #reportBuilder #customReportChart svg{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<!-- v84: prevent report chart clipping in A4 landscape print -->
+<style id="parssahand-v84-print-chart-fit">
+html body.custom-report-printing #reportBuilder .pareto-card {
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+}
+html body.custom-report-printing #reportBuilder #customReportChart {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  text-align:center!important;
+}
+html body.custom-report-printing #reportBuilder #customReportChart svg {
+  display:block!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:62mm!important;
+  min-height:62mm!important;
+  max-height:62mm!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+}
+html body.custom-report-printing #reportBuilder #customReportChart .pareto-legend {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  width:100%!important;
+  margin-top:1mm!important;
+  font-size:7pt!important;
+}
+</style>
