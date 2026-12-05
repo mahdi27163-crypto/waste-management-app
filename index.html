@@ -5713,10 +5713,70 @@ html body.custom-report-printing #reportBuilder #customReportChart .pareto-legen
  body.custom-report-printing #reportBuilder .table-wrap{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;overflow:visible!important;margin:0 0 3mm!important;padding:0!important;border:0!important;box-shadow:none!important}
  body.custom-report-printing #reportBuilder #customReportTable{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;font:7pt/1.15 Tahoma,Arial,sans-serif!important}
  body.custom-report-printing #reportBuilder #customReportTable th,body.custom-report-printing #reportBuilder #customReportTable td{display:table-cell!important;min-width:0!important;max-width:none!important;padding:1mm .7mm!important;border:1px solid #708596!important;font:7pt/1.15 Tahoma,Arial,sans-serif!important;color:#172b3f!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important}
- body.custom-report-printing #reportBuilder .pareto-card{display:block!important;position:static!important;float:none!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;margin:0!important;padding:3mm!important;overflow:visible!important;border:1px solid #9aabba!important;box-shadow:none!important;background:#fff!important;break-before:page!important;page-break-before:always!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ body.custom-report-printing #reportBuilder .pareto-card{display:block!important;position:static!important;float:none!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;margin:0!important;padding:3mm!important;overflow:visible!important;border:1px solid #9aabba!important;box-shadow:none!important;background:#fff!important;break-before:auto!important;page-break-before:auto!important;break-inside:avoid!important;page-break-inside:avoid!important}
  body.custom-report-printing #reportBuilder #customReportChart{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;text-align:center!important}
  body.custom-report-printing #reportBuilder #customReportChart svg{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:150mm!important;margin:0 auto!important}
  body.custom-report-printing #reportBuilder .custom-report-controls,body.custom-report-printing #reportBuilder .actions,body.custom-report-printing #reportBuilder button,body.custom-report-printing #reportBuilder input,body.custom-report-printing #reportBuilder select,body.custom-report-printing #reportBuilder label,body.custom-report-printing #reportBuilder .custom-report-scrollbar-v81,body.custom-report-printing #reportBuilder .custom-chart-scroll-controls-v80{display:none!important}
  body.custom-report-printing #reportBuilder,body.custom-report-printing #reportBuilder *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+<!-- v87: final print and records typography correction -->
+<style id="parssahand-v87-print-and-records-fix">
+/* Records tables: readable 12px text; custom report table is intentionally untouched. */
+#entryRecordsTable th,#entryRecordsTable td,
+#recordsTable th,#recordsTable td{
+  font-size:12px!important;
+}
+/* Keep the report table at its existing scale and give the chart the remaining page area. */
+@media print{
+  @page{size:A4 landscape;margin:7mm}
+  html body.custom-report-printing,
+  html body.custom-report-printing>#mainApp,
+  html body.custom-report-printing>#mainApp>#reportBuilder{
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;min-width:0!important;max-width:none!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+  }
+  html body.custom-report-printing #reportBuilder .report-builder-page,
+  html body.custom-report-printing #reportBuilder .dashboard-custom-report-card{
+    width:100%!important;max-width:none!important;min-width:0!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:1.5mm!important;overflow:visible!important;
+    break-inside:auto!important;page-break-inside:auto!important;
+  }
+  html body.custom-report-printing #reportBuilder .table-wrap{
+    width:100%!important;max-width:100%!important;height:auto!important;
+    margin:0 0 2mm!important;overflow:visible!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  html body.custom-report-printing #reportBuilder #customReportTable{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  html body.custom-report-printing #reportBuilder .pareto-card{
+    display:block!important;float:none!important;position:static!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;max-height:none!important;overflow:visible!important;
+    margin:1mm 0 0!important;padding:2mm!important;
+    break-before:auto!important;page-break-before:auto!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  html body.custom-report-printing #reportBuilder #customReportChart{
+    display:block!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;height:auto!important;max-height:none!important;
+    overflow:visible!important;text-align:center!important;
+  }
+  html body.custom-report-printing #reportBuilder #customReportChart svg{
+    display:block!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;height:105mm!important;min-height:105mm!important;
+    max-height:105mm!important;margin:0 auto!important;overflow:visible!important;
+  }
+  html body.custom-report-printing #reportBuilder .custom-report-print-meta-v78{
+    margin:0 0 2mm!important;padding:1mm!important;font-size:8pt!important;
+  }
+}
+/* Native WebView print may evaluate screen rules before print media is applied. */
+html body.custom-report-printing #reportBuilder .pareto-card{
+  break-before:auto!important;page-break-before:auto!important;
 }
 </style>
