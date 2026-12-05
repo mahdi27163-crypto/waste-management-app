@@ -6158,7 +6158,7 @@ html body.custom-report-printing #reportBuilder .pareto-card{
         report.style.setProperty('visibility','visible','important');
         report.querySelectorAll('.panel').forEach(function(x){x.style.setProperty('display','block','important');x.style.setProperty('visibility','visible','important');});
         document.body.classList.remove('custom-report-printing','pdf-exporting');
-        document.body.classList.add('waste-v103-printing');
+        document.body.classList.add('waste-v103-printing','custom-report-printing');
         void host.offsetHeight;
         if(chart){void chart.offsetHeight;}
         if(!window.WasteApp||typeof window.WasteApp.printDashboardPdf!=='function'){
