@@ -5822,3 +5822,21 @@ html body.custom-report-printing #reportBuilder .pareto-card{
   body.custom-report-printing #reportBuilder .custom-chart-scroll-controls-v80{display:none!important}
 }
 </style>
+
+<!-- v89: explicit 12px record tables and larger report chart -->
+<style id="parssahand-v89-final-review">
+/* Only the two record-history tables: report table typography remains unchanged. */
+#entryRecordsTable th,#entryRecordsTable td,
+#recordsTable th,#recordsTable td{font-size:12px!important;line-height:1.55!important}
+@media (max-width:900px),(pointer:coarse){
+  body #mainApp.mobile-menu-open>.notice{display:flex!important;visibility:visible!important;opacity:1!important}
+  body #mainApp.mobile-menu-open>.notice #syncNow,
+  body #mainApp.mobile-menu-open>.notice #logoutBtn{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+}
+@media print{
+  body.custom-report-printing>#mainApp{display:block!important;visibility:visible!important}
+  body.custom-report-printing>#mainApp>#reportBuilder{display:block!important;visibility:visible!important}
+  body.custom-report-printing #reportBuilder .pareto-card{break-inside:avoid!important;page-break-inside:avoid!important;break-before:avoid!important;page-break-before:avoid!important}
+  body.custom-report-printing #reportBuilder #customReportChart svg{height:80mm!important;min-height:80mm!important;max-height:80mm!important}
+}
+</style>
