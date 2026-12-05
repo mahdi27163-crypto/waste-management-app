@@ -5325,7 +5325,15 @@ html body.custom-report-printing #reportBuilder #customReportChart svg{
 (function(){
  'use strict';
  function addScrollBar(scroller, key, label){
-   if(!scroller || scroller.dataset.scrollbarV81==='1') return;
+   if(!scroller) return;
+   if(scroller.dataset.scrollbarV81==='1'){
+     var existing=scroller.nextElementSibling;
+     if(existing&&existing.classList.contains('custom-report-scrollbar-v81')){
+       var slider=existing.querySelector('input[type=range]');
+       if(slider){var currentMax=Math.max(0,scroller.scrollWidth-scroller.clientWidth);slider.max=String(currentMax);slider.value=String(Math.min(currentMax,Math.max(0,scroller.scrollLeft)));existing.style.display=currentMax>0?'flex':'none';}
+     }
+     return;
+   }
    var bar=document.createElement('div');bar.className='custom-report-scrollbar-v81';
    var lab=document.createElement('label');lab.textContent=label;
    var range=document.createElement('input');range.type='range';range.min='0';range.max='0';range.step='1';
