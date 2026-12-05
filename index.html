@@ -1091,7 +1091,7 @@ html body #recordsTable td:nth-child(8){min-width:92px!important}
 
 <div id="authGate">
  <div class="auth-card" dir="rtl">
-  <div class="auth-company-name">شرکت رادیاتورسازی پارس سهند</div>
+  <div class="auth-company-name">شرکت پارس سهند رادیاتور</div>
   <h2>ورود به سامانه</h2>
   <p>برای ورود، اطلاعات کاربری خود را وارد کنید.</p>
   <div class="field"><label>نام کاربری</label><select id="loginUser" autocomplete="username"><option value="">در حال دریافت فهرست کاربران...</option></select><button id="retryLoginUsers" type="button" class="secondary" style="display:none;margin-top:6px;padding:5px 10px;font-size:11px">تلاش مجدد برای دریافت فهرست کاربران</button></div>
@@ -1105,7 +1105,7 @@ html body #recordsTable td:nth-child(8){min-width:92px!important}
 </div>
 
 <header>
-  <h1>شرکت رادیاتورسازی پارس سهند</h1>
+  <h1>شرکت پارس سهند رادیاتور</h1>
   <p>سامانه ثبت و کنترل ضایعات</p>
 </header>
 
@@ -2113,8 +2113,18 @@ function renderUnboundedPareto(hostId,entries,measureLabel){
   pts.forEach(function(p){parts.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#fff" stroke="#d97706" stroke-width="2"><title>درصد تجمعی: '+p[2].toFixed(1)+'٪</title></circle>');});
   host.innerHTML='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="نمودار پاراتو '+esc(measureLabel)+'">'+parts.join('')+'</svg><div class="pareto-legend"><span><i class="pareto-key" style="background:#0f9b8e"></i>'+esc(measureLabel)+'</span><span><i class="pareto-key" style="background:#e28a22"></i>درصد تجمعی</span></div>';
 }
+function loadCustomReportDashboardCache_(){
+  if(Array.isArray(dashboardRecords)&&dashboardRecords.length)return dashboardRecords;
+  try{
+    var cached=JSON.parse(localStorage.getItem(DASHBOARD_CACHE_KEY)||'[]');
+    if(Array.isArray(cached)&&cached.length)dashboardRecords=cached;
+  }catch(e){}
+  return dashboardRecords;
+}
 function customReportSourceRows_(){
-  var source=(auth&&(auth.role==='admin'||(auth.permissions||[]).indexOf('reports')>=0))?dashboardRecords:db.records;
+  var canSeeGlobal=!!(auth&&(auth.role==='admin'||(auth.permissions||[]).indexOf('reports')>=0));
+  if(canSeeGlobal)loadCustomReportDashboardCache_();
+  var source=canSeeGlobal?dashboardRecords:db.records;
   var from=document.getElementById('customReportFrom').value;
   var to=document.getElementById('customReportTo').value;
   if(from&&to&&from>to){alert('تاریخ شروع نباید بعد از تاریخ پایان باشد.');return [];}
@@ -2191,6 +2201,32 @@ function renderCustom3DBarChart_(hostId,entries){
   host.innerHTML='<svg width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="نمودار میله‌ای سه‌بعدی وزن ضایعات">'+out.join('')+'</svg><div class="pareto-legend"><span><i class="pareto-key" style="background:#168f9b"></i>وزن کل (گرم)</span></div>';
 }
 
+function buildCustomReportWithData_(){
+  var btn=document.getElementById('buildCustomReportBtn');
+  var note=document.getElementById('customReportRangeNote');
+  var oldText=btn?btn.textContent:'ساخت گزارش';
+  if(btn){btn.disabled=true;btn.textContent='در حال دریافت اطلاعات...';}
+  loadCustomReportDashboardCache_();
+  var needsGlobal=!!(auth&&(auth.role==='admin'||(auth.permissions||[]).indexOf('reports')>=0));
+  var request=(needsGlobal&&navigator.onLine)?refreshDashboardData(true):Promise.resolve(false);
+  Promise.resolve(request).then(function(){
+    loadCustomReportDashboardCache_();
+    refreshCustomReportOptions();
+    renderCustomReport();
+    var report=document.getElementById('reportBuilder');
+    if(report)report.dataset.customReportReady='1';
+    if(note){
+      var count=customReportSourceRows_().length;
+      note.textContent=(note.textContent||'گزارش')+' | '+fmt(count)+' رکورد در گزارش بررسی شد؛ گزارش آماده است.';
+    }
+  }).catch(function(err){
+    if(note)note.textContent='ساخت گزارش با خطا روبه‌رو شد: '+(err&&err.message?err.message:'خطای نامشخص');
+    alert('ساخت گزارش انجام نشد: '+(err&&err.message?err.message:'خطای نامشخص'));
+  }).then(function(){
+    if(btn){btn.disabled=false;btn.textContent=oldText;}
+  });
+}
+
 function renderCustomReport(){
   var rows=customReportSourceRows_(),dim=document.getElementById('reportDimension').value;
   var selected=document.getElementById('customReportValue').value;
@@ -2240,20 +2276,42 @@ function renderCustomReport(){
   renderCustom3DBarChart_('customReportChart',entries.map(function(g){return {label:g.label,value:g.total};}));
   var note=document.getElementById('customReportRangeNote');
   if(note)note.textContent=title+' | '+fmt(rows.length)+' رکورد بررسی شد';
+  var reportRoot=document.getElementById('reportBuilder');
+  if(reportRoot)reportRoot.dataset.customReportReady='1';
 }
 function printCustomReport(){
   var report=document.getElementById('reportBuilder');
   var table=document.getElementById('customReportTable');
-  if(!report||!table||!table.querySelector('tbody tr')){alert('ابتدا گزارش را بسازید.');return;}
-  /* چاپ در همان صفحه؛ لغو چاپ بدون بازماندن پنجره یا تغییر صفحه انجام می‌شود. */
+  if(!report||!table||report.dataset.customReportReady!=='1'){
+    alert('ابتدا دکمه «ساخت گزارش» را بزنید.');
+    return;
+  }
+  /* WebView اندروید window.print را به‌تنهایی اجرا نمی‌کند؛ از پل چاپ بومی برنامه استفاده می‌شود. */
   document.body.classList.add('custom-report-printing');
-  var cleanup=function(){document.body.classList.remove('custom-report-printing');window.removeEventListener('afterprint',cleanup);};
+  var cleaned=false;
+  var cleanup=function(){
+    if(cleaned)return;
+    cleaned=true;
+    document.body.classList.remove('custom-report-printing');
+    window.removeEventListener('afterprint',cleanup);
+  };
   window.addEventListener('afterprint',cleanup);
   setTimeout(function(){
-    try{window.focus();window.print();}
-    catch(e){cleanup();alert('چاپ گزارش انجام نشد. دوباره تلاش کنید.');}
-    setTimeout(cleanup,120000);
-  },120);
+    try{
+      window.focus();
+      if(window.WasteApp&&typeof window.WasteApp.printDashboardPdf==='function'){
+        window.WasteApp.printDashboardPdf('گزارش‌ساز مدیریت');
+      }else if(typeof window.print==='function'){
+        window.print();
+      }else{
+        throw new Error('امکان چاپ در این محیط فعال نیست.');
+      }
+    }catch(e){
+      cleanup();
+      alert('چاپ گزارش انجام نشد: '+(e&&e.message?e.message:'دوباره تلاش کنید.'));
+    }
+    setTimeout(cleanup,300000);
+  },180);
 }
 
 var masterEditState = { key: null, index: -1 };
@@ -2353,7 +2411,12 @@ document.querySelectorAll(".tab").forEach(function(b) {
     b.classList.add("active"); document.getElementById(b.dataset.tab).classList.add("active");
     if (b.dataset.tab === "records") renderRecords();
     if (b.dataset.tab === "dashboardManagement") { renderReports(); refreshDashboardData(false); }
-    if (b.dataset.tab === "reportBuilder") { refreshCustomReportOptions(); }
+    if (b.dataset.tab === "reportBuilder") {
+      refreshCustomReportOptions();
+      if(auth&&(auth.role==='admin'||(auth.permissions||[]).indexOf('reports')>=0)&&navigator.onLine){
+        refreshDashboardData(true).then(refreshCustomReportOptions);
+      }
+    }
     if (b.dataset.tab === "master") renderMasterLists();
   });
 });
@@ -2361,7 +2424,7 @@ document.querySelectorAll(".tab").forEach(function(b) {
 ["fromDate","toDate","filterProduct","searchText"].forEach(function(id){ document.getElementById(id).addEventListener("input", renderRecords); });
 ["reportFrom","reportTo","reportProduct","reportStation"].forEach(function(id){ var el=document.getElementById(id); if(el)el.addEventListener("input", renderReports); });
 ["customReportFrom","customReportTo","reportDimension"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("change",refreshCustomReportOptions);});
-document.getElementById('buildCustomReportBtn').addEventListener('click',renderCustomReport);
+document.getElementById('buildCustomReportBtn').addEventListener('click',buildCustomReportWithData_);
 document.getElementById('printCustomReportBtn').addEventListener('click',printCustomReport);
 
 // ============ تقویم شمسی ============
@@ -3998,7 +4061,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   body #mainApp.mobile-menu-open > .notice:before,
   body #mainApp.mobile-page-open > .notice:before { display: none !important; }
   body #mainApp.mobile-menu-open > nav.tabs:before {
-    content: "شرکت رادیاتورسازی پارس سهند\\A سامانه ثبت و کنترل ضایعات";
+    content: "شرکت پارس سهند رادیاتور\\A سامانه ثبت و کنترل ضایعات";
     display: flex !important;
     align-items: flex-end !important;
     justify-content: center !important;
@@ -4311,5 +4374,86 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   observer.observe(app, { attributes: true, attributeFilter: ['style'] });
 
   if (isMobile() && app.style.display !== 'none') showMenu();
+})();
+</script>
+
+
+<style id="parssahand-factory-menu-v74">
+@media (max-width: 900px), (pointer: coarse) {
+  body #mainApp.mobile-menu-open {
+    background:#061a33!important;
+    isolation:isolate!important;
+  }
+  body #mainApp.mobile-menu-open > nav.tabs {
+    position:relative!important;
+    z-index:2!important;
+    background:linear-gradient(145deg,rgba(4,20,43,.97),rgba(7,43,78,.97) 58%,rgba(9,65,105,.97))!important;
+    border:2px solid #8bb9dc!important;
+    box-shadow:0 20px 52px rgba(0,8,24,.58),inset 0 0 0 1px rgba(255,255,255,.08)!important;
+  }
+  body #mainApp.mobile-menu-open > nav.tabs:before {
+    color:#fff!important;
+    border:1px solid rgba(255,255,255,.42)!important;
+    background:linear-gradient(180deg,rgba(4,24,48,.25),rgba(4,24,48,.9)),repeating-linear-gradient(90deg,#9bbbd4 0 3px,#163c60 3px 8px,#d2e3ef 8px 11px)!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;
+  }
+  body #mainApp.mobile-menu-open > nav.tabs > .tab {
+    background:linear-gradient(110deg,#f8fbff,#e7f2fc)!important;
+    border:1px solid #a9c7e0!important;
+    color:#0a2b4d!important;
+  }
+  body #mainApp.mobile-menu-open > nav.tabs > .tab:after {
+    background:#d5e9fb!important;color:#064b7e!important;
+  }
+  #mainApp #factoryMenuBackdrop {display:none!important}
+  #mainApp.mobile-menu-open #factoryMenuBackdrop {
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:0!important;
+    overflow:hidden!important;
+    pointer-events:none!important;
+    opacity:.9!important;
+  }
+  #mainApp.mobile-menu-open #factoryMenuBackdrop svg {
+    display:block!important;width:100%!important;height:100%!important;
+    min-height:100%!important;object-fit:cover!important;
+  }
+  #mainApp.mobile-page-open #factoryMenuBackdrop {display:none!important}
+}
+</style>
+<script id="parssahand-factory-menu-art-v74">
+(function(){
+  var app=document.getElementById('mainApp');
+  if(!app||document.getElementById('factoryMenuBackdrop'))return;
+  var art=document.createElement('div');
+  art.id='factoryMenuBackdrop';
+  art.setAttribute('aria-hidden','true');
+  art.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1600" preserveAspectRatio="xMidYMid slice">'+
+  '<defs>'+
+    '<linearGradient id="factorySky" x2="0" y2="1"><stop stop-color="#06172d"/><stop offset=".58" stop-color="#164d79"/><stop offset="1" stop-color="#071a30"/></linearGradient>'+
+    '<linearGradient id="steel" x2="1" y2="1"><stop stop-color="#d9e8f4"/><stop offset=".35" stop-color="#6f92ac"/><stop offset=".7" stop-color="#244763"/><stop offset="1" stop-color="#b5cada"/></linearGradient>'+
+    '<linearGradient id="radiator" x2="0" y2="1"><stop stop-color="#dce8f0"/><stop offset=".45" stop-color="#7f9bb0"/><stop offset="1" stop-color="#203d57"/></linearGradient>'+
+    '<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#284863"/><stop offset="1" stop-color="#071526"/></linearGradient>'+
+    '<pattern id="fins" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="url(#radiator)"/><path d="M3 0V12M6 0V12M9 0V12" stroke="#e4eef6" stroke-width="1.5" opacity=".8"/><path d="M1 0V12" stroke="#183a56" stroke-width="1.2"/></pattern>'+
+    '<pattern id="floorMarks" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100L100 0" stroke="#9bb6cb" stroke-width="2" opacity=".12"/></pattern>'+
+  '</defs>'+
+  '<rect width="1000" height="1600" fill="url(#factorySky)"/>'+
+  '<path d="M0 0H1000V360L500 510 0 340Z" fill="#0a2947"/>'+
+  '<g stroke="#6b91b0" stroke-width="13" opacity=".38" fill="none"><path d="M0 80L1000 0M0 210L1000 125M0 335L1000 245M80 0L300 390M320 0L490 390M590 0L680 390M850 0L900 390"/><path d="M0 80L300 390 590 0 900 390 1000 245"/></g>'+
+  '<g stroke="#d3e5f2" stroke-width="3" opacity=".34"><path d="M0 80L1000 0M0 210L1000 125M0 335L1000 245"/><path d="M80 0L300 390M320 0L490 390M590 0L680 390M850 0L900 390"/></g>'+
+  '<g fill="#eaf7ff" opacity=".75"><rect x="110" y="115" width="135" height="13" rx="6"/><rect x="430" y="80" width="150" height="13" rx="6"/><rect x="755" y="70" width="145" height="13" rx="6"/></g>'+
+  '<g stroke="#2e6a98" stroke-width="18" opacity=".72"><path d="M82 0V870M922 0V850M30 470H970"/></g>'+
+  '<g fill="#0a2c4a" stroke="#77a6c8" stroke-width="12"><rect x="60" y="470" width="275" height="610" rx="15"/><rect x="690" y="420" width="250" height="700" rx="15"/></g>'+
+  '<g opacity=".96"><rect x="100" y="535" width="190" height="470" rx="9" fill="url(#fins)" stroke="#d4e5f0" stroke-width="10"/><rect x="725" y="485" width="180" height="540" rx="8" fill="url(#fins)" stroke="#d4e5f0" stroke-width="10"/></g>'+
+  '<g stroke="#d8e6f0" stroke-width="13" fill="none"><path d="M78 510H320M78 1040H320M704 460H926M704 1070H926"/><path d="M125 480V430H275V480M750 430V365H875V430"/></g>'+
+  '<g fill="#f3bd55" opacity=".9"><circle cx="200" cy="450" r="13"/><circle cx="810" cy="380" r="13"/></g>'+
+  '<g transform="translate(0 1040)"><path d="M0 230H1000V560H0Z" fill="url(#floor)"/><path d="M0 230H1000V560H0Z" fill="url(#floorMarks)"/><path d="M0 325H1000M0 420H1000" stroke="#7193ac" stroke-width="9" opacity=".35"/><path d="M0 540L1000 540" stroke="#e8b44e" stroke-width="10" stroke-dasharray="54 38" opacity=".85"/></g>'+
+  '<g transform="translate(120 1120)"><rect x="0" y="100" width="760" height="130" rx="15" fill="#0a2741" stroke="#7ea5c2" stroke-width="10"/><path d="M35 165H725" stroke="#b9cddd" stroke-width="7" stroke-dasharray="3 24"/><g fill="#061827" stroke="#7696ad" stroke-width="9"><circle cx="95" cy="238" r="31"/><circle cx="270" cy="238" r="31"/><circle cx="465" cy="238" r="31"/><circle cx="660" cy="238" r="31"/></g></g>'+
+  '<g transform="translate(275 1000)"><rect x="0" y="0" width="450" height="260" rx="17" fill="#123d60" stroke="#8fb1c9" stroke-width="11"/><rect x="35" y="34" width="380" height="170" rx="7" fill="url(#fins)" stroke="#dce8f1" stroke-width="8"/><path d="M15 225H435" stroke="#d8e6f0" stroke-width="12"/></g>'+
+  '<g fill="none" stroke="#9fc1d8" stroke-width="15" opacity=".72"><path d="M0 770H120V650H330V740H480V620H690V710H1000"/><path d="M0 825H165V760H360V850H555V770H780V850H1000"/></g>'+
+  '<g fill="#e4f2fb" opacity=".16"><path d="M0 0H1000V1600H0Z"/></g>'+
+  '</svg>';
+  app.insertBefore(art,app.firstChild);
 })();
 </script>
