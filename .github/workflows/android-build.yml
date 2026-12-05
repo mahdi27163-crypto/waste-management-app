@@ -77,23 +77,35 @@ jobs:
                       Toast.makeText(MainActivity.this, "صفحه برنامه برای چاپ آماده نیست.", Toast.LENGTH_LONG).show();
                       return;
                   }
+                  webView.requestFocus();
                   webView.requestLayout();
                   webView.invalidate();
-                  webView.postDelayed(() -> {
-                      try {
-                          String jobName = (title == null || title.trim().isEmpty()) ? "گزارش ضایعات" : title;
-                          PrintManager manager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
-                          if (manager == null) throw new IllegalStateException("سرویس چاپ در دسترس نیست.");
-                          PrintAttributes attributes = new PrintAttributes.Builder()
-                              .setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape())
-                              .setResolution(new PrintAttributes.Resolution("waste_pdf", "Waste PDF", 300, 300))
-                              .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
-                              .build();
-                          manager.print(jobName, webView.createPrintDocumentAdapter(jobName), attributes);
-                      } catch (Exception e) {
-                          Toast.makeText(MainActivity.this, "باز کردن پنجره ساخت PDF ناموفق بود: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                      }
-                  }, 1000);
+                  webView.evaluateJavascript(
+                      "(function(){var r=document.getElementById('reportBuilder');var c=document.getElementById('customReportChart');var s=c&&c.querySelector('svg');var q=r&&r.getBoundingClientRect();return !!(document.body&&document.body.classList.contains('custom-report-printing')&&r&&q&&q.width>0&&q.height>0&&s);})()",
+                      ready -> {
+                          if (!"true".equals(ready)) {
+                              Toast.makeText(MainActivity.this, "گزارش هنوز برای چاپ آماده نیست؛ دوباره چاپ را اجرا کنید.", Toast.LENGTH_LONG).show();
+                              return;
+                          }
+                          webView.postDelayed(() -> {
+                              try {
+                                  if (webView == null) throw new IllegalStateException("صفحه برنامه بسته شده است.");
+                                  String jobName = (title == null || title.trim().isEmpty()) ? "گزارش ضایعات" : title;
+                                  PrintManager manager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                                  if (manager == null) throw new IllegalStateException("سرویس چاپ در دسترس نیست.");
+                                  PrintAttributes attributes = new PrintAttributes.Builder()
+                                      .setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape())
+                                      .setResolution(new PrintAttributes.Resolution("waste_pdf", "Waste PDF", 300, 300))
+                                      .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                                      .build();
+                                  webView.requestLayout();
+                                  webView.invalidate();
+                                  manager.print(jobName, webView.createPrintDocumentAdapter(jobName), attributes);
+                              } catch (Exception e) {
+                                  Toast.makeText(MainActivity.this, "ساخت PDF ناموفق بود: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                              }
+                          }, 900);
+                      });
               });
           }
               }
