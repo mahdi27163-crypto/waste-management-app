@@ -4462,18 +4462,19 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'') || !!(window.matchMedia && (window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches));
   }
   function arrangeToolbarActions() {
-    if (isMobile()) {
-      if (syncButton && syncButton.parentNode !== toolbar) toolbar.appendChild(syncButton);
-      if (logoutButton && logoutButton.parentNode !== toolbar) toolbar.appendChild(logoutButton);
-    } else {
-      if (syncButton && syncButton.parentNode !== notice) notice.appendChild(syncButton);
-      if (logoutButton && logoutButton.parentNode !== notice) notice.appendChild(logoutButton);
-    }
+    /* Keep sync/logout in the menu's notice bar while the menu is visible.
+       Move them to the page toolbar only after a page has been selected. */
+    var mobile = isMobile();
+    var menuOpen = app.classList.contains('mobile-menu-open');
+    var target = (mobile && !menuOpen) ? toolbar : notice;
+    if (syncButton && syncButton.parentNode !== target) target.appendChild(syncButton);
+    if (logoutButton && logoutButton.parentNode !== target) target.appendChild(logoutButton);
   }
   arrangeToolbarActions();
   function showMenu() {
     app.classList.remove('mobile-page-open');
     app.classList.add('mobile-menu-open');
+    arrangeToolbarActions();
     app.querySelectorAll('.panel, nav.tabs .tab').forEach(function (el) {
       el.classList.remove('active');
     });
@@ -4487,6 +4488,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     title.textContent = tab.textContent.trim();
     app.classList.remove('mobile-menu-open');
     app.classList.add('mobile-page-open');
+    arrangeToolbarActions();
     window.scrollTo(0, 0);
     app.scrollTop = 0;
   }
