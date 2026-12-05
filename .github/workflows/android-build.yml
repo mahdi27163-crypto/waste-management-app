@@ -37,11 +37,11 @@ jobs:
 
           root = Path("AndroidApp")
           sources = list(root.rglob("*.kt")) + list(root.rglob("*.java"))
-          pattern = re.compile(r"((?:PrintAttributes\\.)?MediaSize\\.ISO_A4)(?!\\s*\\.asLandscape\\(\\))")
+          pattern = re.compile(r"((?:PrintAttributes\.)?MediaSize\.ISO_A4)(?!\s*\.asLandscape\(\))")
           found = []
           for path in sources:
               source = path.read_text(encoding="utf-8")
-              updated, count = pattern.subn(r"\\1.asLandscape()", source)
+              updated, count = pattern.subn(r"\1.asLandscape()", source)
               if count:
                   path.write_text(updated, encoding="utf-8")
                   found.append((path, count))
