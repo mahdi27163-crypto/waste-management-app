@@ -3516,6 +3516,160 @@ html body #recordsTable th:nth-child(8),
 html body #recordsTable td:nth-child(8){min-width:95px!important}
 </style>
 
+
+
+<style id="parssahand-v80-menu-chart-print">
+/* Main menu: show the user strip and both actions while the menu is open. */
+@media (max-width:900px),(pointer:coarse){
+  body #mainApp.mobile-menu-open > .notice{
+    display:flex!important;position:relative!important;order:0!important;
+    width:min(440px,94vw)!important;max-width:440px!important;min-height:48px!important;
+    margin:10px auto 8px!important;padding:9px 12px!important;
+    align-items:center!important;justify-content:space-between!important;gap:8px!important;
+    flex-wrap:nowrap!important;background:linear-gradient(110deg,#061a33,#0b3f6c)!important;
+    color:#fff!important;border:1px solid #8db8d8!important;border-radius:12px!important;
+  }
+  body #mainApp.mobile-menu-open > .notice #whoAmI{display:block!important;color:#fff!important;white-space:nowrap!important;font-weight:900!important}
+  body #mainApp.mobile-menu-open > .notice #syncState{display:none!important}
+  body #mainApp.mobile-menu-open > .notice #syncNow,
+  body #mainApp.mobile-menu-open > .notice #logoutBtn{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    width:auto!important;min-width:76px!important;flex:0 0 auto!important;
+    margin:0!important;padding:7px 11px!important;border:1px solid rgba(255,255,255,.55)!important;
+    border-radius:8px!important;background:#fff!important;color:#082747!important;
+    font-size:11px!important;font-weight:800!important;white-space:nowrap!important;
+  }
+}
+/* Match the chart card's outer width to the table card without shrinking the table. */
+#reportBuilder .dashboard-custom-report-card > .table-wrap,
+#reportBuilder .dashboard-custom-report-card > .pareto-card{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;
+}
+#reportBuilder .dashboard-custom-report-card > .pareto-card{overflow:hidden!important}
+#reportBuilder #customReportChart{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#reportBuilder .custom-chart-scroll-controls-v80{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  gap:12px!important;width:100%!important;margin:8px 0 0!important;padding:0!important;
+}
+#reportBuilder .custom-chart-scroll-controls-v80 button{
+  width:auto!important;min-width:92px!important;flex:0 0 auto!important;
+  padding:7px 16px!important;border:1px solid #9db5ca!important;border-radius:8px!important;
+  background:#0b3158!important;color:#fff!important;font-size:12px!important;font-weight:800!important;
+}
+#reportBuilder .custom-chart-scroll-controls-v80 span{font-size:10px!important;color:#64748b!important}
+@media print{
+  body.custom-report-printing #reportBuilder .custom-chart-scroll-controls-v80{display:none!important}
+}
+</style>
+<script id="parssahand-v80-final-fixes">
+(function(){
+  'use strict';
+  function addChartControls(){
+    var chart=document.getElementById('customReportChart');
+    if(!chart||!chart.parentElement)return;
+    var card=chart.closest('.pareto-card');
+    if(!card||card.querySelector('.custom-chart-scroll-controls-v80'))return;
+    chart.style.overflowX='auto';
+    chart.style.overflowY='hidden';
+    chart.style.webkitOverflowScrolling='touch';
+    var controls=document.createElement('div');
+    controls.className='custom-chart-scroll-controls-v80';
+    var left=document.createElement('button');left.type='button';left.textContent='نمایش چپ  ◀';
+    var hint=document.createElement('span');hint.textContent='برای دیدن بخش‌های نمودار، جابه‌جا شوید';
+    var right=document.createElement('button');right.type='button';right.textContent='▶  نمایش راست';
+    left.addEventListener('click',function(){chart.scrollBy({left:-Math.max(180,chart.clientWidth*.7),behavior:'smooth'});});
+    right.addEventListener('click',function(){chart.scrollBy({left:Math.max(180,chart.clientWidth*.7),behavior:'smooth'});});
+    controls.appendChild(left);controls.appendChild(hint);controls.appendChild(right);card.appendChild(controls);
+  }
+  function installPrint(){
+    var old=document.getElementById('printCustomReportBtn');
+    if(!old||old.dataset.v80Bound==='1')return;
+    var fresh=old.cloneNode(true);old.parentNode.replaceChild(fresh,old);fresh.dataset.v80Bound='1';
+    function getDate(id){
+      var el=document.querySelector('[data-date-display="'+id+'"]');
+      var t=el?(el.textContent||'').trim():'';
+      return (!t||t.indexOf('انتخاب تاریخ')>=0)?'..........................':t;
+    }
+    function getSelect(id){
+      var el=document.getElementById(id);
+      return el&&el.selectedIndex>=0?el.options[el.selectedIndex].textContent.trim():'..........................';
+    }
+    function addMeta(card){
+      var meta=document.createElement('div');meta.className='custom-report-print-meta-v78';
+      [
+        ['از تاریخ :',getDate('customReportFrom')],
+        ['تا تاریخ :',getDate('customReportTo')],
+        ['گزارش بر اساس :',getSelect('reportDimension')],
+        ['مقدار موردنظر :',getSelect('customReportValue')]
+      ].forEach(function(pair){
+        var span=document.createElement('span'),strong=document.createElement('strong'),value=document.createElement('span');
+        strong.textContent=pair[0];value.textContent=pair[1];span.appendChild(strong);span.appendChild(value);meta.appendChild(span);
+      });
+      var table=document.getElementById('customReportTable'),wrap=table&&(table.closest('.table-wrap')||table.parentElement);
+      if(!wrap)throw new Error('جدول گزارش پیدا نشد.');
+      card.insertBefore(meta,wrap);return meta;
+    }
+    function printOnlyReport(){
+      var report=document.getElementById('reportBuilder'),table=document.getElementById('customReportTable');
+      if(!report||!table){alert('گزارش در دسترس نیست.');return;}
+      var body=table.tBodies&&table.tBodies[0];
+      if(!body||!body.rows.length||(body.textContent||'').indexOf('برای ساخت گزارش')>=0){
+        alert('ابتدا گزارش را بسازید.');return;
+      }
+      var originalApp=document.getElementById('mainApp'),page=report.querySelector('.report-builder-page');
+      if(!originalApp||!page){alert('ساختار صفحه گزارش پیدا نشد.');return;}
+      var originalId=originalApp.id,originalParent=report.parentNode,originalNext=report.nextSibling;
+      var wrapper=document.createElement('div');wrapper.id='mainApp';wrapper.className='wrap';
+      var meta=null,cleaned=false;
+      function cleanup(){
+        if(cleaned)return;cleaned=true;
+        try{
+          if(report.parentNode===wrapper)originalParent.insertBefore(report,originalNext&&originalNext.parentNode===originalParent?originalNext:null);
+          wrapper.remove();originalApp.id=originalId;
+          if(meta&&meta.parentNode)meta.parentNode.removeChild(meta);
+        }catch(e){}
+        document.body.classList.remove('custom-report-printing');
+        window.removeEventListener('afterprint',cleanup);
+        document.removeEventListener('visibilitychange',visibilityCleanup);
+      }
+      function visibilityCleanup(){if(!document.hidden&&document.body.classList.contains('custom-report-printing'))setTimeout(cleanup,500);}
+      try{
+        var card=report.querySelector('.dashboard-custom-report-card');
+        if(!card)throw new Error('کادر گزارش پیدا نشد.');
+        meta=addMeta(card);
+        originalApp.id='mainAppBeforePrint';
+        document.body.appendChild(wrapper);
+        wrapper.appendChild(report);
+        document.body.classList.add('custom-report-printing');
+        void wrapper.offsetHeight;void page.offsetHeight;
+      }catch(e){
+        if(report.parentNode===wrapper)originalParent.insertBefore(report,originalNext&&originalNext.parentNode===originalParent?originalNext:null);
+        wrapper.remove();originalApp.id=originalId;
+        if(meta&&meta.parentNode)meta.remove();
+        document.body.classList.remove('custom-report-printing');
+        alert('آماده‌سازی چاپ ناموفق بود: '+(e.message||e));return;
+      }
+      window.addEventListener('afterprint',cleanup);
+      document.addEventListener('visibilitychange',visibilityCleanup);
+      try{
+        if(window.WasteApp&&typeof window.WasteApp.printDashboardPdf==='function'){
+          window.WasteApp.printDashboardPdf('گزارش مدیریت');
+        }else if(typeof window.print==='function'){window.print();}
+        else throw new Error('سرویس چاپ در این محیط در دسترس نیست.');
+      }catch(e){cleanup();alert('باز کردن چاپ ناموفق بود: '+(e.message||e));return;}
+      setTimeout(cleanup,180000);
+    }
+    fresh.addEventListener('click',printOnlyReport);
+    window.printCustomReport=printOnlyReport;
+  }
+  function init(){addChartControls();installPrint();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  var build=document.getElementById('buildCustomReportBtn');
+  if(build)build.addEventListener('click',function(){setTimeout(addChartControls,0);});
+})();
+</script>
+
 </body></html>
 <style id="v39-pdf-station-grid-layout">
 @media print{
