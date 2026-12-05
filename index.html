@@ -5782,3 +5782,43 @@ html body.custom-report-printing #reportBuilder .pareto-card{
   break-before:auto!important;page-break-before:auto!important;
 }
 </style>
+
+<!-- v88: restore menu actions and stabilize one-page report print -->
+<style id="parssahand-v88-final-ui-print">
+@media (max-width:900px),(pointer:coarse){
+  body #mainApp.mobile-menu-open>.notice{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;order:0!important;width:100%!important;
+    flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;
+    gap:8px!important;padding:10px!important;
+  }
+  body #mainApp.mobile-menu-open>.notice #syncNow,
+  body #mainApp.mobile-menu-open>.notice #logoutBtn{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    min-height:40px!important;padding:8px 14px!important;
+    background:#0b3158!important;color:#fff!important;
+    border:1px solid #9fc5e4!important;border-radius:9px!important;
+  }
+}
+@page{size:A4 landscape;margin:7mm}
+@media print{
+  html,body{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+  body.custom-report-printing>#mainAppBeforePrint,
+  body.custom-report-printing>#authGate,
+  body.custom-report-printing>header{display:none!important}
+  body.custom-report-printing>#mainApp{display:block!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important}
+  body.custom-report-printing>#mainApp>#reportBuilder{display:block!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important}
+  body.custom-report-printing #reportBuilder .report-builder-page,
+  body.custom-report-printing #reportBuilder .dashboard-custom-report-card{display:block!important;position:static!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:1mm!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important}
+  body.custom-report-printing #reportBuilder .table-wrap{display:block!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  body.custom-report-printing #reportBuilder #customReportTable{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important}
+  body.custom-report-printing #reportBuilder .pareto-card{display:block!important;float:none!important;position:static!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;margin:1mm 0 0!important;padding:1mm!important;overflow:visible!important;break-before:avoid!important;page-break-before:avoid!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  body.custom-report-printing #reportBuilder #customReportChart{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  body.custom-report-printing #reportBuilder #customReportChart svg{display:block!important;width:100%!important;max-width:100%!important;height:65mm!important;min-height:65mm!important;max-height:65mm!important;margin:0 auto!important}
+  body.custom-report-printing #reportBuilder button,
+  body.custom-report-printing #reportBuilder input,
+  body.custom-report-printing #reportBuilder select,
+  body.custom-report-printing #reportBuilder label,
+  body.custom-report-printing #reportBuilder .custom-chart-scroll-controls-v80{display:none!important}
+}
+</style>
