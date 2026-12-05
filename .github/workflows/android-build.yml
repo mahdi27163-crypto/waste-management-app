@@ -58,6 +58,50 @@ jobs:
               print(f"Set A4 landscape in {path} ({count} replacement(s))")
           PY
 
+      - name: Stabilize native WebView PDF rendering
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("AndroidApp/app/src/main/java/ir/wastecontrol/app/MainActivity.java")
+          source = path.read_text(encoding="utf-8")
+          pattern = re.compile(r"@JavascriptInterface public void printDashboardPdf\\(String title\\) \\{.*?\\n        \\}\\n    \\}\\n\\n    private class DownloadBridge", re.S)
+          replacement = '''@JavascriptInterface public void printDashboardPdf(String title) {
+              runOnUiThread(() -> {
+                  if (webView == null) {
+                      Toast.makeText(MainActivity.this, "صفحه برنامه برای چاپ آماده نیست.", Toast.LENGTH_LONG).show();
+                      return;
+                  }
+                  webView.requestLayout();
+                  webView.invalidate();
+                  webView.postDelayed(() -> {
+                      try {
+                          String jobName = (title == null || title.trim().isEmpty()) ? "گزارش ضایعات" : title;
+                          PrintManager manager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                          if (manager == null) throw new IllegalStateException("سرویس چاپ در دسترس نیست.");
+                          PrintAttributes attributes = new PrintAttributes.Builder()
+                              .setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape())
+                              .setResolution(new PrintAttributes.Resolution("waste_pdf", "Waste PDF", 300, 300))
+                              .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                              .build();
+                          manager.print(jobName, webView.createPrintDocumentAdapter(jobName), attributes);
+                      } catch (Exception e) {
+                          Toast.makeText(MainActivity.this, "باز کردن پنجره ساخت PDF ناموفق بود: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                      }
+                  }, 600);
+              });
+          }
+      }
+
+      private class DownloadBridge'''
+          updated, count = pattern.subn(lambda _: replacement, source, count=1)
+          if count != 1:
+              raise SystemExit("Could not safely locate native print bridge in MainActivity.java")
+          path.write_text(updated, encoding="utf-8")
+          print("Native WebView print now waits for report layout and uses A4 landscape.")
+          PY
+
       - name: Inject the current web app into Android assets
         shell: bash
         run: |
