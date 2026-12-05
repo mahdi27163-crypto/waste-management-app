@@ -48,6 +48,10 @@ jobs:
           found = []
           for path in sources:
               source = path.read_text(encoding="utf-8")
+          whole_document_marker = "        webView = new WebView(this);"
+          if whole_document_marker not in source:
+              raise SystemExit("Could not locate WebView construction for whole-document printing fix.")
+          source = source.replace(whole_document_marker, "        WebView.enableSlowWholeDocumentDraw();\\n" + whole_document_marker, 1)
               updated, count = pattern.subn(r"\1.asLandscape()", source)
               if count:
                   path.write_text(updated, encoding="utf-8")
@@ -89,7 +93,7 @@ jobs:
                       } catch (Exception e) {
                           Toast.makeText(MainActivity.this, "باز کردن پنجره ساخت PDF ناموفق بود: " + e.getMessage(), Toast.LENGTH_LONG).show();
                       }
-                  }, 600);
+                  }, 1000);
               });
           }
               }
@@ -101,6 +105,13 @@ jobs:
           path.write_text(updated, encoding="utf-8")
           print("Native WebView print now waits for report layout and uses A4 landscape.")
           PY
+
+      - name: Export patched Android native source
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-Native-Source-Patched
+          path: AndroidApp/app/src/main/java/ir/wastecontrol/app/MainActivity.java
+          if-no-files-found: error
 
       - name: Inject the current web app into Android assets
         shell: bash
