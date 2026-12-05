@@ -6124,7 +6124,7 @@ html body.custom-report-printing #reportBuilder .pareto-card{
       window.removeEventListener('afterprint',cleanup);
       document.removeEventListener('visibilitychange',onVisibility);
     }
-    window.__wasteV103PrintCleanup=cleanup;
+    window.__wasteV103PrintCleanup=function(){if(!activeCleanup)return false;cleanup();return true;};
     function onVisibility(){if(!document.hidden&&activeCleanup)setTimeout(cleanup,700);}
     button.addEventListener('click',function(){
       if(activeCleanup)cleanup();
