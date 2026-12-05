@@ -5442,3 +5442,211 @@ html body.custom-report-printing #reportBuilder #customReportChart svg{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<style id="parssahand-v82-menu-scroll-print">
+@media (max-width:900px),(pointer:coarse){
+ html body #mainApp.mobile-menu-open > .notice{
+   display:flex!important;align-items:center!important;justify-content:space-between!important;
+   flex-wrap:nowrap!important;gap:8px!important;width:100%!important;
+ }
+ html body #mainApp.mobile-menu-open > .notice #syncNow,
+ html body #mainApp.mobile-menu-open > .notice #logoutBtn{
+   display:inline-flex!important;visibility:visible!important;opacity:1!important;
+   position:static!important;flex:0 0 auto!important;min-width:78px!important;width:auto!important;
+   margin:0!important;padding:8px 11px!important;border:1px solid #c9dff0!important;
+   border-radius:9px!important;background:#fff!important;color:#082747!important;
+   font-size:12px!important;font-weight:800!important;
+ }
+ html body #mainApp.mobile-menu-open > .mobile-page-toolbar{display:none!important}
+ html body #mainApp.mobile-page-open > .mobile-page-toolbar #syncNow,
+ html body #mainApp.mobile-page-open > .mobile-page-toolbar #logoutBtn{
+   display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ }
+}
+#reportBuilder .custom-report-scrollbar-v81,
+#reportBuilder .custom-chart-scroll-controls-v80{display:none!important}
+@media print{
+ #reportBuilder .custom-report-scrollbar-v81,
+ #reportBuilder .custom-chart-scroll-controls-v80{display:none!important}
+}
+@page{size:A4 landscape;margin:5mm}
+html body.custom-report-printing{
+ display:block!important;width:287mm!important;height:200mm!important;min-height:200mm!important;
+ max-height:200mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important;
+}
+html body.custom-report-printing > #mainApp{
+ display:block!important;position:static!important;width:287mm!important;min-width:287mm!important;
+ max-width:287mm!important;height:200mm!important;min-height:200mm!important;max-height:200mm!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important;
+}
+html body.custom-report-printing #mainApp > #reportBuilder{
+ display:block!important;position:static!important;width:287mm!important;min-width:287mm!important;
+ max-width:287mm!important;height:200mm!important;max-height:200mm!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;background:#fff!important;
+}
+html body.custom-report-printing #reportBuilder > .report-builder-page{
+ display:block!important;position:relative!important;width:287mm!important;min-width:287mm!important;
+ max-width:287mm!important;height:190mm!important;min-height:0!important;max-height:190mm!important;
+ margin:0!important;padding:1mm!important;overflow:hidden!important;box-sizing:border-box!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;
+ transform-origin:top left!important;
+}
+html body.custom-report-printing #reportBuilder .dashboard-custom-report-card{
+ display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;background:#fff!important;
+}
+html body.custom-report-printing #reportBuilder h2{
+ display:block!important;margin:0 0 1mm!important;padding:0!important;text-align:center!important;
+ font:900 12pt Tahoma,Arial,sans-serif!important;color:#142c43!important;
+}
+html body.custom-report-printing #reportBuilder .print-meta-v82{
+ display:flex!important;justify-content:space-between!important;gap:2mm!important;width:100%!important;
+ margin:0 0 2mm!important;padding:1mm!important;border-top:1px solid #52677b!important;
+ border-bottom:1px solid #52677b!important;direction:rtl!important;white-space:nowrap!important;
+ font:8pt Tahoma,Arial,sans-serif!important;color:#172b3f!important;
+}
+html body.custom-report-printing #reportBuilder .custom-report-controls,
+html body.custom-report-printing #reportBuilder .actions,
+html body.custom-report-printing #reportBuilder .station-cause-report-note,
+html body.custom-report-printing #reportBuilder button,
+html body.custom-report-printing #reportBuilder input,
+html body.custom-report-printing #reportBuilder select,
+html body.custom-report-printing #reportBuilder label,
+html body.custom-report-printing #reportBuilder .custom-report-scrollbar-v81,
+html body.custom-report-printing #reportBuilder .custom-chart-scroll-controls-v80{display:none!important}
+html body.custom-report-printing #reportBuilder .table-wrap,
+html body.custom-report-printing #reportBuilder .pareto-card{
+ display:block!important;position:static!important;float:none!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;margin:0 0 2mm!important;padding:1mm!important;overflow:visible!important;
+ border:1px solid #9aabba!important;border-radius:1mm!important;box-shadow:none!important;background:#fff!important;
+ box-sizing:border-box!important;break-inside:avoid!important;page-break-inside:avoid!important;
+}
+html body.custom-report-printing #reportBuilder #customReportTable{
+ display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ table-layout:fixed!important;border-collapse:collapse!important;font:6.5pt Tahoma,Arial,sans-serif!important;
+}
+html body.custom-report-printing #reportBuilder #customReportTable th,
+html body.custom-report-printing #reportBuilder #customReportTable td{
+ display:table-cell!important;min-width:0!important;max-width:none!important;padding:.7mm .5mm!important;
+ border:1px solid #708596!important;font:6.5pt/1.1 Tahoma,Arial,sans-serif!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+html body.custom-report-printing #reportBuilder #customReportTable th{background:#e8eef5!important;print-color-adjust:exact}
+html body.custom-report-printing #reportBuilder .pareto-title{
+ display:block!important;text-align:center!important;font:800 8pt Tahoma,Arial,sans-serif!important;margin:0 0 1mm!important;
+}
+html body.custom-report-printing #reportBuilder #customReportChart{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ max-height:65mm!important;overflow:hidden!important;text-align:center!important;
+}
+html body.custom-report-printing #reportBuilder #customReportChart svg{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ max-height:63mm!important;height:auto!important;margin:0 auto!important;
+}
+</style>
+<script id="parssahand-v82-menu-scroll-print-controller">
+(function(){
+ 'use strict';
+ function byId(id){return document.getElementById(id);}
+ function isMobile(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'') ||
+   !!(window.matchMedia&&(window.matchMedia('(max-width:900px)').matches||window.matchMedia('(pointer:coarse)').matches));}
+ function arrangeActions(){
+   var app=byId('mainApp'),notice=app&&app.querySelector(':scope > .notice'),
+       toolbar=byId('mobilePageToolbar'),sync=byId('syncNow'),logout=byId('logoutBtn');
+   if(!app||!notice||!toolbar||!isMobile())return;
+   var target=app.classList.contains('mobile-menu-open')?notice:
+     (app.classList.contains('mobile-page-open')?toolbar:null);
+   if(target){
+     if(sync&&sync.parentNode!==target)target.appendChild(sync);
+     if(logout&&logout.parentNode!==target)target.appendChild(logout);
+   }
+ }
+ function watchMenu(){
+   var app=byId('mainApp');if(!app)return;
+   arrangeActions();
+   new MutationObserver(function(){arrangeActions();}).observe(app,{attributes:true,attributeFilter:['class']});
+   window.addEventListener('resize',arrangeActions);
+ }
+ function removeScrollExtras(root){
+   (root||document).querySelectorAll('.custom-report-scrollbar-v81,.custom-chart-scroll-controls-v80').forEach(function(n){n.remove();});
+   var chart=byId('customReportChart');
+   if(chart)chart.style.overflowX='visible';
+   var table=byId('customReportTable');
+   var wrap=table&&(table.closest('.table-wrap')||table.parentElement);
+   if(wrap)wrap.style.overflowX='visible';
+ }
+ function watchReport(){
+   var report=byId('reportBuilder');if(!report)return;
+   removeScrollExtras(report);
+   new MutationObserver(function(){removeScrollExtras(report);}).observe(report,{childList:true,subtree:true});
+ }
+ function dateValue(id){
+   var e=document.querySelector('[data-date-display="'+id+'"]'),v=e?(e.textContent||'').trim():'';
+   return (!v||v.indexOf('انتخاب تاریخ')>=0)?'—':v;
+ }
+ function selectValue(id){
+   var e=byId(id);return e&&e.selectedIndex>=0?(e.options[e.selectedIndex].textContent||'').trim():'—';
+ }
+ function installPrint(){
+   var old=byId('printCustomReportBtn');if(!old||old.dataset.v82Bound==='1')return;
+   var button=old.cloneNode(true);old.parentNode.replaceChild(button,old);button.dataset.v82Bound='1';
+   function printOnlyReport(){
+     var source=byId('reportBuilder'),table=byId('customReportTable'),body=table&&table.tBodies&&table.tBodies[0];
+     if(!source||!table||!body||!body.rows.length||(body.textContent||'').indexOf('برای ساخت گزارش')>=0){
+       alert('ابتدا گزارش را با دکمه «ساخت گزارش» آماده کنید.');return;
+     }
+     var clone=source.cloneNode(true),page=clone.querySelector('.report-builder-page'),
+         card=clone.querySelector('.dashboard-custom-report-card'),tableWrap=clone.querySelector('.table-wrap');
+     if(!page||!card||!tableWrap){alert('ساختار جدول و نمودار گزارش برای چاپ پیدا نشد.');return;}
+     clone.querySelectorAll('.custom-report-scrollbar-v81,.custom-chart-scroll-controls-v80,.custom-report-controls,.actions,.station-cause-report-note,button,input,select,label').forEach(function(n){n.remove();});
+     var meta=document.createElement('div');meta.className='print-meta-v82';
+     [
+       'از تاریخ: '+dateValue('customReportFrom'),
+       'تا تاریخ: '+dateValue('customReportTo'),
+       'گزارش بر اساس: '+selectValue('reportDimension'),
+       'مقدار موردنظر: '+selectValue('customReportValue')
+     ].forEach(function(v){var span=document.createElement('span');span.textContent=v;meta.appendChild(span);});
+     card.insertBefore(meta,tableWrap);
+     var host=document.createElement('div');host.id='mainApp';host.className='wrap';
+     host.appendChild(clone);
+     var saved=document.createDocumentFragment(),bodyEl=document.body,finished=false;
+     function cleanup(){
+       if(finished)return;finished=true;
+       if(host.parentNode)host.remove();
+       bodyEl.appendChild(saved);
+       bodyEl.classList.remove('custom-report-printing');
+       window.removeEventListener('afterprint',cleanup);
+       document.removeEventListener('visibilitychange',onVisibility);
+     }
+     function onVisibility(){if(!document.hidden&&bodyEl.classList.contains('custom-report-printing'))setTimeout(cleanup,500);}
+     try{
+       while(bodyEl.firstChild)saved.appendChild(bodyEl.firstChild);
+       bodyEl.appendChild(host);
+       bodyEl.classList.add('custom-report-printing');
+       var natural=Math.max(page.scrollHeight,page.offsetHeight,1);
+       var scale=Math.min(1,715/natural);
+       page.style.transform='scale('+scale+')';
+       page.style.transformOrigin='top left';
+       void bodyEl.offsetHeight;void host.offsetHeight;void page.offsetHeight;
+     }catch(e){
+       if(host.parentNode)host.remove();bodyEl.appendChild(saved);
+       bodyEl.classList.remove('custom-report-printing');
+       alert('آماده‌سازی چاپ ناموفق بود: '+(e.message||e));return;
+     }
+     window.addEventListener('afterprint',cleanup);
+     document.addEventListener('visibilitychange',onVisibility);
+     try{
+       if(window.WasteApp&&typeof window.WasteApp.printDashboardPdf==='function'){
+         window.WasteApp.printDashboardPdf('گزارش‌ساز مدیریت');
+       }else if(typeof window.print==='function'){window.print();}
+       else throw new Error('سرویس چاپ در این محیط در دسترس نیست.');
+     }catch(e){cleanup();alert('اجرای چاپ ناموفق بود: '+(e.message||e));return;}
+     setTimeout(cleanup,180000);
+   }
+   button.addEventListener('click',printOnlyReport);
+   window.printCustomReport=printOnlyReport;
+ }
+ function init(){watchMenu();watchReport();installPrint();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
