@@ -48,10 +48,6 @@ jobs:
           found = []
           for path in sources:
               source = path.read_text(encoding="utf-8")
-          whole_document_marker = "        webView = new WebView(this);"
-          if whole_document_marker not in source:
-              raise SystemExit("Could not locate WebView construction for whole-document printing fix.")
-          source = source.replace(whole_document_marker, "        WebView.enableSlowWholeDocumentDraw();\\n" + whole_document_marker, 1)
               updated, count = pattern.subn(r"\1.asLandscape()", source)
               if count:
                   path.write_text(updated, encoding="utf-8")
@@ -70,6 +66,10 @@ jobs:
           import re
           path = Path("AndroidApp/app/src/main/java/ir/wastecontrol/app/MainActivity.java")
           source = path.read_text(encoding="utf-8")
+          whole_document_marker = "        webView = new WebView(this);"
+          if whole_document_marker not in source:
+              raise SystemExit("Could not locate WebView construction for whole-document printing fix.")
+          source = source.replace(whole_document_marker, "        WebView.enableSlowWholeDocumentDraw();\\n" + whole_document_marker, 1)
           pattern = re.compile(r"@JavascriptInterface public void printDashboardPdf\(String title\) \{.*?\n        \}\n    \}\n\n    private class DownloadBridge", re.S)
           replacement = '''@JavascriptInterface public void printDashboardPdf(String title) {
               runOnUiThread(() -> {
