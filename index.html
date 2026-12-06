@@ -1178,6 +1178,31 @@ html body #reportBuilder .dashboard-custom-report-card > .pareto-card svg{
 }
 </style>
 
+<style id="waste-v119-dynamic-chart-print">
+/* The chart plot occupies the same printable width as the report table. */
+html body #reportBuilder .dashboard-custom-report-card>.pareto-card{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;
+}
+html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customReportChart{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;overflow:visible!important;margin:0!important;
+}
+html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customReportChart svg{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;margin:0!important;box-sizing:border-box!important;
+}
+@media print{
+ html body.custom-report-printing #reportBuilder .dashboard-custom-report-card>.pareto-card,
+ html body.custom-report-printing #reportBuilder .dashboard-custom-report-card>.pareto-card #customReportChart{
+  width:100%!important;min-width:0!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;
+  overflow:visible!important;box-sizing:border-box!important;
+ }
+ html body.custom-report-printing #reportBuilder #customReportChart svg{
+  width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;
+ }
+}
+</style>
 </head>
 <body>
 
@@ -2274,10 +2299,17 @@ function renderCustom3DBarChart_(hostId,entries){
   var host=document.getElementById(hostId);if(!host)return;
   var data=(entries||[]).filter(function(e){return Number(e.value)>0;});
   if(!data.length){host.innerHTML='<div class="chart-empty">داده‌ای برای نمایش وجود ندارد</div>';return;}
-  var width=Math.max(900,data.length*76),left=62,right=42,top=42,plotH=250,bottom=150,height=top+plotH+bottom;
-  var plotW=width-left-right,step=plotW/data.length,barW=Math.max(12,Math.min(42,step*.48)),depth=Math.min(12,barW*.28),max=Math.max.apply(null,data.map(function(e){return Number(e.value)||0;}));
+  /* Responsive report chart: fixed logical canvas scales to the table width.
+     Every category gets one slot; bar thickness and gaps adapt to category count. */
+  var width=1000,left=68,right=18,top=42,plotH=250,bottom=150,height=top+plotH+bottom;
+  var plotW=width-left-right,step=plotW/data.length;
+  var barW=Math.max(2,Math.min(38,step*.70)),depth=Math.min(10,barW*.22);
+  var max=Math.max.apply(null,data.map(function(e){return Number(e.value)||0;}));
   var out=[];
-  [0,.25,.5,.75,1].forEach(function(t){var y=top+plotH-t*plotH;out.push('<line x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'" stroke="#d5e2ee" stroke-dasharray="4 4"/><text class="chart-numeric" x="'+(left-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#496779">'+esc(fmt(max*t))+'</text>');});
+  [0,.25,.5,.75,1].forEach(function(t){
+    var y=top+plotH-t*plotH;
+    out.push('<line x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'" stroke="#d5e2ee" stroke-dasharray="4 4"/><text class="chart-numeric" x="'+(left-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#496779">'+esc(fmt(max*t))+'</text>');
+  });
   data.forEach(function(e,i){
     var x=left+step*i+(step-barW)/2,val=Number(e.value)||0,bh=plotH*val/max,y=top+plotH-bh;
     var front='#168f9b',side='#0c6879',topFace='#55bdc0';
@@ -2288,10 +2320,10 @@ function renderCustom3DBarChart_(hostId,entries){
     var lx=x+barW/2;
     out.push('<text class="chart-label" x="'+lx+'" y="'+(top+plotH+12)+'" text-anchor="start" dominant-baseline="hanging" direction="rtl" unicode-bidi="plaintext" transform="rotate(-90 '+lx+' '+(top+plotH+12)+')" font-size="11" font-weight="700" fill="#334e68"><title>'+esc(e.label)+'</title>'+esc(e.label)+'</text>');
   });
-  host.style.overflowX='auto';host.style.maxWidth='100%';
-  host.innerHTML='<svg width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="نمودار میله‌ای سه‌بعدی وزن ضایعات">'+out.join('')+'</svg><div class="pareto-legend"><span><i class="pareto-key" style="background:#168f9b"></i>وزن کل (گرم)</span></div>';
+  host.style.width='100%';host.style.minWidth='0';host.style.maxWidth='100%';
+  host.style.overflowX='visible';host.style.overflowY='visible';
+  host.innerHTML='<svg width="100%" height="auto" viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="none" role="img" aria-label="نمودار میله‌ای وزن ضایعات؛ '+data.length+' دسته">'+out.join('')+'</svg><div class="pareto-legend"><span><i class="pareto-key" style="background:#168f9b"></i>وزن کل (گرم)</span></div>';
 }
-
 function buildCustomReportWithData_(){
   var btn=document.getElementById('buildCustomReportBtn');
   var note=document.getElementById('customReportRangeNote');
