@@ -80,7 +80,7 @@ jobs:
           ]
           for imp in required_imports:
               if imp not in source:
-                  source = source.replace("import android.print.PrintAttributes;", "import android.print.PrintAttributes;\\n" + imp, 1)
+                  source = source.replace("import android.print.PrintAttributes;", "import android.print.PrintAttributes;\n" + imp, 1)
 
           pattern = re.compile(r"@JavascriptInterface public void printDashboardPdf\(String title\) \{.*?\n        \}\n    \}\n\n    private class DownloadBridge", re.S)
           replacement = '''@JavascriptInterface public void printDashboardPdf(String title) {
