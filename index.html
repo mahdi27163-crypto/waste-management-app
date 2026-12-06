@@ -1133,6 +1133,51 @@ html body #recordsTable td:nth-child(8){min-width:92px!important}
   body.custom-report-printing #reportBuilder .waste-v104-print-meta{display:flex!important;font-size:8pt!important;margin:0 0 2mm!important;padding:1mm!important}
 }
 </style>
+
+<style id="waste-v117-chart-toolbar-fix">
+/* Align the custom report chart frame exactly with the report table frame. */
+html body #reportBuilder .dashboard-custom-report-card > .table-wrap:has(> #customReportTable),
+html body #reportBuilder .dashboard-custom-report-card > .pareto-card{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  align-self:stretch!important;
+}
+html body #reportBuilder .dashboard-custom-report-card > .pareto-card{
+  padding:12px!important;
+}
+html body #reportBuilder .dashboard-custom-report-card > .pareto-card #customReportChart,
+html body #reportBuilder .dashboard-custom-report-card > .pareto-card .pareto-chart,
+html body #reportBuilder .dashboard-custom-report-card > .pareto-card svg{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+/* Keep the blue page toolbar pinned to the top of the mobile scrolling viewport. */
+@media (max-width:900px),(pointer:coarse){
+  html body #mainApp.mobile-page-open > .mobile-page-toolbar{
+    position:sticky!important;
+    top:0!important;
+    align-self:stretch!important;
+    flex:0 0 auto!important;
+    z-index:10000!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    margin-top:0!important;
+    background:linear-gradient(110deg,#073b78,#087bc4)!important;
+    box-shadow:0 5px 16px rgba(4,35,68,.24)!important;
+  }
+}
+</style>
+
 </head>
 <body>
 
