@@ -70,6 +70,18 @@ jobs:
           if whole_document_marker not in source:
               raise SystemExit("Could not locate WebView construction for whole-document printing fix.")
           source = source.replace(whole_document_marker, "        WebView.enableSlowWholeDocumentDraw();\n" + whole_document_marker, 1)
+          required_imports = [
+              "import android.print.PrintDocumentAdapter;",
+              "import android.print.PrintDocumentInfo;",
+              "import android.print.PageRange;",
+              "import android.os.CancellationSignal;",
+              "import android.os.ParcelFileDescriptor;",
+              "import android.os.Bundle;"
+          ]
+          for imp in required_imports:
+              if imp not in source:
+                  source = source.replace("import android.print.PrintAttributes;", "import android.print.PrintAttributes;\\n" + imp, 1)
+
           pattern = re.compile(r"@JavascriptInterface public void printDashboardPdf\(String title\) \{.*?\n        \}\n    \}\n\n    private class DownloadBridge", re.S)
           replacement = '''@JavascriptInterface public void printDashboardPdf(String title) {
               runOnUiThread(() -> {
@@ -101,7 +113,29 @@ jobs:
                                       .build();
                                   webView.requestLayout();
                                   webView.invalidate();
-                                  manager.print(jobName, webView.createPrintDocumentAdapter(jobName), attributes);
+                                  PrintDocumentAdapter delegate = webView.createPrintDocumentAdapter(jobName);
+                                  PrintDocumentAdapter stableAdapter = new PrintDocumentAdapter() {
+                                      @Override public void onStart() { delegate.onStart(); }
+                                      @Override public void onLayout(android.print.PrintAttributes oldAttributes,
+                                              android.print.PrintAttributes newAttributes,
+                                              CancellationSignal cancellationSignal,
+                                              LayoutResultCallback callback, Bundle extras) {
+                                          delegate.onLayout(oldAttributes, newAttributes, cancellationSignal, callback, extras);
+                                      }
+                                      @Override public void onWrite(PageRange[] pages, ParcelFileDescriptor destination,
+                                              CancellationSignal cancellationSignal, WriteResultCallback callback) {
+                                          delegate.onWrite(pages, destination, cancellationSignal, callback);
+                                      }
+                                      @Override public void onFinish() {
+                                          try { delegate.onFinish(); }
+                                          finally {
+                                              if (webView != null) webView.postDelayed(() ->
+                                                  webView.evaluateJavascript(
+                                                      "if(window.__wasteV103PrintCleanup)window.__wasteV103PrintCleanup();", null), 250);
+                                          }
+                                      }
+                                  };
+                                  manager.print(jobName, stableAdapter, attributes);
                               } catch (Exception e) {
                                   Toast.makeText(MainActivity.this, "ساخت PDF ناموفق بود: " + e.getMessage(), Toast.LENGTH_LONG).show();
                                   if (webView != null) webView.evaluateJavascript("if(window.__wasteV103PrintCleanup)window.__wasteV103PrintCleanup();", null);
