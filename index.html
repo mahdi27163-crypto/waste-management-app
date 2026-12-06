@@ -6162,11 +6162,8 @@ html body.custom-report-printing #reportBuilder .pareto-card{
         document.body.classList.remove('custom-report-printing','pdf-exporting','waste-v103-printing');
         if(state.meta&&state.meta.parentNode)state.meta.parentNode.removeChild(state.meta);
       }catch(e){}
-      window.removeEventListener('afterprint',cleanup);
-      document.removeEventListener('visibilitychange',onVisibility);
     }
     window.__wasteV103PrintCleanup=function(){if(!activeCleanup)return false;cleanup();return true;};
-    function onVisibility(){if(!document.hidden&&activeCleanup)setTimeout(cleanup,900);}
     button.addEventListener('click',function(){
       if(activeCleanup)cleanup();
       var report=document.getElementById('reportBuilder');
@@ -6202,11 +6199,8 @@ html body.custom-report-printing #reportBuilder .pareto-card{
       if(!window.WasteApp||typeof window.WasteApp.printDashboardPdf!=='function'){
         cleanup();alert('ارتباط چاپ بومی اندروید برقرار نیست.');return;
       }
-      window.addEventListener('afterprint',cleanup);
-      document.addEventListener('visibilitychange',onVisibility);
       try{
         window.WasteApp.printDashboardPdf('گزارش ضایعات');
-        setTimeout(function(){if(activeCleanup)cleanup();},30000);
       }catch(e){cleanup();alert('بازکردن چاپ/PDF ناموفق بود: '+(e&&e.message?e.message:'خطای نامشخص'));}
     });
   }
