@@ -81,7 +81,7 @@ jobs:
                   webView.requestLayout();
                   webView.invalidate();
                   webView.evaluateJavascript(
-                      "(function(){var r=document.getElementById('reportBuilder');var h=document.getElementById('wasteV103PrintHost');var t=document.getElementById('customReportTable');var b=t&&t.tBodies&&t.tBodies[0];return !!(document.body&&document.body.classList.contains('waste-v103-printing')&&r&&h&&r.parentNode===h&&t&&b&&b.rows.length>0);})()",
+                      "(function(){var r=document.getElementById('reportBuilder');var a=document.getElementById('mainApp');var t=document.getElementById('customReportTable');var b=t&&t.tBodies&&t.tBodies[0];var c=document.getElementById('customReportChart');return !!(document.body&&document.body.classList.contains('custom-report-printing')&&r&&a&&r.parentNode===a&&t&&b&&b.rows.length>0&&r.getBoundingClientRect().width>0&&(!c||c.getBoundingClientRect().width>0));})()",
                       ready -> {
                           if (!"true".equals(ready)) {
                               Toast.makeText(MainActivity.this, "گزارش هنوز برای چاپ آماده نیست؛ دوباره چاپ را اجرا کنید.", Toast.LENGTH_LONG).show();
@@ -106,7 +106,7 @@ jobs:
                                   Toast.makeText(MainActivity.this, "ساخت PDF ناموفق بود: " + e.getMessage(), Toast.LENGTH_LONG).show();
                                   if (webView != null) webView.evaluateJavascript("if(window.__wasteV103PrintCleanup)window.__wasteV103PrintCleanup();", null);
                               }
-                          }, 900);
+                          }, 1400);
                       });
               });
           }
