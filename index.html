@@ -1856,12 +1856,23 @@ function deleteRecord(id) {
   }
 }
 
+var sharedHistoryRecords = [];
+function refreshSharedHistory(silent){
+  if(!auth || !navigator.onLine) return Promise.resolve(false);
+  return apiCall('listDashboardRecords',{}).then(function(data){
+    if(!data || !Array.isArray(data.records)) throw new Error('فهرست مشترک سوابق معتبر نیست.');
+    sharedHistoryRecords=data.records; renderRecords(); return true;
+  }).catch(function(err){
+    if(!silent) alert('دریافت سوابق مشترک انجام نشد: '+err.message);
+    renderRecords(); return false;
+  });
+}
 function filteredRecords() {
   var from = document.getElementById("fromDate").value;
   var to = document.getElementById("toDate").value;
   var p = document.getElementById("filterProduct").value;
   var q = document.getElementById("searchText").value.trim().toLowerCase();
-  return db.records.filter(function(r) {
+  return sharedHistoryRecords.filter(function(r) {
     if (from && r.date < from) return false;
     if (to && r.date > to) return false;
     if (p && r.product !== p) return false;
@@ -1878,15 +1889,15 @@ function buildTableHead(headId, causeNames) {
   if (!head) return;
   var names = Array.isArray(causeNames) ? causeNames : db.master.causes;
   var causesHTML = names.map(function(c){return '<th class="numeric-cell cause-numeric-cell">' + esc(c) + '</th>';}).join("");
-  var showOwner = !!(auth && auth.role==='admin' && headId==='recordsHead');
+  var showOwner = headId==='recordsHead';
   // Build an explicit column grid so browser intrinsic text sizing cannot widen numeric columns.
   var table = head.closest('table');
   if (table) {
     var widths = [50,78,50,108,92,50,96,96,50];
     for (var wi = 0; wi < names.length; wi++) widths.push(50);
     widths.push(50,120);
-    if (showOwner) widths.push(80);
-    widths.push(100);
+    if (showOwner) widths.push(100);
+    else widths.push(100);
     var oldCols = table.querySelector('colgroup');
     if (oldCols) oldCols.remove();
     var colgroup = document.createElement('colgroup');
@@ -1900,7 +1911,7 @@ function buildTableHead(headId, causeNames) {
     '<th rowspan="2" class="numeric-cell">ردیف</th><th rowspan="2">تاریخ ثبت</th><th rowspan="2" class="numeric-cell">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2" class="numeric-cell">کد دستگاه</th>' +
     '<th colspan="2">مشخصه محصول</th><th rowspan="2" class="numeric-cell">تعداد</th>' +
     '<th colspan="' + names.length + '" class="bg-green">علت / وزن (گرم)</th>' +
-    '<th rowspan="2" class="numeric-cell total">جمع کل</th><th rowspan="2">توضیحات</th>' + (showOwner?'<th rowspan="2">ثبت‌کننده</th>':'') + '<th rowspan="2">عملیات</th></tr><tr>' +
+    '<th rowspan="2" class="numeric-cell total">جمع کل</th><th rowspan="2">توضیحات</th>' + (showOwner?'<th rowspan="2">ثبت‌کننده</th>':'<th rowspan="2">عملیات</th>') + '</tr><tr>' +
     '<th>قطعه</th><th>محصول</th>' + causesHTML + '</tr>';
 }
 
@@ -1911,7 +1922,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
   if (!body) return;
 
   if (!records.length) {
-    body.innerHTML = '<tr><td colspan="' + (13 + tableCauses.length) + '" style="text-align:center;padding:30px;color:var(--text-muted)">داده‌ای وجود ندارد.</td></tr>';
+    body.innerHTML = '<tr><td colspan="' + ((bodyId==='recordsBody'?12:13) + tableCauses.length) + '" style="text-align:center;padding:30px;color:var(--text-muted)">داده‌ای وجود ندارد.</td></tr>';
     if (foot) foot.innerHTML = '';
   } else {
     body.innerHTML = records.map(function(r, i) {
@@ -1923,10 +1934,10 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
         var val = num(weightByCause[causeKey(c)]);
         return '<td class="numeric-cell cause-numeric-cell">' + (val > 0 ? fmt(val) : '') + '</td>';
       }).join("");
-      var actionsHtml = showActions
-        ? '<td><button class="small secondary" onclick="editRecord(\'' + r.id + '\')">ویرایش</button> <button class="small danger" onclick="deleteRecord(\'' + r.id + '\')">حذف</button></td>'
-        : '<td></td>';
-      var ownerCell = (auth && auth.role==='admin' && bodyId==='recordsBody') ? '<td>' + esc(r.createdBy || r.owner || '—') + '</td>' : '';
+      var actionsHtml = bodyId==='recordsBody' ? '' : (showActions
+        ? '<td><button class="small secondary" onclick="editRecord(\\'' + r.id + '\\')">ویرایش</button> <button class="small danger" onclick="deleteRecord(\\'' + r.id + '\\')">حذف</button></td>'
+        : '<td></td>');
+      var ownerCell = bodyId==='recordsBody' ? '<td>' + esc(r.createdBy || r.owner || '—') + '</td>' : '';
       return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
     }).join("");
 
@@ -1937,8 +1948,9 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
         var s = records.reduce(function(acc, r){ var idx = (r.causes || []).findIndex(function(name){return causeKey(name)===causeKey(c);}); return acc + (idx >= 0 ? num(r.weights && r.weights[idx]) : 0); }, 0);
         return '<td class="numeric-cell cause-numeric-cell">' + (s > 0 ? fmt(s) : '') + '</td>';
       }).join("");
-      var ownerFoot = (auth && auth.role==='admin' && bodyId==='recordsBody') ? '<td></td>' : '';
-      foot.innerHTML = '<tr><td colspan="8">جمع کل</td><td class="numeric-cell">' + fmt(sumQty) + '</td>' + causeSums + '<td class="numeric-cell total">' + fmt(sumTotal) + '</td><td></td>' + ownerFoot + '<td></td></tr>';
+      var ownerFoot = bodyId==='recordsBody' ? '<td></td>' : '';
+      var actionFoot = bodyId==='recordsBody' ? '' : '<td></td>';
+      foot.innerHTML = '<tr><td colspan="8">جمع کل</td><td class="numeric-cell">' + fmt(sumQty) + '</td>' + causeSums + '<td class="numeric-cell total">' + fmt(sumTotal) + '</td><td></td>' + ownerFoot + actionFoot + '</tr>';
     }
   }
 
@@ -1955,8 +1967,7 @@ function renderEntryHistory() {
 
 function renderRecords() {
   buildTableHead("recordsHead");
-  var canEdit = !auth || auth.role==='admin' || (auth.permissions||[]).indexOf('entry')>=0;
-  renderExcelLikeTable("recordsBody", "recordsFoot", filteredRecords(), canEdit, "recordCount");
+  renderExcelLikeTable("recordsBody", "recordsFoot", filteredRecords(), false, "recordCount");
 }
 
 function groupSum(rows, key) {
@@ -2532,7 +2543,7 @@ document.querySelectorAll(".tab").forEach(function(b) {
   b.addEventListener("click", function() {
     document.querySelectorAll(".tab,.panel").forEach(function(x){ x.classList.remove("active"); });
     b.classList.add("active"); document.getElementById(b.dataset.tab).classList.add("active");
-    if (b.dataset.tab === "records") renderRecords();
+    if (b.dataset.tab === "records") refreshSharedHistory(false);
     if (b.dataset.tab === "dashboardManagement") { renderReports(); refreshDashboardData(false); }
     if (b.dataset.tab === "reportBuilder") {
       refreshCustomReportOptions();
