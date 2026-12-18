@@ -1935,7 +1935,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
         return '<td class="numeric-cell cause-numeric-cell">' + (val > 0 ? fmt(val) : '') + '</td>';
       }).join("");
       var actionsHtml = bodyId==='recordsBody' ? '' : (showActions
-        ? '<td><button class="small secondary" onclick="editRecord(\\'' + r.id + '\\')">ویرایش</button> <button class="small danger" onclick="deleteRecord(\\'' + r.id + '\\')">حذف</button></td>'
+        ? '<td><button class="small secondary" onclick="editRecord(\'' + r.id + '\')">ویرایش</button> <button class="small danger" onclick="deleteRecord(\'' + r.id + '\')">حذف</button></td>'
         : '<td></td>');
       var ownerCell = bodyId==='recordsBody' ? '<td>' + esc(r.createdBy || r.owner || '—') + '</td>' : '';
       return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
