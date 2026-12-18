@@ -2806,6 +2806,8 @@ function showApp(){
   document.getElementById('whoAmI').textContent='کاربر: '+auth.username;
   document.getElementById('adminTab').style.display=auth.role==='admin'?'':'none';
   var allowed=auth.role==='admin'?['entry','records','reports','dashboardManagement','reportBuilder','master']:((auth.permissions&&auth.permissions.length)?auth.permissions.slice():['entry']);
+  // Shared history is a read-only page available to every signed-in account.
+  if(allowed.indexOf('records')<0) allowed.push('records');
   if(allowed.indexOf('reports')>=0 && allowed.indexOf('dashboardManagement')<0) allowed.push('dashboardManagement');
   if((auth.role==='admin'||allowed.indexOf('reports')>=0||allowed.indexOf('dashboardManagement')>=0)&&allowed.indexOf('reportBuilder')<0)allowed.push('reportBuilder');
   document.querySelectorAll('.tabs .tab').forEach(function(tab){ tab.style.display=(tab.dataset.tab==='admin'?(auth.role==='admin'?'':'none'):(allowed.indexOf(tab.dataset.tab)>=0?'':'none')); });
