@@ -2541,17 +2541,32 @@ function renderAll() {
 
 document.querySelectorAll(".tab").forEach(function(b) {
   b.addEventListener("click", function() {
+    if(!auth)return;
+    var role=String(auth.role||'user').trim().toLowerCase();
+    var permissions=Array.isArray(auth.permissions)?auth.permissions:[];
+    var target=b.dataset.tab;
+    var permitted=target==='entry'||target==='records'||
+      (role==='admin'&&(target==='admin'||target==='master'||target==='dashboardManagement'||target==='reportBuilder'))||
+      (role!=='admin'&&permissions.indexOf(target)>=0)||
+      (permissions.indexOf('reports')>=0&&(target==='dashboardManagement'||target==='reportBuilder'));
+    if(!permitted){
+      b.style.setProperty('display','none','important');
+      b.disabled=true;
+      return;
+    }
     document.querySelectorAll(".tab,.panel").forEach(function(x){ x.classList.remove("active"); });
-    b.classList.add("active"); document.getElementById(b.dataset.tab).classList.add("active");
-    if (b.dataset.tab === "records") refreshSharedHistory(false);
-    if (b.dataset.tab === "dashboardManagement") { renderReports(); refreshDashboardData(false); }
-    if (b.dataset.tab === "reportBuilder") {
+    b.classList.add("active");
+    var panel=document.getElementById(target);
+    if(panel)panel.classList.add("active");
+    if (target === "records") refreshSharedHistory(false);
+    if (target === "dashboardManagement") { renderReports(); refreshDashboardData(false); }
+    if (target === "reportBuilder") {
       refreshCustomReportOptions();
-      if(auth&&(auth.role==='admin'||(auth.permissions||[]).indexOf('reports')>=0)&&navigator.onLine){
+      if(auth&&(role==='admin'||permissions.indexOf('reports')>=0)&&navigator.onLine){
         refreshDashboardData(true).then(refreshCustomReportOptions);
       }
     }
-    if (b.dataset.tab === "master") renderMasterLists();
+    if (target === "master") renderMasterLists();
   });
 });
 
@@ -2804,18 +2819,38 @@ function showApp(){
   document.getElementById('authGate').style.display='none';
   document.getElementById('mainApp').style.display='block';
   document.getElementById('whoAmI').textContent='کاربر: '+auth.username;
-  document.getElementById('adminTab').style.display=auth.role==='admin'?'':'none';
-  var allowed=auth.role==='admin'?['entry','records','reports','dashboardManagement','reportBuilder','master']:((auth.permissions&&auth.permissions.length)?auth.permissions.slice():['entry']);
-  // Shared history is a read-only page available to every signed-in account.
-  if(allowed.indexOf('records')<0) allowed.push('records');
-  if(allowed.indexOf('reports')>=0 && allowed.indexOf('dashboardManagement')<0) allowed.push('dashboardManagement');
-  if((auth.role==='admin'||allowed.indexOf('reports')>=0||allowed.indexOf('dashboardManagement')>=0)&&allowed.indexOf('reportBuilder')<0)allowed.push('reportBuilder');
-  document.querySelectorAll('.tabs .tab').forEach(function(tab){ tab.style.display=(tab.dataset.tab==='admin'?(auth.role==='admin'?'':'none'):(allowed.indexOf(tab.dataset.tab)>=0?'':'none')); });
-  document.querySelectorAll('.panel').forEach(function(panel){ if(panel.id!=='admin' && allowed.indexOf(panel.id)<0) panel.classList.remove('active'); });
+
+  // Normalize the session permissions once, then apply them to both navigation
+  // and click handling. Admin-only pages must never be exposed by CSS overrides.
+  var role=String(auth.role||'user').trim().toLowerCase();
+  var permissions=Array.isArray(auth.permissions)?auth.permissions.map(function(x){return String(x).trim();}):[];
+  var isAdmin=role==='admin';
+  var allowed=isAdmin?['entry','records','dashboardManagement','reportBuilder','master','admin']:permissions.slice();
+  if(allowed.indexOf('entry')<0 && isAdmin)allowed.push('entry');
+  if(allowed.indexOf('records')<0)allowed.push('records');
+  if(permissions.indexOf('reports')>=0 || isAdmin){
+    if(allowed.indexOf('dashboardManagement')<0)allowed.push('dashboardManagement');
+    if(allowed.indexOf('reportBuilder')<0)allowed.push('reportBuilder');
+  }
+  if(!isAdmin){
+    allowed=allowed.filter(function(id){return id!=='admin'&&id!=='master';});
+  }
+
+  document.querySelectorAll('.tabs .tab').forEach(function(tab){
+    var visible=allowed.indexOf(tab.dataset.tab)>=0;
+    tab.style.setProperty('display',visible?'flex':'none','important');
+    tab.setAttribute('aria-hidden',visible?'false':'true');
+    tab.disabled=!visible;
+    tab.classList.remove('active');
+  });
+  document.querySelectorAll('.panel').forEach(function(panel){
+    panel.classList.remove('active');
+    if(allowed.indexOf(panel.id)<0)panel.setAttribute('aria-hidden','true');
+    else panel.removeAttribute('aria-hidden');
+  });
   var initialTab=['entry','records','dashboardManagement','reportBuilder','master'].find(function(id){return allowed.indexOf(id)>=0;}) || 'entry';
   var mobileWorkspace=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'') || !!(window.matchMedia && (window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches));
   if(mobileWorkspace){
-    document.querySelectorAll('.tabs .tab,.panel').forEach(function(x){x.classList.remove('active');});
     document.getElementById('mainApp').classList.add('mobile-menu-open');
     document.getElementById('mainApp').classList.remove('mobile-page-open');
   }else{
@@ -2823,7 +2858,7 @@ function showApp(){
     var initialPanel=document.getElementById(initialTab); if(initialPanel)initialPanel.classList.add('active');
   }
   renderAll(); updateSyncStatus();
-  if(auth.role==='admin' || (auth.permissions||[]).indexOf('reports')>=0) refreshDashboardData(true);
+  if(isAdmin || permissions.indexOf('reports')>=0) refreshDashboardData(true);
 }
 
 function updateSyncStatus(){
