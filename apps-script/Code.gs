@@ -113,13 +113,21 @@
     function userRows_(){
       const sh=users_();
       if(sh.getLastColumn()<7) sh.getRange(1,7).setValue('permissions');
+      if(sh.getLastColumn()<8) sh.getRange(1,8).setValue('authVersion');
       const v=sh.getDataRange().getValues();
       return v.slice(1).filter(r=>r[0]).map((r,i)=>{
         let permissions=['entry'];
         try { if(r[6]) permissions=JSON.parse(String(r[6])); } catch(e) {}
         if(String(r[3])==='admin') permissions=['entry','records','reports','master'];
-        return {row:i+2,username:String(r[0]),salt:String(r[1]),hash:String(r[2]),role:String(r[3]),active:r[4]===true || String(r[4])==='TRUE',permissions:permissions};
+        return {row:i+2,username:String(r[0]),salt:String(r[1]),hash:String(r[2]),role:String(r[3]),active:r[4]===true || String(r[4])==='TRUE',permissions:permissions,authVersion:Math.max(1,Number(r[7])||1)};
       });
+    }
+    function bumpUserAuthVersion_(row){
+      const sh=users_();
+      if(sh.getLastColumn()<8)sh.getRange(1,8).setValue('authVersion');
+      const current=Math.max(1,Number(sh.getRange(row,8).getValue())||1);
+      sh.getRange(row,8).setValue(current+1);
+      return current+1;
     }
     function passwordHash_(password,salt){
       let bytes=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt+'|'+password, Utilities.Charset.UTF_8);
@@ -143,7 +151,7 @@
       }
       cache.remove(lockKey);
       const token=Utilities.getUuid().replace(/-/g,'')+Utilities.getUuid().replace(/-/g,'');
-      cache.put('sess_'+token,JSON.stringify({username:u.username,role:u.role}),TOKEN_TTL_SECONDS);
+      cache.put('sess_'+token,JSON.stringify({username:u.username,role:u.role,authVersion:u.authVersion}),TOKEN_TTL_SECONDS);
       return {username:u.username,role:u.role,permissions:u.permissions,token:token};
     }
     function requireSession_(token){
@@ -153,6 +161,7 @@
       const s=JSON.parse(raw);
       const u=userRows_().find(x=>x.username===s.username && x.active);
       if(!u) throw new Error('حساب کاربري غيرفعال است.');
+      if(Number(s.authVersion||1)!==Number(u.authVersion||1)){CacheService.getScriptCache().remove('sess_'+token);throw new Error('اطلاعات حساب تغییر کرده است؛ لطفاً دوباره وارد شوید.');}
       return {username:u.username,role:u.role,permissions:u.permissions};
     }
     function requireAdmin_(s){ if(s.role!=='admin') throw new Error('دسترسي مدير لازم است.'); }
@@ -1767,6 +1776,7 @@
           if(!id) throw new Error('شناسه رکورد ارسال نشده است.');
           if(op.op==='delete'){
             archiveAndDeleteRecord_(owner,id,session.username);
+            appendWasteEditAudit_({recordId:id,username:session.username,role:session.role,type:'حذف رکورد',description:'رکورد به بایگانی منتقل شد.'});
           } else if(op.op==='upsert'){
             const rec=op.record; if(!rec || typeof rec!=='object') throw new Error('رکورد نامعتبر است.');
             const existingCreator=recordCreator_(central,id,owner);
@@ -1799,7 +1809,7 @@
       if(role==='admin' ? password.length<8 : !/^\d{4}$/.test(password)) throw new Error(role==='admin'?'رمز مدير بايد حداقل 8 نويسه باشد.':'رمز کاربر بايد دقيقاً 4 رقم باشد.');
       if(userRows_().some(u=>u.username.toLowerCase()===username.toLowerCase())) throw new Error('اين نام کاربري قبلاً ثبت شده است.');
       const salt=Utilities.getUuid();
-      users_().appendRow([username,salt,passwordHash_(password,salt),role,true,new Date(),JSON.stringify(role==='admin'?['entry','records','reports','master']:['entry'])]);
+      users_().appendRow([username,salt,passwordHash_(password,salt),role,true,new Date(),JSON.stringify(role==='admin'?['entry','records','reports','master']:['entry']),1]);
       return {created:true,storage:'admin'};
     }
 
@@ -1840,6 +1850,7 @@
       sh.getRange(u.row,4).setValue(role);
       sh.getRange(u.row,7).setValue(JSON.stringify(permissions));
       if(password){const salt=Utilities.getUuid();sh.getRange(u.row,2,1,2).setValues([[salt,passwordHash_(password,salt)]]);}
+      bumpUserAuthVersion_(u.row);
       return {updated:true,username:newUsername,role:role,permissions:permissions};
     }
 
@@ -1851,6 +1862,7 @@
       const permissions=Array.isArray(b.permissions)?Array.from(new Set(b.permissions.filter(x=>allowed.indexOf(x)>=0))):[];
       if(!permissions.length) throw new Error('حداقل يک صفحه بايد انتخاب شود.');
       users_().getRange(u.row,7).setValue(JSON.stringify(permissions));
+      bumpUserAuthVersion_(u.row);
       return {updated:true,permissions:permissions};
     }
     function setUserActive_(b){
@@ -1858,6 +1870,7 @@
       if(!u) throw new Error('کاربر پيدا نشد.');
       if(u.username===Session.getActiveUser().getEmail()) throw new Error('امکان غيرفعال‌سازي حساب جاري وجود ندارد.');
       users_().getRange(u.row,5).setValue(!!b.active);
+      bumpUserAuthVersion_(u.row);
       return {updated:true};
     }
     function resetPassword_(b){
@@ -1867,6 +1880,7 @@
       if(u.role==='admin' ? password.length<8 : !/^\d{4}$/.test(password)) throw new Error(u.role==='admin'?'رمز مدير بايد حداقل 8 نويسه باشد.':'رمز کاربر بايد دقيقاً 4 رقم باشد.');
       const salt=Utilities.getUuid();
       users_().getRange(u.row,2,1,2).setValues([[salt,passwordHash_(password,salt)]]);
+      bumpUserAuthVersion_(u.row);
       return {updated:true};
     }
 
