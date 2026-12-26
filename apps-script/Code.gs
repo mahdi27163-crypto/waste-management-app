@@ -1,19 +1,18 @@
     /**
      * سامانه ثبت و کنترل ضايعات - Google Apps Script backend
      * نصب: در يک پروژه Apps Script متصل به Google Sheet قرار دهيد.
-     * پيش از Deploy، مقدار SPREADSHEET_ID و BOOTSTRAP_ADMIN_* را تنظيم کنيد.
+     * شناسه شيت و رمز مدير اوليه از Script Properties خوانده مي‌شوند.
      */
-    const SPREADSHEET_ID = '14h4XFuRExo3iJNJnxmMeq1Rb4dSyi_X6-O4GQWY-1Gw';
+    const SPREADSHEET_ID_PROPERTY = 'SPREADSHEET_ID';
+    const BOOTSTRAP_ADMIN_PASSWORD_PROPERTY = 'BOOTSTRAP_ADMIN_PASSWORD';
     const BOOTSTRAP_ADMIN_USERNAME = 'admin';
-    const BOOTSTRAP_ADMIN_PASSWORD = 'CHANGE_THIS_TO_A_LONG_RANDOM_PASSWORD';
     const USERS_SHEET = 'Users';
     const ARCHIVE_SHEET = 'Deleted_Archive';
     const TOKEN_TTL_SECONDS = 21600; // 6 ساعت
     const HASH_ROUNDS = 12000;
 
     function setupOnce() {
-      if (SPREADSHEET_ID.indexOf('PASTE_') === 0) throw new Error('ابتدا SPREADSHEET_ID را تنظيم کنيد.');
-      const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      const ss = ss_();
       let sh = ss.getSheetByName(USERS_SHEET);
       if (!sh) {
         sh = ss.insertSheet(USERS_SHEET);
@@ -23,10 +22,10 @@
       const values = sh.getDataRange().getValues();
       const exists = values.slice(1).some(r => String(r[0]).toLowerCase() === BOOTSTRAP_ADMIN_USERNAME.toLowerCase());
       if (!exists) {
-        if (BOOTSTRAP_ADMIN_PASSWORD.length < 12 || BOOTSTRAP_ADMIN_PASSWORD.indexOf('CHANGE_') === 0)
-          throw new Error('رمز مدير را به يک مقدار تصادفي حداقل 12 کاراکتري تغيير دهيد.');
+        const bootstrapPassword=String(PropertiesService.getScriptProperties().getProperty(BOOTSTRAP_ADMIN_PASSWORD_PROPERTY)||'');
+        if (bootstrapPassword.length < 12) throw new Error('ابتدا Script Property با نام BOOTSTRAP_ADMIN_PASSWORD و يک رمز تصادفي حداقل 12 کاراکتري تنظيم کنيد.');
         const salt = Utilities.getUuid();
-        sh.appendRow([BOOTSTRAP_ADMIN_USERNAME, salt, passwordHash_(BOOTSTRAP_ADMIN_PASSWORD, salt), 'admin', true, new Date(), JSON.stringify(['entry','records','reports','master'])]);
+        sh.appendRow([BOOTSTRAP_ADMIN_USERNAME, salt, passwordHash_(bootstrapPassword, salt), 'admin', true, new Date(), JSON.stringify(['entry','records','reports','master']),1]);
       }
       return 'راه‌اندازي اوليه انجام شد. رمز مدير را در جاي امن نگهداري کنيد.';
     }
@@ -35,7 +34,7 @@
   // بررسی سلامت API با افزودن ?health=1 به آدرس
   if (e && e.parameter && e.parameter.health === '1') {
     try {
-      const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      const ss = ss_();
       const admin = ss.getSheetByName('admin');
       const users = ss.getSheetByName(USERS_SHEET);
 
@@ -51,7 +50,6 @@
           spreadsheetAccessible: true,
           adminSheetFound: true,
           usersSheetFound: true,
-          spreadsheetId: ss.getId()
         }
       });
     } catch (err) {
@@ -108,7 +106,14 @@
     function json_(o) {
       return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
     }
-    function ss_(){ return SpreadsheetApp.openById(SPREADSHEET_ID); }
+    function spreadsheetId_(){
+      const props=PropertiesService.getScriptProperties();
+      let id=String(props.getProperty(SPREADSHEET_ID_PROPERTY)||'').trim();
+      if(!id){const active=SpreadsheetApp.getActiveSpreadsheet();if(active){id=active.getId();props.setProperty(SPREADSHEET_ID_PROPERTY,id);}}
+      if(!id)throw new Error('شناسه Google Sheets در Script Properties تنظیم نشده است.');
+      return id;
+    }
+    function ss_(){ return SpreadsheetApp.openById(spreadsheetId_()); }
     function users_(){ const sh=ss_().getSheetByName(USERS_SHEET); if(!sh) throw new Error('ابتدا setupOnce را اجرا کنيد.'); return sh; }
     function userRows_(){
       const sh=users_();
@@ -1959,7 +1964,7 @@
      * هيچ ستوني جابه‌جا، پاک يا بازسازي نمي‌شود؛ فقط ستون خالي A تکميل مي‌شود.
      */
     function fixAdminRowColumnOnly(){
-      const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      const ss = ss_();
       const sh = ss.getSheetByName('admin');
       if (!sh) throw new Error('شيت admin پيدا نشد.');
       const lastRow = sh.getLastRow();
