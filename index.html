@@ -1476,7 +1476,8 @@ var QUEUE_KEY = 'wasteAppSyncQueue_v1';
 var db = loadDB();
 var dashboardRecords = [];
 var DASHBOARD_CACHE_KEY = 'wasteAppDashboardCache_v1';
-var auth = null, apiUrl = (localStorage.getItem(API_KEY) || 'https://script.google.com/macros/s/AKfycbxTih0tZTZcCmLD6Ghw_k9AmYvob5nNntTZMDHU_oavGUT9euR67QgHliAZXsEPQa4_/exec').trim();
+var auth = null, apiUrl = 'https://script.google.com/macros/s/AKfycbzwWkr84HPTcXMP9b7pPuArU5ND_fZncRJwwtBfLAvBLsrj7JRAAwInH90lr22BoDsK/exec';
+// v117: pin this test build to the newly deployed Apps Script endpoint.
 localStorage.setItem(API_KEY, apiUrl);
 var syncQueue = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
 var suppressQueue = false;
