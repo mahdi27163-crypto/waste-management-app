@@ -1309,6 +1309,10 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
     </div>
     <p style="margin-top:12px;font-size:12px;color:var(--text-muted)" id="recordCount"></p>
   </div>
+  <div class="card" id="editWorkflowPanel">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0">درخواست‌های ویرایش و تاریخچه</h2><button class="secondary" type="button" onclick="loadWasteEditWorkflow()">به‌روزرسانی</button></div>
+    <div id="editWorkflowContent" style="margin-top:14px"><p class="muted">برای مشاهده وضعیت درخواست‌ها، به‌روزرسانی را بزنید.</p></div>
+  </div>
 </section>
 
 <section id="dashboardManagement" class="panel">
@@ -1678,6 +1682,7 @@ function saveEntryRecord() {
     if (!productValue) { alert("لطفاً محصول را انتخاب کنید."); return false; }
     
     var isEdit = !!document.getElementById("editId").value;
+    var previousRecord = db.records.find(function(x){return String(x.id)===String(document.getElementById("editId").value);}) || null;
     var r = {
       id: document.getElementById("editId").value || ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (String(Date.now()) + "-" + Math.random().toString(36).slice(2))),
       date: dateValue, personCode: code, personName: personName,
@@ -1686,8 +1691,9 @@ function saveEntryRecord() {
       quantity: num(document.getElementById("quantity").value),
       weights: weights, causes: causes, causeWeightsExplicit: isEdit,
       notes: document.getElementById("notes").value.trim(),
+      createdAt: previousRecord && previousRecord.createdAt ? previousRecord.createdAt : new Date().toISOString(),
       updatedAt: new Date().toISOString(),
-      owner: (db.records.find(function(x){return x.id === document.getElementById("editId").value;}) || {}).owner || (auth ? auth.username : "offline")
+      owner: (previousRecord || {}).owner || (auth ? auth.username : "offline")
     };
 
     var idx = -1;
@@ -1823,6 +1829,7 @@ function editRecord(id) {
   if(auth && auth.role!=='admin' && (auth.permissions||[]).indexOf('entry')<0){alert('دسترسی لازم را ندارید.');return;}
   var r = db.records.find(function(x){return String(x.id) === String(id);});
   if (!r) return;
+  if(auth && auth.role!=='admin'){var created=Date.parse(r.createdAt||'');if(!Number.isFinite(created)||Date.now()-created>=3600000){alert('مهلت ویرایش مستقیم یک‌ساعته تمام شده است. از گزینه «درخواست ویرایش» استفاده کنید.');return;}}
   document.querySelector('[data-tab="entry"]').click();
   setEntryDate(r.date);
   document.getElementById("personCode").value = r.personCode || "";
@@ -1847,6 +1854,17 @@ function editRecord(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function requestRecordEdit(id) {
+  if(!auth || !navigator.onLine){alert('برای ثبت درخواست ویرایش، اتصال اینترنت لازم است.');return;}
+  var reason=prompt('دلیل درخواست ویرایش را وارد کنید (حداقل ۸ نویسه):');
+  if(reason===null)return;
+  reason=String(reason).trim();
+  if(reason.length<8){alert('دلیل درخواست باید حداقل ۸ نویسه باشد.');return;}
+  apiCall('requestRecordEdit',{id:String(id),reason:reason}).then(function(){
+    alert('درخواست ویرایش برای مدیر ارسال شد.');
+    return loadWasteEditWorkflow();
+  }).catch(function(e){alert('ثبت درخواست انجام نشد: '+e.message);});
+}
 function deleteRecord(id) {
   if (confirm("این سابقه حذف شود؟")) {
     db.records = db.records.filter(function(x){return String(x.id) !== String(id);});
@@ -1935,7 +1953,8 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
         return '<td class="numeric-cell cause-numeric-cell">' + (val > 0 ? fmt(val) : '') + '</td>';
       }).join("");
       var actionsHtml = bodyId==='recordsBody' ? '' : (showActions
-        ? '<td><button class="small secondary" onclick="editRecord(\'' + r.id + '\')">ویرایش</button> <button class="small danger" onclick="deleteRecord(\'' + r.id + '\')">حذف</button></td>'
+        ? '<td>' + (isRecordEditable(r) ? '<button class="small secondary" onclick="editRecord(\\'' + r.id + '\\')">ویرایش</button>' : '<button class="small secondary" onclick="requestRecordEdit(\\'' + r.id + '\\')">درخواست ویرایش</button>')
+          + ' <button class="small danger" onclick="deleteRecord(\\'' + r.id + '\\')">حذف</button></td>'
         : '<td></td>');
       var ownerCell = bodyId==='recordsBody' ? '<td>' + esc(r.createdBy || r.owner || '—') + '</td>' : '';
       return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
@@ -1960,6 +1979,11 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
   }
 }
 
+function isRecordEditable(record){
+  if(!auth || auth.role==='admin')return true;
+  var created=Date.parse(record && record.createdAt || '');
+  return Number.isFinite(created) && Date.now()-created<3600000;
+}
 function renderEntryHistory() {
   buildTableHead("entryRecordsHead");
   renderExcelLikeTable("entryRecordsBody", "entryRecordsFoot", db.records, true, "entryRecordCount");
@@ -1968,6 +1992,36 @@ function renderEntryHistory() {
 function renderRecords() {
   buildTableHead("recordsHead");
   renderExcelLikeTable("recordsBody", "recordsFoot", filteredRecords(), false, "recordCount");
+}
+function loadWasteEditWorkflow(){
+  var host=document.getElementById('editWorkflowContent');
+  if(!host||!auth)return Promise.resolve(false);
+  if(!navigator.onLine){host.innerHTML='<p>برای دریافت آخرین وضعیت درخواست‌ها، اتصال اینترنت لازم است.</p>';return Promise.resolve(false);}
+  host.innerHTML='<p>در حال دریافت درخواست‌ها...</p>';
+  return apiCall('listEditWorkflow',{}).then(function(data){
+    var requests=Array.isArray(data.requests)?data.requests:[];
+    var rows=requests.length?requests.map(function(r){
+      var actions=(auth.role==='admin'&&r.status==='در انتظار')
+        ? '<div class="actions"><button class="small success" onclick="reviewWasteEdit(\\''+esc(r.id)+'\\',\\'تأیید\\')">تأیید</button><button class="small danger" onclick="reviewWasteEdit(\\''+esc(r.id)+'\\',\\'رد\\')">رد</button></div>':'';
+      return '<tr><td>'+esc(r.recordId)+'</td><td>'+esc(r.displayName||r.username)+'</td><td>'+esc(r.reason)+'</td><td>'+esc(r.status)+'</td><td>'+esc(r.reviewer||'—')+'</td><td>'+esc(r.note||'—')+'</td><td>'+actions+'</td></tr>';
+    }).join(''):'<tr><td colspan="7">درخواستی ثبت نشده است.</td></tr>';
+    var audit='';
+    if(auth.role==='admin'){
+      var events=Array.isArray(data.audit)?data.audit:[];
+      audit='<h3 style="margin-top:22px">تاریخچه عملیات ویرایش</h3><div class="table-wrap"><table><thead><tr><th>زمان</th><th>رکورد</th><th>کاربر</th><th>رویداد</th><th>شرح</th></tr></thead><tbody>'+
+        (events.length?events.map(function(a){return '<tr><td>'+esc(a.at)+'</td><td>'+esc(a.recordId)+'</td><td>'+esc(a.username)+'</td><td>'+esc(a.type)+'</td><td>'+esc(a.description)+'</td></tr>';}).join(''):'<tr><td colspan="5">رویدادی ثبت نشده است.</td></tr>')+'</tbody></table></div>';
+    }
+    host.innerHTML='<div class="table-wrap"><table><thead><tr><th>شناسه رکورد</th><th>درخواست‌کننده</th><th>دلیل</th><th>وضعیت</th><th>بررسی‌کننده</th><th>یادداشت مدیر</th><th>عملیات</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+audit;
+    return true;
+  }).catch(function(e){host.innerHTML='<p>دریافت درخواست‌ها ناموفق بود: '+esc(e.message)+'</p>';return false;});
+}
+function reviewWasteEdit(requestId,decision){
+  var note=decision==='رد'?prompt('علت رد درخواست را بنویسید (حداقل ۳ نویسه):'):prompt('یادداشت مدیر (اختیاری):');
+  if(note===null)return;
+  apiCall('reviewRecordEdit',{requestId:requestId,decision:decision,note:note||''}).then(function(){
+    alert(decision==='تأیید'?'درخواست تأیید شد؛ کاربر تا ۳۰ دقیقه فرصت دارد یک بار رکورد را ویرایش کند.':'درخواست رد شد.');
+    return loadWasteEditWorkflow();
+  }).catch(function(e){alert('بررسی درخواست انجام نشد: '+e.message);});
 }
 
 function groupSum(rows, key) {
@@ -2542,7 +2596,7 @@ document.querySelectorAll(".tab").forEach(function(b) {
   b.addEventListener("click", function() {
     document.querySelectorAll(".tab,.panel").forEach(function(x){ x.classList.remove("active"); });
     b.classList.add("active"); document.getElementById(b.dataset.tab).classList.add("active");
-    if (b.dataset.tab === "records") refreshSharedHistory(false);
+    if (b.dataset.tab === "records") { refreshSharedHistory(false); loadWasteEditWorkflow(); }
     if (b.dataset.tab === "dashboardManagement") { renderReports(); refreshDashboardData(false); }
     if (b.dataset.tab === "reportBuilder") {
       refreshCustomReportOptions();
