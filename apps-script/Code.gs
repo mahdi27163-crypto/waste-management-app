@@ -1778,7 +1778,7 @@
         operations.forEach(op=>{
           const owner=String(op.owner||session.username);
           if(owner!==session.username) throw new Error('هر کاربر فقط مجاز به ثبت یا تغییر گزارش‌های خودش است.');
-          if(!/^[A-Za-z0-9_\u0600-\u06FF-]{1,80}$/.test(owner)) throw new Error('نام کاربری نامعتبر است.');
+          if(owner.length>80 || !/^[A-Za-z0-9_\u0600-\u06FF-]+(?: [A-Za-z0-9_\u0600-\u06FF-]+)*$/.test(owner)) throw new Error('نام کاربری نامعتبر است.');
           const id=String(op.id || (op.record && op.record.id) || '');
           if(!id) throw new Error('شناسه رکورد ارسال نشده است.');
           if(op.op==='delete'){
