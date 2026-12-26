@@ -86,8 +86,8 @@
             case 'getMasterData': requireAnyPage_(session,['entry','reports']); data = getMasterData_(); break;
             case 'saveMasterData': requireAdmin_(session); data = saveMasterData_(body.master); break;
             case 'listDeletedRecords': requireAdmin_(session); data = listDeletedRecords_(); break;
-            case 'restoreDeletedRecord': requireAdmin_(session); data = restoreDeletedRecord_(body); break;
-            case 'deleteArchivedRecord': requireAdmin_(session); data = deleteArchivedRecord_(body); break;
+            case 'restoreDeletedRecord': requireAdmin_(session); data = restoreDeletedRecord_(body); appendWasteEditAudit_({recordId:body.id,username:session.username,role:session.role,type:'بازیابی رکورد',description:'رکورد از بایگانی بازیابی شد.'}); break;
+            case 'deleteArchivedRecord': requireAdmin_(session); data = deleteArchivedRecord_(body); appendWasteEditAudit_({recordId:body.id,username:session.username,role:session.role,type:'حذف دائمی از بایگانی',description:'رکورد به‌صورت دائمی از بایگانی حذف شد.'}); break;
             case 'resetAllRecords': requireAdmin_(session); data = resetAllRecords_(); break;
             case 'listUsers': requireAdmin_(session); data = listUsers_(); break;
             case 'createUser': requireAdmin_(session); data = createUser_(body); break;
@@ -1698,7 +1698,7 @@
 
     function ensureWasteCreatedAtColumn_(sh){
       const headers=recordHeaders_(sh);
-      if(headerIndex_(headers,['createdAt'])<0)sh.getRange(1,sh.getLastColumn()+1).setValue('createdAt');
+      if(headerIndex_(headers,['createdAt'])<0){const col=sh.getLastColumn()+1;if(sh.getMaxColumns()<col)sh.insertColumnsAfter(sh.getMaxColumns(),col-sh.getMaxColumns());sh.getRange(1,col).setValue('createdAt');}
     }
     function ensureWasteEditSheets_(){
       const ss=ss_();
