@@ -6465,3 +6465,65 @@ html body.custom-report-printing #reportBuilder .pareto-card{
  }
 }
 </style>
+
+<style id="waste-global-typography-12-numeric-13">
+/* Global interface typography: Calibri Bold 12px. Numeric values: Arial Bold 13px. */
+html body,html body *{
+  font-family:Calibri,Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:700!important;
+}
+html body [data-numeric-info="true"],
+html body input[type="number"],
+html body input[inputmode="numeric"],
+html body input[inputmode="decimal"],
+html body .numeric-cell,
+html body .cause-numeric-cell,
+html body .total,
+html body [data-numeric],
+html body .stat strong,
+html body .stat-value,
+html body .metric-value,
+html body .operator-suggestion-code,
+html body svg text[data-numeric-info="true"]{
+  font-family:Arial,sans-serif!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  font-variant-numeric:lining-nums tabular-nums!important;
+}
+</style>
+<script id="waste-detect-numeric-text-v1">
+(function(){
+  var numericOnly=/^[\s\u00a0]*[0-9۰-۹٠-٩٠-٩][0-9۰-۹٠-٩٠-٩\s.,،٫٬٪%+\-/:()]*[\s\u00a0]*$/;
+  function markNumericText(root){
+    if(!root)return;
+    var nodes=root.querySelectorAll?root.querySelectorAll('*'):[];
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(el.children&&el.children.length===0){
+        var t=(el.textContent||'').trim();
+        if(t&&numericOnly.test(t))el.setAttribute('data-numeric-info','true');
+      }
+    }
+  }
+  function start(){
+    markNumericText(document.body);
+    if(window.MutationObserver){
+      var observer=new MutationObserver(function(records){
+        records.forEach(function(rec){
+          if(rec.type==='childList')rec.addedNodes.forEach(function(n){
+            if(n.nodeType===1){if(n.children&&n.children.length===0){var t=(n.textContent||'').trim();if(t&&numericOnly.test(t))n.setAttribute('data-numeric-info','true');}markNumericText(n);}
+          });
+          else if(rec.type==='characterData'&&rec.target.parentElement){
+            var el=rec.target.parentElement,t=(el.textContent||'').trim();
+            if(el.children.length===0&&t&&numericOnly.test(t))el.setAttribute('data-numeric-info','true');
+            else if(el.children.length===0)el.removeAttribute('data-numeric-info');
+          }
+        });
+      });
+      observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
