@@ -1814,7 +1814,7 @@
     }
     function createUser_(b){
       const username=String(b.username||'').trim().replace(/[\s\u00A0]+/g,' '), password=String(b.password||''), role=(b.role==='admin'?'admin':'user');
-      if(username.length<2 || username.length>40 || !/^[A-Za-z0-9_\u0600-\u06FF-]+(?: [A-Za-z0-9_\u0600-\u06FF-]+)*$/.test(username)) throw new Error('نام کاربري بايد 2 تا 40 نويسه باشد؛ حروف فارسي و فاصله مجاز است.');
+      if(newUsername.length<2 || newUsername.length>40 || !/^[A-Za-z0-9_\u0600-\u06FF-]+(?: [A-Za-z0-9_\u0600-\u06FF-]+)*$/.test(newUsername)) throw new Error('نام کاربري بايد 2 تا 40 نويسه باشد؛ حروف فارسي و فاصله مجاز است.');
       if(role==='admin' ? password.length<8 : !/^\d{4}$/.test(password)) throw new Error(role==='admin'?'رمز مدير بايد حداقل 8 نويسه باشد.':'رمز کاربر بايد دقيقاً 4 رقم باشد.');
       if(userRows_().some(u=>u.username.toLowerCase()===username.toLowerCase())) throw new Error('اين نام کاربري قبلاً ثبت شده است.');
       const salt=Utilities.getUuid();
@@ -1829,7 +1829,7 @@
       const password=String(b.password||'');
       const u=userRows_().find(x=>x.username===oldUsername);
       if(!u) throw new Error('کاربر پيدا نشد.');
-      if(username.length<2 || username.length>40 || !/^[A-Za-z0-9_\u0600-\u06FF-]+(?: [A-Za-z0-9_\u0600-\u06FF-]+)*$/.test(username)) throw new Error('نام کاربري بايد 2 تا 40 نويسه باشد؛ حروف فارسي و فاصله مجاز است.');
+      if(newUsername.length<2 || newUsername.length>40 || !/^[A-Za-z0-9_\u0600-\u06FF-]+(?: [A-Za-z0-9_\u0600-\u06FF-]+)*$/.test(newUsername)) throw new Error('نام کاربري بايد 2 تا 40 نويسه باشد؛ حروف فارسي و فاصله مجاز است.');
       if(userRows_().some(x=>x.username.toLowerCase()===newUsername.toLowerCase() && x.username!==oldUsername)) throw new Error('اين نام کاربري قبلاً ثبت شده است.');
       if(password && (role==='admin'?password.length<8:!/^\d{4}$/.test(password))) throw new Error(role==='admin'?'رمز مدير بايد حداقل 8 نويسه باشد.':'رمز کاربر بايد دقيقاً 4 رقم باشد.');
       if(oldUsername===session.username && role!=='admin') throw new Error('امکان تغيير نقش حساب مديرِ واردشده به کاربر وجود ندارد.');
