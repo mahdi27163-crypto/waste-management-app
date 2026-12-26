@@ -1814,7 +1814,7 @@
     }
     function createUser_(b){
       const username=String(b.username||'').trim().replace(/[\s\u00A0]+/g,' '), password=String(b.password||''), role=(b.role==='admin'?'admin':'user');
-      if(newUsername.length<2 || newUsername.length>40 || !/^[A-Za-z0-9_\u0600-\u06FF-]+(?: [A-Za-z0-9_\u0600-\u06FF-]+)*$/.test(newUsername)) throw new Error('نام کاربري بايد 2 تا 40 نويسه باشد؛ حروف فارسي و فاصله مجاز است.');
+      if(username.length<2 || username.length>40 || !/^[A-Za-z0-9_\u0600-\u06FF-]+(?: [A-Za-z0-9_\u0600-\u06FF-]+)*$/.test(username)) throw new Error('نام کاربري بايد 2 تا 40 نويسه باشد؛ حروف فارسي و فاصله مجاز است.');
       if(role==='admin' ? password.length<8 : !/^\d{4}$/.test(password)) throw new Error(role==='admin'?'رمز مدير بايد حداقل 8 نويسه باشد.':'رمز کاربر بايد دقيقاً 4 رقم باشد.');
       if(userRows_().some(u=>u.username.toLowerCase()===username.toLowerCase())) throw new Error('اين نام کاربري قبلاً ثبت شده است.');
       const salt=Utilities.getUuid();
