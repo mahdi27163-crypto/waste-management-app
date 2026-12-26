@@ -1829,7 +1829,7 @@ function editRecord(id) {
   if(auth && auth.role!=='admin' && (auth.permissions||[]).indexOf('entry')<0){alert('دسترسی لازم را ندارید.');return;}
   var r = db.records.find(function(x){return String(x.id) === String(id);});
   if (!r) return;
-  if(auth && auth.role!=='admin'){var created=Date.parse(r.createdAt||'');if(!Number.isFinite(created)||Date.now()-created>=3600000){alert('مهلت ویرایش مستقیم یک‌ساعته تمام شده است. از گزینه «درخواست ویرایش» استفاده کنید.');return;}}
+  if(auth && auth.role!=='admin'&&!isRecordEditable(r)){alert('مهلت ویرایش مستقیم یک‌ساعته تمام شده است. از گزینه «درخواست ویرایش» استفاده کنید؛ اگر مدیر تأیید کرده، وضعیت درخواست‌ها را به‌روزرسانی کنید.');return;}
   document.querySelector('[data-tab="entry"]').click();
   setEntryDate(r.date);
   document.getElementById("personCode").value = r.personCode || "";
@@ -1875,6 +1875,7 @@ function deleteRecord(id) {
 }
 
 var sharedHistoryRecords = [];
+var wasteEditGrantIds = {};
 function refreshSharedHistory(silent){
   if(!auth || !navigator.onLine) return Promise.resolve(false);
   return apiCall('listDashboardRecords',{}).then(function(data){
@@ -1981,6 +1982,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
 
 function isRecordEditable(record){
   if(!auth || auth.role==='admin')return true;
+  if(wasteEditGrantIds[String(record && record.id||'')])return true;
   var created=Date.parse(record && record.createdAt || '');
   return Number.isFinite(created) && Date.now()-created<3600000;
 }
@@ -2000,6 +2002,9 @@ function loadWasteEditWorkflow(){
   host.innerHTML='<p>در حال دریافت درخواست‌ها...</p>';
   return apiCall('listEditWorkflow',{}).then(function(data){
     var requests=Array.isArray(data.requests)?data.requests:[];
+    wasteEditGrantIds={};
+    requests.forEach(function(r){var until=Date.parse(r.grantUntil||'');if(r.status==='تأیید شد'&&!r.consumedAt&&Number.isFinite(until)&&until>Date.now())wasteEditGrantIds[String(r.recordId)]=true;});
+    renderEntryHistory();
     var rows=requests.length?requests.map(function(r){
       var actions=(auth.role==='admin'&&r.status==='در انتظار')
         ? '<div class="actions"><button class="small success" onclick="reviewWasteEdit(\''+esc(r.id)+'\',\'تأیید\')">تأیید</button><button class="small danger" onclick="reviewWasteEdit(\''+esc(r.id)+'\',\'رد\')">رد</button></div>':'';
