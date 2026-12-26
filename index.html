@@ -1953,8 +1953,8 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
         return '<td class="numeric-cell cause-numeric-cell">' + (val > 0 ? fmt(val) : '') + '</td>';
       }).join("");
       var actionsHtml = bodyId==='recordsBody' ? '' : (showActions
-        ? '<td>' + (isRecordEditable(r) ? '<button class="small secondary" onclick="editRecord(\\'' + r.id + '\\')">ویرایش</button>' : '<button class="small secondary" onclick="requestRecordEdit(\\'' + r.id + '\\')">درخواست ویرایش</button>')
-          + ' <button class="small danger" onclick="deleteRecord(\\'' + r.id + '\\')">حذف</button></td>'
+        ? '<td>' + (isRecordEditable(r) ? '<button class="small secondary" onclick="editRecord(\'' + r.id + '\')">ویرایش</button>' : '<button class="small secondary" onclick="requestRecordEdit(\'' + r.id + '\')">درخواست ویرایش</button>')
+          + ' <button class="small danger" onclick="deleteRecord(\'' + r.id + '\')">حذف</button></td>'
         : '<td></td>');
       var ownerCell = bodyId==='recordsBody' ? '<td>' + esc(r.createdBy || r.owner || '—') + '</td>' : '';
       return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
@@ -2002,7 +2002,7 @@ function loadWasteEditWorkflow(){
     var requests=Array.isArray(data.requests)?data.requests:[];
     var rows=requests.length?requests.map(function(r){
       var actions=(auth.role==='admin'&&r.status==='در انتظار')
-        ? '<div class="actions"><button class="small success" onclick="reviewWasteEdit(\\''+esc(r.id)+'\\',\\'تأیید\\')">تأیید</button><button class="small danger" onclick="reviewWasteEdit(\\''+esc(r.id)+'\\',\\'رد\\')">رد</button></div>':'';
+        ? '<div class="actions"><button class="small success" onclick="reviewWasteEdit(\''+esc(r.id)+'\',\'تأیید\')">تأیید</button><button class="small danger" onclick="reviewWasteEdit(\''+esc(r.id)+'\',\'رد\')">رد</button></div>':'';
       return '<tr><td>'+esc(r.recordId)+'</td><td>'+esc(r.displayName||r.username)+'</td><td>'+esc(r.reason)+'</td><td>'+esc(r.status)+'</td><td>'+esc(r.reviewer||'—')+'</td><td>'+esc(r.note||'—')+'</td><td>'+actions+'</td></tr>';
     }).join(''):'<tr><td colspan="7">درخواستی ثبت نشده است.</td></tr>';
     var audit='';
@@ -3185,8 +3185,8 @@ function loadDeletedRecords(){
         });
         var causeCells=causeNames.map(function(c){var w=num(weightByCause[archiveCauseKey(c)]);return '<td>'+(w>0?fmt(w):'')+'</td>';}).join('');
         var sum=(r.totalWeight!==undefined&&r.totalWeight!==null&&r.totalWeight!=='')?num(r.totalWeight):(r.weights||[]).reduce(function(a,v){return a+num(v);},0);
-        var safeOwner=String(r.owner||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-        var safeId=String(r.id||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+        var safeOwner=String(r.owner||'').replace(/\\/g,'\\\').replace(/'/g,"\'");
+        var safeId=String(r.id||'').replace(/\\/g,'\\\').replace(/'/g,"\'");
         return '<tr><td>'+fmt(i+1)+'</td><td dir="ltr">'+esc(toJalaliText(r.date)||'—')+'</td><td dir="ltr">'+esc(r.personCode||'—')+'</td><td>'+esc(r.personName||'—')+'</td><td>'+esc(r.station||'—')+'</td><td>'+esc(r.machine||'—')+'</td><td>'+esc(r.part||'—')+'</td><td>'+esc(r.product||'—')+'</td><td>'+fmt(r.quantity||0)+'</td>'+causeCells+'<td class="total">'+fmt(sum)+'</td><td class="text-left">'+esc(r.notes||'—')+'</td><td><button class="small success" onclick="restoreDeletedRecord(\''+safeOwner+'\',\''+safeId+'\','+Number(r.archiveRow||0)+')">بازیابی</button> <button class="small danger" onclick="permanentlyDeleteArchivedRecord(\''+safeOwner+'\',\''+safeId+'\','+Number(r.archiveRow||0)+')">حذف کامل</button></td></tr>';
       }).join('');
       if(foot){
