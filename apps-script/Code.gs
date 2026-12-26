@@ -492,7 +492,7 @@
         'رديف':idx>=0?idx+1:Math.max(sh.getLastRow(),1),'تاريخ شمسي':jalaliDate_(rec.date),'کد اپراتور':String(rec.personCode||''),'نام اپراتور':String(rec.personName||''),
         'ايستگاه':String(rec.station||''),'کد دستگاه':String(rec.machine||''),'قطعه / شبکه':String(rec.part||''),'نام محصول':String(rec.product||''),
         'تعداد ضايعات':Number(rec.quantity||0),'جمع کل ضايعات (گرم)':0,'توضيحات':String(rec.notes||''),'recordId':String(rec.id||''),
-        'dateISO':normalizeDateISO_(rec.date),'updatedAt':new Date().toISOString(),'createdAt':old?(headerIndex_(headers,['createdAt'])>=0?old[headerIndex_(headers,['createdAt'])]:''):(rec._serverCreatedAt||new Date()),'deleted':!!rec._deleted,'deletedAt':'','deletedBy':'',
+        'dateISO':normalizeDateISO_(rec.date),'updatedAt':new Date().toISOString(),'createdAt':(old&&headerIndex_(headers,['createdAt'])>=0&&old[headerIndex_(headers,['createdAt'])])?old[headerIndex_(headers,['createdAt'])]:(rec._serverCreatedAt||new Date()),'deleted':!!rec._deleted,'deletedAt':'','deletedBy':'',
         'ثبت‌کننده':creator,'نام کاربري ثبت‌کننده':creator,'نام کاربري مالک':String(rec.owner||'')
       };
       const valueMap={}; Object.keys(values).forEach(k=>valueMap[normalizeHeaderKey_(k)]=values[k]);
