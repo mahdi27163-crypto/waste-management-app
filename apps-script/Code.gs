@@ -318,7 +318,7 @@
     const WASTE_EDIT_REQUEST_SHEET='درخواست‌های ویرایش';
     const WASTE_EDIT_AUDIT_SHEET='تاریخچه ویرایش';
     const WASTE_EDIT_REQUEST_HEADERS=['شناسه درخواست','شناسه رکورد','نام کاربری درخواست‌کننده','نام ثبت‌کننده','زمان درخواست','دلیل درخواست','وضعیت','بررسی‌کننده','زمان بررسی','یادداشت مدیر','مهلت مجوز ویرایش','زمان مصرف مجوز'];
-    const WASTE_EDIT_AUDIT_HEADERS=['زمان رویداد','شناسه رکورد','شناسه درخواست','نام کاربری','نقش','نوع رویداد','شرح'];
+    const WASTE_EDIT_AUDIT_HEADERS=['زمان رویداد','شناسه رکورد','شناسه درخواست','نام کاربری','نقش','نوع رویداد','شرح','اطلاعات قبل','اطلاعات بعد'];
     // ترتيب ثابت علت‌ها در تمام شيت‌هاي کاربر و آرشيو
     const STANDARD_CAUSES=['SETUP','تنظيمات','خرابي دستگاه','مواد اوليه','اپراتور','پرتي برش','دم قيچي','ساير'];
     function normalizeCauseName_(name){
@@ -1706,6 +1706,8 @@
         let sh=ss.getSheetByName(name);
         if(!sh){sh=ss.insertSheet(name);sh.getRange(1,1,1,headers.length).setValues([headers]);}
         else if(sh.getLastRow()===0)sh.getRange(1,1,1,headers.length).setValues([headers]);
+        const existingHeaders=sh.getRange(1,1,1,Math.max(headers.length,sh.getLastColumn())).getValues()[0];
+        headers.forEach((header,index)=>{if(!String(existingHeaders[index]||'').trim())sh.getRange(1,index+1).setValue(header);});
         sh.setRightToLeft(true);sh.setFrozenRows(1);sh.getRange(1,1,1,headers.length).setFontWeight('bold').setWrap(true);
         return sh;
       }
@@ -1719,11 +1721,11 @@
       for(let i=0;i<rows.length;i++){const r=rows[i];if(String(r[idCol]||'')!==String(id)||String(r[ownerCol]||'')!==String(owner))continue;
         if(deletedCol>=0&&(r[deletedCol]===true||String(r[deletedCol]).toUpperCase()==='TRUE'))return null;
         const raw=createdCol>=0?r[createdCol]:'';const ms=raw instanceof Date?raw.getTime():(raw?Date.parse(raw):NaN);
-        return {row:i+2,createdAt:Number.isFinite(ms)?ms:0,createdAtRaw:raw};
+        return {row:i+2,createdAt:Number.isFinite(ms)?ms:0,createdAtRaw:raw,headers:headers,values:r};
       }return null;
     }
     function appendWasteEditAudit_(e){
-      ensureWasteEditSheets_().audit.appendRow([new Date(),String(e.recordId||''),String(e.requestId||''),String(e.username||''),String(e.role||''),String(e.type||''),String(e.description||'')]);
+      ensureWasteEditSheets_().audit.appendRow([new Date(),String(e.recordId||''),String(e.requestId||''),String(e.username||''),String(e.role||''),String(e.type||''),String(e.description||''),JSON.stringify(e.before||{}),JSON.stringify(e.after||{})]);
     }
     function listWasteEditWorkflow_(session){
       const sheets=ensureWasteEditSheets_(),v=sheets.requests.getDataRange().getValues(),requests=[];
@@ -1786,6 +1788,7 @@
             const rec=op.record; if(!rec || typeof rec!=='object') throw new Error('رکورد نامعتبر است.');
             const existingCreator=recordCreator_(central,id,owner);
             const meta=wasteRecordMeta_(id,owner);
+            const beforeSnapshot=meta?{headers:meta.headers,values:meta.values}:{};
             let grant=null;
             if(meta){
               if(session.role!=='admin'){
@@ -1798,8 +1801,9 @@
             rec.createdBy=existingCreator && existingCreator.found===true?String(existingCreator.value||owner):session.username;
             ensureCauseColumns_(central,Array.isArray(rec.causes)?rec.causes:[]);
             writeAdminAggregateRecord_(owner,rec);
-            if(grant){grant.sheet.getRange(grant.row,12).setValue(new Date());appendWasteEditAudit_({recordId:id,requestId:grant.id,username:session.username,role:session.role,type:'مصرف مجوز ویرایش',description:'ویرایش رکورد پس از تأیید مدیر انجام شد.'});}
-            else if(meta)appendWasteEditAudit_({recordId:id,username:session.username,role:session.role,type:'ویرایش مستقیم',description:'ویرایش در مهلت یک‌ساعته.'});
+            const afterSnapshot={date:rec.date,personCode:rec.personCode,personName:rec.personName,station:rec.station,machine:rec.machine,part:rec.part,product:rec.product,quantity:rec.quantity,causes:rec.causes,weights:rec.weights,notes:rec.notes};
+            if(grant){grant.sheet.getRange(grant.row,12).setValue(new Date());appendWasteEditAudit_({recordId:id,requestId:grant.id,username:session.username,role:session.role,type:'مصرف مجوز ویرایش',description:'ویرایش رکورد پس از تأیید مدیر انجام شد.',before:beforeSnapshot,after:afterSnapshot});}
+            else if(meta)appendWasteEditAudit_({recordId:id,username:session.username,role:session.role,type:'ویرایش مستقیم',description:'ویرایش در مهلت یک‌ساعته.',before:beforeSnapshot,after:afterSnapshot});
           } else throw new Error('نوع عملیات نامعتبر است.');
         });
         return {processed:operations.length,storage:'admin'};
