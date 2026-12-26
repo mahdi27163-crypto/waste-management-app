@@ -3141,7 +3141,7 @@ function syncNow(silent){
           var merged=safeMerge(data.records,batch);
           suppressQueue=true; db.records=merged; localStorage.setItem(DB_KEY,JSON.stringify({records: db.records}));
           knownRecords={}; db.records.forEach(function(r){knownRecords[String(r.owner||auth.username)+'|'+String(r.id)]=JSON.stringify(r);});
-          removeSentOperations(batch); renderAll();
+          removeSentOperations(batch); renderAll(); loadWasteEditWorkflow();
         }).finally(function(){suppressQueue=false;});
       }
       removeSentOperations(batch); return;
