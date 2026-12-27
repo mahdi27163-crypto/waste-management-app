@@ -403,6 +403,24 @@
       for(let i=0;i<headers.length;i++) if(wanted.indexOf(normalizeHeaderKey_(headers[i]))>=0) return i;
       return -1;
     }
+    // One-time, non-destructive repair for deployments where the admin sheet
+    // is missing the shift header. Run manually from the Apps Script editor.
+    // It uses the configured SPREADSHEET_ID via ss_() and never edits old rows.
+    function repairAdminShiftColumnOnce(){
+      const ss=ss_();
+      const sh=ss.getSheetByName('admin');
+      if(!sh) throw new Error('شیت admin در فایل متصل به برنامه پیدا نشد.');
+      const headers=recordHeaders_(sh);
+      const existing=headerIndex_(headers,['شیفت کاری','شیفت']);
+      if(existing>=0) return 'ستون شیفت کاری از قبل در ستون '+(existing+1)+' وجود دارد. فایل: '+ss.getUrl();
+      const col=sh.getLastColumn()+1;
+      if(sh.getMaxColumns()<col) sh.insertColumnAfter(sh.getMaxColumns());
+      sh.getRange(1,col).setValue('شیفت کاری').setFontWeight('bold').setWrap(true);
+      sh.setRightToLeft(true);
+      SpreadsheetApp.flush();
+      return 'ستون شیفت کاری با موفقیت در ستون '+col+' شیت admin ایجاد شد. فایل: '+ss.getUrl();
+    }
+
     function recordSheet_(username,create){
       // All users share one authoritative record table. User identity is stored
       // in the owner/creator columns, never in a separate worksheet.
