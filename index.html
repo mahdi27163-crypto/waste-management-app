@@ -2001,7 +2001,12 @@ function loadWasteEditWorkflow(){
   if(!host||!auth)return Promise.resolve(false);
   if(!navigator.onLine){host.innerHTML='<p>برای دریافت آخرین وضعیت درخواست‌ها، اتصال اینترنت لازم است.</p>';return Promise.resolve(false);}
   host.innerHTML='<p>در حال دریافت درخواست‌ها...</p>';
-  return apiCall('listEditWorkflow',{}).then(function(data){
+  // Load the authoritative shared record list before resolving request record IDs.
+  // This prevents empty record details when the manager opens this page first.
+  return apiCall('listDashboardRecords',{}).then(function(shared){
+    if(shared && Array.isArray(shared.records)) sharedHistoryRecords=shared.records;
+    return apiCall('listEditWorkflow',{});
+  }).then(function(data){
     var requests=Array.isArray(data.requests)?data.requests:[];
     wasteEditGrantIds={};
     requests.forEach(function(r){var until=Date.parse(r.grantUntil||'');if(r.status==='تأیید شد'&&!r.consumedAt&&Number.isFinite(until)&&until>Date.now())wasteEditGrantIds[String(r.recordId)]=true;});
@@ -2019,10 +2024,6 @@ function loadWasteEditWorkflow(){
       }
       rec=rec||{};
       var rowNo=rec.rowNumber||rec.row||rec.rowIndex||'—';
-      if(rowNo==='—'){
-        var pos=allRecords.findIndex(function(x){return String(x.id)===String(r.recordId);});
-        if(pos>=0)rowNo=pos+1;
-      }
       var requester=(r.displayName||r.username||'—');
       var requesterCell=auth.role==='admin'?'<td>'+esc(requester)+'</td>':'';
       var actions=(auth.role==='admin'&&r.status==='در انتظار')
@@ -2031,7 +2032,7 @@ function loadWasteEditWorkflow(){
         '<td>'+esc(r.recordId)+'</td>'+
         '<td>'+esc(rowNo)+'</td>'+
         '<td>'+esc(rec.date||r.recordDate||'—')+'</td>'+
-        '<td>'+esc(rec.shift||rec.workShift||rec.shiftName||'—')+'</td>'+
+        '<td>'+esc(rec.shift||rec.workShift||rec.shiftName||rec['شیفت کاری']||'—')+'</td>'+
         '<td>'+esc(rec.personCode||'—')+'</td>'+
         '<td>'+esc(rec.personName||'—')+'</td>'+
         '<td>'+esc(rec.station||'—')+'</td>'+
