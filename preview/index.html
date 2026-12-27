@@ -939,87 +939,6 @@ body>header p{color:#e7f4ff!important;font-weight:700}
 #mainApp #entryRecordsTable thead tr:nth-child(2) th:nth-child(2),#mainApp #recordsTable thead tr:nth-child(2) th:nth-child(2){min-width:480px!important;width:480px!important;max-width:700px!important}
 </style>
 
-<style id="records-numeric-columns-final-fix">
-/* Final scoped override: compact numeric columns, readable dynamic cause/weight columns. */
-html body #entryRecordsTable,
-html body #recordsTable{
-  width:max-content!important;
-  min-width:100%!important;
-  max-width:none!important;
-  table-layout:auto!important;
-}
-html body #entryRecordsTable th,
-html body #entryRecordsTable td,
-html body #recordsTable th,
-html body #recordsTable td{
-  min-width:78px!important;
-  width:auto!important;
-  max-width:none!important;
-  white-space:normal!important;
-  overflow-wrap:anywhere!important;
-  word-break:normal!important;
-  padding:6px 5px!important;
-  box-sizing:border-box!important;
-}
-html body #entryRecordsTable th.numeric-cell:not(.cause-numeric-cell),
-html body #entryRecordsTable td.numeric-cell:not(.cause-numeric-cell),
-html body #recordsTable th.numeric-cell:not(.cause-numeric-cell),
-html body #recordsTable td.numeric-cell:not(.cause-numeric-cell){
-  width:50px!important;
-  min-width:50px!important;
-  max-width:50px!important;
-  padding:5px 2px!important;
-  text-align:center!important;
-  white-space:normal!important;
-  overflow-wrap:anywhere!important;
-  font-variant-numeric:tabular-nums!important;
-}
-html body #entryRecordsTable th.cause-numeric-cell,
-html body #entryRecordsTable td.cause-numeric-cell,
-html body #recordsTable th.cause-numeric-cell,
-html body #recordsTable td.cause-numeric-cell{
-  width:66px!important;
-  min-width:66px!important;
-  max-width:66px!important;
-  padding:5px 3px!important;
-  text-align:center!important;
-  white-space:normal!important;
-  overflow-wrap:anywhere!important;
-  word-break:normal!important;
-  font-variant-numeric:tabular-nums!important;
-}
-html body #entryRecordsTable th:nth-child(1),
-html body #entryRecordsTable td:nth-child(1),
-html body #recordsTable th:nth-child(1),
-html body #recordsTable td:nth-child(1){width:42px!important;min-width:42px!important;max-width:42px!important}
-html body #entryRecordsTable th:nth-child(2),
-html body #entryRecordsTable td:nth-child(2),
-html body #recordsTable th:nth-child(2),
-html body #recordsTable td:nth-child(2){width:86px!important;min-width:86px!important;max-width:86px!important}html body #entryRecordsTable th:nth-child(3),
-html body #entryRecordsTable td:nth-child(3),
-html body #recordsTable th:nth-child(3),
-html body #recordsTable td:nth-child(3){width:48px!important;min-width:48px!important;max-width:48px!important}
-html body #entryRecordsTable th:nth-child(4),
-html body #entryRecordsTable td:nth-child(4),
-html body #recordsTable th:nth-child(4),
-html body #recordsTable td:nth-child(4){min-width:112px!important}
-html body #entryRecordsTable th:nth-child(5),
-html body #entryRecordsTable td:nth-child(5),
-html body #recordsTable th:nth-child(5),
-html body #recordsTable td:nth-child(5){min-width:92px!important}
-html body #entryRecordsTable th:nth-child(6),
-html body #entryRecordsTable td:nth-child(6),
-html body #recordsTable th:nth-child(6),
-html body #recordsTable td:nth-child(6){width:54px!important;min-width:54px!important;max-width:54px!important}
-html body #entryRecordsTable th:nth-child(7),
-html body #entryRecordsTable td:nth-child(7),
-html body #recordsTable th:nth-child(7),
-html body #recordsTable td:nth-child(7),
-html body #entryRecordsTable th:nth-child(8),
-html body #entryRecordsTable td:nth-child(8),
-html body #recordsTable th:nth-child(8),
-html body #recordsTable td:nth-child(8){min-width:92px!important}
-</style>
 <style id="mobile-toolbar-print-final-v71">
 @media (max-width: 900px), (pointer: coarse) {
   body #mainApp.mobile-menu-open > .notice,
@@ -1201,151 +1120,121 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
  }
 }
 </style>
-<style id="dynamic-table-columns-and-vertical-defect-headers">
-#mainApp .cause-vertical-header{width:42px!important;min-width:42px!important;max-width:42px!important;height:92px!important;min-height:92px!important;max-height:92px!important;padding:3px 1px!important;vertical-align:middle!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important}
-#mainApp .cause-vertical-header>span{display:inline-block!important;white-space:nowrap!important;transform:rotate(-90deg);transform-origin:center center;font-family:Calibri,Arial,sans-serif!important;font-size:11px!important;font-weight:700!important;line-height:1!important}
-#mainApp .cause-numeric-cell{white-space:nowrap}
-#mainApp td.product-cell{display:table-cell!important;width:480px!important;min-width:480px!important;max-width:700px!important;white-space:normal!important;vertical-align:middle!important}
-#mainApp td.product-cell .product-cell-text{display:-webkit-box!important;width:100%!important;min-width:0!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;max-height:2.7em!important}
-</style>
-<style id="history-table-font-and-product-wrap-v1">
-/* Tables: approved typography and compact two-line product names */
-#mainApp #entryRecordsHead th,
-#mainApp #entryRecordsBody td,
-#mainApp #entryRecordsFoot td,
-#mainApp #recordsHead th,
-#mainApp #recordsBody td,
-#mainApp #recordsFoot td{
+
+<style id="waste-v34-single-source-history-table-style">
+/* One authoritative style for both history tables. */
+html body #mainApp #entryRecordsTable,
+html body #mainApp #recordsTable{
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+  table-layout:fixed!important;
+  width:max-content!important;
+  min-width:100%!important;
+  max-width:none!important;
+  border:1px solid #5265B5!important;
+  background:#fff!important;
+}
+html body #mainApp #entryRecordsTable th,
+html body #mainApp #entryRecordsTable td,
+html body #mainApp #recordsTable th,
+html body #mainApp #recordsTable td{
+  box-sizing:border-box!important;
+  border:1px solid #5265B5!important;
+  padding:5px 4px!important;
   font-family:Calibri,Arial,sans-serif!important;
   font-size:11px!important;
   font-weight:700!important;
+  line-height:1.3!important;
+  text-align:center!important;
+  vertical-align:middle!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
 }
-#mainApp #entryRecordsBody td.numeric-cell,
-#mainApp #recordsBody td.numeric-cell,
-#mainApp #entryRecordsFoot td.numeric-cell,
-#mainApp #recordsFoot td.numeric-cell{
+html body #mainApp #entryRecordsTable thead th,
+html body #mainApp #recordsTable thead th{
+  background:#102f55!important;
+  color:#fff!important;
+  border:1px solid #5265B5!important;
+  border-bottom:2px solid #e6a323!important;
+  padding:5px 3px!important;
+}
+html body #mainApp #entryRecordsTable thead th.cause-vertical-header,
+html body #mainApp #recordsTable thead th.cause-vertical-header{
+  width:38px!important;
+  min-width:38px!important;
+  max-width:38px!important;
+  height:92px!important;
+  padding:2px 1px!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+}
+html body #mainApp #entryRecordsTable thead th.cause-vertical-header>span,
+html body #mainApp #recordsTable thead th.cause-vertical-header>span{
+  display:inline-block!important;
+  transform:rotate(-90deg)!important;
+  transform-origin:center center!important;
+  white-space:nowrap!important;
+  font-family:Calibri,Arial,sans-serif!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  line-height:1!important;
+}
+html body #mainApp #entryRecordsTable td.cause-numeric-cell,
+html body #mainApp #recordsTable td.cause-numeric-cell{
+  width:38px!important;
+  min-width:38px!important;
+  max-width:38px!important;
+  padding:3px 1px!important;
+  white-space:nowrap!important;
+}
+html body #mainApp #entryRecordsTable td.product-cell,
+html body #mainApp #recordsTable td.product-cell{
+  display:table-cell!important;
+  width:320px!important;
+  min-width:320px!important;
+  max-width:320px!important;
+  padding:5px 7px!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+}
+html body #mainApp #entryRecordsTable td.product-cell .product-cell-text,
+html body #mainApp #recordsTable td.product-cell .product-cell-text{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  line-clamp:2!important;
+  max-height:2.6em!important;
+  overflow:hidden!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.3!important;
+}
+html body #mainApp #entryRecordsBody td:first-child,
+html body #mainApp #recordsBody td:first-child{
+  width:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  padding:3px 1px!important;
+}
+html body #mainApp #entryRecordsBody td.numeric-cell,
+html body #mainApp #recordsBody td.numeric-cell,
+html body #mainApp #entryRecordsFoot td.numeric-cell,
+html body #mainApp #recordsFoot td.numeric-cell{
   font-family:Arial,sans-serif!important;
   font-size:11px!important;
   font-weight:700!important;
 }
-/* Keep the product cell as a table-cell; clamp only its inner text. */
-#mainApp #entryRecordsBody td:nth-child(9),
-#mainApp #recordsBody td:nth-child(9){display:table-cell!important;width:480px!important;min-width:480px!important;max-width:700px!important;white-space:normal!important;vertical-align:middle!important}
-#mainApp #entryRecordsBody td:nth-child(9) .product-cell-text,
-#mainApp #recordsBody td:nth-child(9) .product-cell-text{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;max-height:2.7em!important}
-</style>
-
-<style id="final-serial-product-column-fix">
-#mainApp #entryRecordsTable colgroup col:first-child,#mainApp #recordsTable colgroup col:first-child{width:30px!important}
-#mainApp #entryRecordsTable tbody td:first-child,#mainApp #recordsTable tbody td:first-child{width:30px!important;min-width:30px!important;max-width:30px!important;padding-left:2px!important;padding-right:2px!important}
-#mainApp #entryRecordsTable td.product-cell,#mainApp #recordsTable td.product-cell{width:480px!important;min-width:480px!important;max-width:700px!important;display:table-cell!important}
-</style>
-
-<style id="final-compact-table-columns-v29">
-/* Compact serial and defect-cause columns; preserve wide product column. */
-html body #entryRecordsTable th:first-child,html body #entryRecordsTable td:first-child,html body #recordsTable th:first-child,html body #recordsTable td:first-child{width:30px!important;min-width:30px!important;max-width:30px!important;padding-left:2px!important;padding-right:2px!important;text-align:center!important;white-space:nowrap!important}
-html body #entryRecordsTable th.cause-numeric-cell,html body #entryRecordsTable td.cause-numeric-cell,html body #recordsTable th.cause-numeric-cell,html body #recordsTable td.cause-numeric-cell{width:38px!important;min-width:38px!important;max-width:38px!important;padding:3px 1px!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important}
-html body #entryRecordsTable th.cause-vertical-header,html body #recordsTable th.cause-vertical-header{width:38px!important;min-width:38px!important;max-width:38px!important;height:92px!important;padding:2px 0!important}
-html body #entryRecordsTable td.product-cell,html body #recordsTable td.product-cell{width:480px!important;min-width:480px!important;max-width:700px!important;display:table-cell!important;white-space:normal!important}
-</style>
-
-<style id="waste-v30-compact-row-causes-wide-product">
-/* Final rendered column widths for both record-history tables. */
-html body #entryRecordsTable colgroup col:first-child,
-html body #recordsTable colgroup col:first-child{width:24px!important;min-width:24px!important;max-width:24px!important}
-html body #entryRecordsTable th:first-child,html body #entryRecordsTable td:first-child,
-html body #recordsTable th:first-child,html body #recordsTable td:first-child{
- width:24px!important;min-width:24px!important;max-width:24px!important;
- padding-left:1px!important;padding-right:1px!important;white-space:nowrap!important
-}
-html body #entryRecordsTable th.cause-numeric-cell,html body #entryRecordsTable td.cause-numeric-cell,
-html body #recordsTable th.cause-numeric-cell,html body #recordsTable td.cause-numeric-cell{
- width:30px!important;min-width:30px!important;max-width:30px!important;
- padding:2px 0!important;white-space:nowrap!important;overflow:hidden!important
-}
-html body #entryRecordsTable th.cause-vertical-header,html body #recordsTable th.cause-vertical-header{
- width:30px!important;min-width:30px!important;max-width:30px!important;
- padding:1px 0!important;height:92px!important
-}
-html body #entryRecordsTable td.product-cell,html body #recordsTable td.product-cell{
- width:620px!important;min-width:620px!important;max-width:760px!important;
- display:table-cell!important;white-space:normal!important
-}
-html body #entryRecordsBody td:nth-child(9),html body #recordsBody td:nth-child(9){
- width:620px!important;min-width:620px!important;max-width:760px!important
+html body #mainApp #entryRecordsTable tbody tr:nth-child(even) td,
+html body #mainApp #recordsTable tbody tr:nth-child(even) td{background:#edf3fc!important}
+html body #mainApp #entryRecordsTable tfoot td,
+html body #mainApp #recordsTable tfoot td{
+  background:#dcecf8!important;
+  color:#102f55!important;
+  font-weight:700!important;
 }
 </style>
 
-
-<style id="waste-v31-force-history-column-widths">
-/* Override legacy selectors using the actual body/head IDs. */
-html body #mainApp #entryRecordsTable colgroup col:nth-child(1),
-html body #mainApp #recordsTable colgroup col:nth-child(1){width:24px!important;min-width:24px!important;max-width:24px!important}
-html body #mainApp #entryRecordsBody td:first-child,
-html body #mainApp #recordsBody td:first-child,
-html body #mainApp #entryRecordsHead th:first-child,
-html body #mainApp #recordsHead th:first-child{
- width:24px!important;min-width:24px!important;max-width:24px!important;
- padding-left:1px!important;padding-right:1px!important;white-space:nowrap!important
-}
-html body #mainApp #entryRecordsHead th.cause-numeric-cell,
-html body #mainApp #entryRecordsBody td.cause-numeric-cell,
-html body #mainApp #recordsHead th.cause-numeric-cell,
-html body #mainApp #recordsBody td.cause-numeric-cell{
- width:26px!important;min-width:26px!important;max-width:26px!important;
- padding:2px 0!important;white-space:nowrap!important;overflow:hidden!important
-}
-html body #mainApp #entryRecordsHead th.cause-vertical-header,
-html body #mainApp #recordsHead th.cause-vertical-header{
- width:26px!important;min-width:26px!important;max-width:26px!important;
- height:92px!important;padding:1px 0!important
-}
-html body #mainApp #entryRecordsBody td:nth-child(9),
-html body #mainApp #recordsBody td:nth-child(9),
-html body #mainApp #entryRecordsBody td.product-cell,
-html body #mainApp #recordsBody td.product-cell{
- display:table-cell!important;width:700px!important;min-width:700px!important;
- max-width:820px!important;white-space:normal!important;vertical-align:middle!important
-}
-html body #mainApp #entryRecordsTable colgroup col:nth-child(9),
-html body #mainApp #recordsTable colgroup col:nth-child(9){
- width:700px!important;min-width:700px!important;max-width:820px!important
-}
-</style>
-
-
-<style id="waste-v32-lock-rendered-history-columns">
-/* Lock the actual rendered grid after all legacy rules. */
-html body #mainApp #entryRecordsTable,html body #mainApp #recordsTable{table-layout:fixed!important;width:max-content!important}
-html body #mainApp #entryRecordsTable colgroup col:first-child,html body #mainApp #recordsTable colgroup col:first-child{width:24px!important;min-width:24px!important;max-width:24px!important}
-html body #mainApp #entryRecordsTable colgroup col:nth-child(9),html body #mainApp #recordsTable colgroup col:nth-child(9){width:700px!important;min-width:700px!important;max-width:700px!important}
-html body #mainApp #entryRecordsTable td.product-cell,html body #mainApp #recordsTable td.product-cell{width:700px!important;min-width:700px!important;max-width:700px!important;display:table-cell!important}
-html body #mainApp #entryRecordsTable colgroup col:nth-child(n+11),html body #mainApp #recordsTable colgroup col:nth-child(n+11){width:26px!important;min-width:26px!important;max-width:26px!important}
-html body #mainApp #entryRecordsHead th.cause-numeric-cell,html body #mainApp #entryRecordsBody td.cause-numeric-cell,html body #mainApp #recordsHead th.cause-numeric-cell,html body #mainApp #recordsBody td.cause-numeric-cell{width:26px!important;min-width:26px!important;max-width:26px!important;padding:1px 0!important;white-space:nowrap!important;overflow:hidden!important}
-html body #mainApp #entryRecordsHead th:first-child,html body #mainApp #entryRecordsBody td:first-child,html body #mainApp #recordsHead th:first-child,html body #mainApp #recordsBody td:first-child{width:24px!important;min-width:24px!important;max-width:24px!important;padding:1px!important}
-</style>
-
-<style id="waste-v33-balanced-history-table-columns">
-/* Balanced widths: compact serial/cause columns and readable two-line product names. */
-html body #mainApp #entryRecordsTable colgroup col:first-child,
-html body #mainApp #recordsTable colgroup col:first-child{width:32px!important;min-width:32px!important;max-width:32px!important}
-html body #mainApp #entryRecordsTable colgroup col:nth-child(9),
-html body #mainApp #recordsTable colgroup col:nth-child(9){width:420px!important;min-width:420px!important;max-width:420px!important}
-html body #mainApp #entryRecordsTable colgroup col:nth-child(n+11),
-html body #mainApp #recordsTable colgroup col:nth-child(n+11){width:38px!important;min-width:38px!important;max-width:38px!important}
-html body #mainApp #entryRecordsBody td:first-child,
-html body #mainApp #recordsBody td:first-child{width:32px!important;min-width:32px!important;max-width:32px!important;padding:2px!important;text-align:center!important}
-html body #mainApp #entryRecordsBody td.product-cell,
-html body #mainApp #recordsBody td.product-cell{display:table-cell!important;width:420px!important;min-width:420px!important;max-width:420px!important;white-space:normal!important;overflow:hidden!important}
-html body #mainApp #entryRecordsBody td.product-cell .product-cell-text,
-html body #mainApp #recordsBody td.product-cell .product-cell-text{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;line-height:1.35!important;max-height:2.7em!important}
-html body #mainApp #entryRecordsHead th.cause-numeric-cell,
-html body #mainApp #entryRecordsBody td.cause-numeric-cell,
-html body #mainApp #recordsHead th.cause-numeric-cell,
-html body #mainApp #recordsBody td.cause-numeric-cell{width:38px!important;min-width:38px!important;max-width:38px!important;padding:2px 1px!important;overflow:hidden!important;white-space:nowrap!important}
-html body #mainApp #entryRecordsHead th.cause-vertical-header,
-html body #mainApp #recordsHead th.cause-vertical-header{width:38px!important;min-width:38px!important;max-width:38px!important;height:92px!important;padding:2px 1px!important}
-</style>
 </head>
 <body>
 
@@ -2075,60 +1964,35 @@ function buildTableHead(headId, causeNames) {
 
 function applyContentSizedTableColumns(table) {
   if (!table || table.dataset.dynamicColumns !== 'true') return;
-  var rows = Array.from(table.querySelectorAll('thead tr, tbody tr, tfoot tr'));
-  var columnCount = 0;
-  rows.forEach(function(row){ columnCount=Math.max(columnCount,Array.from(row.cells).reduce(function(n,cell){return n+(cell.colSpan||1);},0)); });
-  if (!columnCount) return;
   var causeCount = Number(table.dataset.causeCount || 0);
-  var causeStart = Math.max(0, columnCount - causeCount - 3);
-  var widths = Array(columnCount).fill(44);
-  var canvas = document.createElement('canvas');
-  var ctx = canvas.getContext('2d');
-  rows.forEach(function(row){
-    var col=0;
-    Array.from(row.cells).forEach(function(cell){
-      var span=cell.colSpan||1;
-      if (!(row.parentElement.tagName==='THEAD' && row.rowIndex===0)) {
-        for(var k=0;k<span;k++){
-          var idx=col+k;
-          if(idx>=columnCount) continue;
-          if(idx>=causeStart && idx<causeStart+causeCount){ widths[idx]=26; continue; }
-          var style=getComputedStyle(cell);
-          ctx.font=style.font || 'bold 12px Calibri';
-          var value=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
-          var measured=Math.ceil(ctx.measureText(value).width)+Number.parseFloat(style.paddingLeft||0)+Number.parseFloat(style.paddingRight||0)+20;
-          if(idx===8) measured=Math.min(Math.max(measured,700),820);
-          widths[idx]=Math.max(widths[idx],measured);
-        }
-      }
-      col+=span;
-    });
-  });
-  /* Apply widths by the real logical column indexes. The second header row
-     starts after seven rowspan columns; treating it as column zero corrupts
-     the product and defect widths. */
-  if(columnCount>0) widths[0]=32;
-  if(columnCount>1) widths[1]=58;
-  if(columnCount>8) widths[8]=420;
-  for(var causeIndex=causeStart;causeIndex<causeStart+causeCount;causeIndex++){
-    if(causeIndex<columnCount) widths[causeIndex]=38;
-  }
-  var old=table.querySelector(':scope > colgroup');
+  /* Logical column order: serial, date, shift, code, name, station,
+     machine, part, product, quantity, causes..., total, notes, owner/actions. */
+  var columnCount = 13 + causeCount;
+  var causeStart = 10;
+  var widths = Array(columnCount).fill(64);
+  var fixed = [32,76,58,52,92,68,68,76,320,58];
+  fixed.forEach(function(w,i){ if(i<columnCount) widths[i]=w; });
+  for(var i=0;i<causeCount;i++) widths[causeStart+i]=38;
+  widths[columnCount-3]=68;
+  widths[columnCount-2]=150;
+  widths[columnCount-1]=110;
+  var old = table.querySelector(':scope > colgroup');
   if(old) old.remove();
-  var group=document.createElement('colgroup');
+  var group = document.createElement('colgroup');
   widths.forEach(function(w){
     var col=document.createElement('col');
-    col.style.setProperty('width',w+'px','important');
-    col.style.setProperty('min-width',w+'px','important');
-    col.style.setProperty('max-width',w+'px','important');
+    col.style.width=w+'px';
+    col.style.minWidth=w+'px';
+    col.style.maxWidth=w+'px';
     group.appendChild(col);
   });
   table.insertBefore(group,table.firstChild);
   var totalWidth=widths.reduce(function(a,b){return a+b;},0);
+  table.style.setProperty('table-layout','fixed','important');
   table.style.setProperty('width',totalWidth+'px','important');
   table.style.setProperty('min-width',totalWidth+'px','important');
+  table.style.setProperty('max-width','none','important');
 }
-
 function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountId, causeNames) {
   var tableCauses = Array.isArray(causeNames) ? causeNames : db.master.causes;
   var body = document.getElementById(bodyId);
