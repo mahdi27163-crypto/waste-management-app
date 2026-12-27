@@ -2002,7 +2002,7 @@ function applyContentSizedTableColumns(table) {
     });
   });
   /* Compact serial and date columns in both history tables. */
-  if(columnCount>1){widths[0]=42;widths[1]=78;}
+  if(columnCount>1){widths[0]=30;widths[1]=58;}
   var old=table.querySelector(':scope > colgroup');
   if(old) old.remove();
   var group=document.createElement('colgroup');
