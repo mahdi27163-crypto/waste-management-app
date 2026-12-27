@@ -1966,7 +1966,7 @@ function applyContentSizedTableColumns(table) {
           ctx.font=style.font || 'bold 12px Calibri';
           var value=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
           var measured=Math.ceil(ctx.measureText(value).width)+Number.parseFloat(style.paddingLeft||0)+Number.parseFloat(style.paddingRight||0)+20;
-          widths[idx]=Math.max(widths[idx],Math.min(520,measured));
+          widths[idx]=Math.max(widths[idx],measured);
         }
       }
       col+=span;
