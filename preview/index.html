@@ -1313,6 +1313,17 @@ html body #mainApp #recordsTable colgroup col:nth-child(9){
 }
 </style>
 
+
+<style id="waste-v32-lock-rendered-history-columns">
+/* Lock the actual rendered grid after all legacy rules. */
+html body #mainApp #entryRecordsTable,html body #mainApp #recordsTable{table-layout:fixed!important;width:max-content!important}
+html body #mainApp #entryRecordsTable colgroup col:first-child,html body #mainApp #recordsTable colgroup col:first-child{width:24px!important;min-width:24px!important;max-width:24px!important}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(9),html body #mainApp #recordsTable colgroup col:nth-child(9){width:700px!important;min-width:700px!important;max-width:700px!important}
+html body #mainApp #entryRecordsTable td.product-cell,html body #mainApp #recordsTable td.product-cell{width:700px!important;min-width:700px!important;max-width:700px!important;display:table-cell!important}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(n+11),html body #mainApp #recordsTable colgroup col:nth-child(n+11){width:26px!important;min-width:26px!important;max-width:26px!important}
+html body #mainApp #entryRecordsHead th.cause-numeric-cell,html body #mainApp #entryRecordsBody td.cause-numeric-cell,html body #mainApp #recordsHead th.cause-numeric-cell,html body #mainApp #recordsBody td.cause-numeric-cell{width:26px!important;min-width:26px!important;max-width:26px!important;padding:1px 0!important;white-space:nowrap!important;overflow:hidden!important}
+html body #mainApp #entryRecordsHead th:first-child,html body #mainApp #entryRecordsBody td:first-child,html body #mainApp #recordsHead th:first-child,html body #mainApp #recordsBody td:first-child{width:24px!important;min-width:24px!important;max-width:24px!important;padding:1px!important}
+</style>
 </head>
 <body>
 
@@ -2071,13 +2082,25 @@ function applyContentSizedTableColumns(table) {
       col+=span;
     });
   });
-  /* Compact serial and date columns in both history tables. */
-  if(columnCount>1){widths[0]=24;widths[1]=58;}
-  if(columnCount>8){widths[8]=Math.min(Math.max(widths[8],700),820);}
+  /* Apply widths by the real logical column indexes. The second header row
+     starts after seven rowspan columns; treating it as column zero corrupts
+     the product and defect widths. */
+  if(columnCount>0) widths[0]=24;
+  if(columnCount>1) widths[1]=58;
+  if(columnCount>8) widths[8]=700;
+  for(var causeIndex=causeStart;causeIndex<causeStart+causeCount;causeIndex++){
+    if(causeIndex<columnCount) widths[causeIndex]=26;
+  }
   var old=table.querySelector(':scope > colgroup');
   if(old) old.remove();
   var group=document.createElement('colgroup');
-  group.innerHTML=widths.map(function(w){return '<col style="width:'+w+'px">';}).join('');
+  widths.forEach(function(w){
+    var col=document.createElement('col');
+    col.style.setProperty('width',w+'px','important');
+    col.style.setProperty('min-width',w+'px','important');
+    col.style.setProperty('max-width',w+'px','important');
+    group.appendChild(col);
+  });
   table.insertBefore(group,table.firstChild);
   var totalWidth=widths.reduce(function(a,b){return a+b;},0);
   table.style.setProperty('width',totalWidth+'px','important');
