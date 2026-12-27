@@ -1248,6 +1248,34 @@ html body #entryRecordsTable th.cause-numeric-cell,html body #entryRecordsTable 
 html body #entryRecordsTable th.cause-vertical-header,html body #recordsTable th.cause-vertical-header{width:38px!important;min-width:38px!important;max-width:38px!important;height:92px!important;padding:2px 0!important}
 html body #entryRecordsTable td.product-cell,html body #recordsTable td.product-cell{width:480px!important;min-width:480px!important;max-width:700px!important;display:table-cell!important;white-space:normal!important}
 </style>
+
+<style id="waste-v30-compact-row-causes-wide-product">
+/* Final rendered column widths for both record-history tables. */
+html body #entryRecordsTable colgroup col:first-child,
+html body #recordsTable colgroup col:first-child{width:24px!important;min-width:24px!important;max-width:24px!important}
+html body #entryRecordsTable th:first-child,html body #entryRecordsTable td:first-child,
+html body #recordsTable th:first-child,html body #recordsTable td:first-child{
+ width:24px!important;min-width:24px!important;max-width:24px!important;
+ padding-left:1px!important;padding-right:1px!important;white-space:nowrap!important
+}
+html body #entryRecordsTable th.cause-numeric-cell,html body #entryRecordsTable td.cause-numeric-cell,
+html body #recordsTable th.cause-numeric-cell,html body #recordsTable td.cause-numeric-cell{
+ width:30px!important;min-width:30px!important;max-width:30px!important;
+ padding:2px 0!important;white-space:nowrap!important;overflow:hidden!important
+}
+html body #entryRecordsTable th.cause-vertical-header,html body #recordsTable th.cause-vertical-header{
+ width:30px!important;min-width:30px!important;max-width:30px!important;
+ padding:1px 0!important;height:92px!important
+}
+html body #entryRecordsTable td.product-cell,html body #recordsTable td.product-cell{
+ width:620px!important;min-width:620px!important;max-width:760px!important;
+ display:table-cell!important;white-space:normal!important
+}
+html body #entryRecordsBody td:nth-child(9),html body #recordsBody td:nth-child(9){
+ width:620px!important;min-width:620px!important;max-width:760px!important
+}
+</style>
+
 </head>
 <body>
 
@@ -1994,7 +2022,7 @@ function applyContentSizedTableColumns(table) {
         for(var k=0;k<span;k++){
           var idx=col+k;
           if(idx>=columnCount) continue;
-          if(idx>=causeStart && idx<causeStart+causeCount){ widths[idx]=38; continue; }
+          if(idx>=causeStart && idx<causeStart+causeCount){ widths[idx]=30; continue; }
           var style=getComputedStyle(cell);
           ctx.font=style.font || 'bold 12px Calibri';
           var value=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
@@ -2007,8 +2035,8 @@ function applyContentSizedTableColumns(table) {
     });
   });
   /* Compact serial and date columns in both history tables. */
-  if(columnCount>1){widths[0]=30;widths[1]=58;}
-  if(columnCount>8){widths[8]=Math.min(Math.max(widths[8],480),700);}
+  if(columnCount>1){widths[0]=24;widths[1]=58;}
+  if(columnCount>8){widths[8]=Math.min(Math.max(widths[8],620),760);}
   var old=table.querySelector(':scope > colgroup');
   if(old) old.remove();
   var group=document.createElement('colgroup');
