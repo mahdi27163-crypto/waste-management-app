@@ -1656,7 +1656,7 @@ function resetForm() {
   document.getElementById("personName").value = "";
   hideOperatorSuggestions();
   document.getElementById("editId").value = "";
-  setEntryDate(todayISO());
+  setEntryDate('');
   document.getElementById("quantity").value = "";
   document.getElementById("saveBtn").textContent = "ثبت اطلاعات";
   var inputs = document.querySelectorAll("[data-weight]");
@@ -3512,7 +3512,7 @@ document.getElementById('clearCacheBtn').addEventListener('click', function() {
 window.addEventListener('online',function(){updateSyncStatus();if(auth)syncNow(true).catch(function(e){console.warn('Online sync:',e);});});
 window.addEventListener('offline',updateSyncStatus);
 
-document.getElementById("date").value = todayISO();
+// Keep the entry date empty until the user explicitly selects a date.
 renderAll();
 // Always require the user's password; offline entry validates the locally stored PBKDF2 verifier.
 loadLoginUsers();
