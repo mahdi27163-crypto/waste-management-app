@@ -2994,13 +2994,14 @@ function renderLoginUsers(users, preferred){
   first.textContent=(users&&users.length)?'— انتخاب نام کاربری —':'هیچ کاربر فعالی دریافت نشد';
   field.appendChild(first);
   var seen={};
-  (users||[]).forEach(function(item){
-    var username=typeof item==='string'?item:(item&&item.username);
+  (Array.isArray(users)?users:[]).forEach(function(item){
+    var username=typeof item==='string'?item:(item&&(item.username||item.userName||item.login||item.user||item.displayName||item.name));
+    var display=typeof item==='string'?item:(item&&(item.displayName||item.display_name||item.fullName||item.name||item.username||item.userName||item.login||item.user));
     if(!username)return;
-    username=String(username).trim();
+    username=String(username).trim();display=String(display||username).trim();
     if(!username||seen[username])return;
     seen[username]=true;
-    var o=document.createElement('option');o.value=username;o.textContent=username;field.appendChild(o);
+    var o=document.createElement('option');o.value=username;o.textContent=display;field.appendChild(o);
   });
   if(wanted && seen[wanted])field.value=wanted;
   else field.value='';
@@ -3054,7 +3055,7 @@ function loadLoginUsers(forceRefresh){
     .then(function(t){
       var j;try{j=JSON.parse(t);}catch(e){throw new Error('پاسخ نامعتبر از سرویس');}
       if(!j.ok)throw new Error(j.error||'خطا در دریافت کاربران');
-      var users=(j.data&&j.data.users)||[];
+      var users=Array.isArray(j.data)?j.data:((j.data&&Array.isArray(j.data.users))?j.data.users:(Array.isArray(j.users)?j.users:[]));
       if(!Array.isArray(users))throw new Error('ساختار فهرست کاربران نامعتبر است');
       localStorage.setItem(LOGIN_USERS_CACHE_KEY,JSON.stringify(users));
       if(settled)return;
