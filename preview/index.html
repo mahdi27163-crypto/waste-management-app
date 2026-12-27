@@ -1924,7 +1924,7 @@ function buildTableHead(headId, causeNames) {
   // Build an explicit column grid so browser intrinsic text sizing cannot widen numeric columns.
   var table = head.closest('table');
   if (table) {
-    var widths = [50,78,72,50,108,92,50,96,96,50];
+    var widths = [50,78,72,50,108,92,50,96,190,50];
     for (var wi = 0; wi < names.length; wi++) widths.push(50);
     widths.push(50,120);
     if (showOwner) widths.push(100);
