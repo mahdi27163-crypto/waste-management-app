@@ -1249,6 +1249,7 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
     <form id="entryForm" novalidate>
       <div class="grid">
         <div class="field"><label>تاریخ ثبت</label><div class="jalali-picker" data-picker="date"><input id="date" type="hidden"><button type="button" class="date-display" data-date-display="date">انتخاب تاریخ</button><div class="calendar-popover" data-calendar="date"></div></div></div>
+        <div class="field"><label for="shift">شیفت کاری</label><select id="shift" name="shift" required><option value="">انتخاب شیفت</option><option value="روز">روز</option><option value="شب">شب</option></select></div>
         <div class="field operator-code-field"><label for="personCode">کد اپراتور</label><input id="personCode" name="personCode" type="text" placeholder="کد پرسنلی را وارد کنید" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" dir="ltr" aria-autocomplete="list" aria-controls="personCodeSuggestions" aria-expanded="false"><div id="personCodeSuggestions" class="operator-suggestions" role="listbox" aria-label="فهرست اپراتورها" hidden></div></div>
         <div class="field"><label>نام اپراتور</label><input id="personName" readonly style="background:#f1f5f9"></div>
         <div class="field"><label>ایستگاه</label><select id="station" required></select></div>
@@ -1676,9 +1677,11 @@ function saveEntryRecord() {
     var stationValue = document.getElementById("station").value;
     var productValue = document.getElementById("product").value;
     var dateValue = document.getElementById("date").value;
+    var shiftValue = document.getElementById("shift").value;
     var machineValue = document.getElementById("machine").value.replace(/[^0-9]/g, "");
 
     if (!dateValue) { alert("لطفاً تاریخ را انتخاب کنید."); return false; }
+    if (!shiftValue) { alert("لطفاً شیفت کاری را انتخاب کنید."); document.getElementById("shift").focus(); return false; }
     if (!stationValue) { alert("لطفاً ایستگاه را انتخاب کنید."); return false; }
     if (!productValue) { alert("لطفاً محصول را انتخاب کنید."); return false; }
     
@@ -1686,7 +1689,7 @@ function saveEntryRecord() {
     var previousRecord = db.records.find(function(x){return String(x.id)===String(document.getElementById("editId").value);}) || null;
     var r = {
       id: document.getElementById("editId").value || ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (String(Date.now()) + "-" + Math.random().toString(36).slice(2))),
-      date: dateValue, personCode: code, personName: personName,
+      date: dateValue, shift: shiftValue, personCode: code, personName: personName,
       station: stationValue, machine: machineValue,
       part: document.getElementById("part").value, product: productValue,
       quantity: num(document.getElementById("quantity").value),
@@ -1833,6 +1836,7 @@ function editRecord(id) {
   if(auth && auth.role!=='admin'&&!isRecordEditable(r)){alert('مهلت ویرایش مستقیم یک‌ساعته تمام شده است. از گزینه «درخواست ویرایش» استفاده کنید؛ اگر مدیر تأیید کرده، وضعیت درخواست‌ها را به‌روزرسانی کنید.');return;}
   document.querySelector('[data-tab="entry"]').click();
   setEntryDate(r.date);
+  document.getElementById("shift").value = r.shift || "";
   document.getElementById("personCode").value = r.personCode || "";
   lookupPerson();
   document.getElementById("station").value = r.station;
@@ -2785,10 +2789,10 @@ function exportCSV() {
   try {
     var rows = filteredRecords();
     var causes = Array.isArray(db.master.causes) ? db.master.causes : [];
-    var headers = ["ردیف","تاریخ","کد اپراتور","نام اپراتور","ایستگاه","کد دستگاه","قطعه / شبکه","محصول","تعداد ضایعات"]
+    var headers = ["ردیف","تاریخ","شیفت کاری","کد اپراتور","نام اپراتور","ایستگاه","کد دستگاه","قطعه / شبکه","محصول","تعداد ضایعات"]
       .concat(causes.map(function(c){return c + " (گرم)";})).concat(["جمع کل (گرم)","توضیحات"]);
     var lines = [headers].concat(rows.map(function(r,i) {
-      return [i+1,toJalaliText(r.date)||r.date,r.personCode,r.personName,r.station,r.machine,r.part,r.product,r.quantity]
+      return [i+1,toJalaliText(r.date)||r.date,r.shift||"",r.personCode,r.personName,r.station,r.machine,r.part,r.product,r.quantity]
         .concat(causes.map(function(c){return exportCauseValue(r,c);}))
         .concat([total(r),r.notes]);
     }));
