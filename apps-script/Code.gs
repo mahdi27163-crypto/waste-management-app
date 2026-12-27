@@ -314,7 +314,8 @@
       return o.year+'/'+o.month+'/'+o.day;
     }
     const RECORD_BASE_HEADERS=['رديف','تاريخ شمسي','کد اپراتور','نام اپراتور','ايستگاه','کد دستگاه','قطعه / شبکه','نام محصول','تعداد ضايعات'];
-    const RECORD_TAIL_HEADERS=['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','ثبت‌کننده','شیفت کاری'];
+    const RECORD_TAIL_HEADERS=['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','ثبت‌کننده'];
+    const ADMIN_RECORD_BASE_HEADERS=['رديف','تاريخ شمسي','شیفت کاری'].concat(RECORD_BASE_HEADERS.slice(2));
     const WASTE_EDIT_REQUEST_SHEET='درخواست‌های ویرایش';
     const WASTE_EDIT_AUDIT_SHEET='تاریخچه ویرایش';
     const WASTE_EDIT_REQUEST_HEADERS=['شناسه درخواست','شناسه رکورد','نام کاربری درخواست‌کننده','نام ثبت‌کننده','زمان درخواست','دلیل درخواست','وضعیت','بررسی‌کننده','زمان بررسی','یادداشت مدیر','مهلت مجوز ویرایش','زمان مصرف مجوز'];
@@ -333,7 +334,7 @@
       return n;
     }
     // Read the complete, user-configured cause list from MasterData.
-    // The eight legacy causes remain in their original J:Q positions; all
+    // The eight legacy causes remain in their original K:R positions; all
     // additional causes are kept together immediately before the total column.
     function configuredCauseNames_(){
       const sh=ss_().getSheetByName(MASTER_DATA_SHEET);
@@ -456,6 +457,7 @@
         sh.setFrozenRows(1); sh.setRightToLeft(true);
       }
       dedupeAdminShiftColumns_(sh);
+      moveAdminShiftColumnAfterDate_(sh);
       let headers=recordHeaders_(sh);
       if(headers.indexOf('recordJSON')>=0 || headers.indexOf('json')>=0)
         throw new Error('ساختار قدیمی JSON در شیت admin شناسایی شد؛ همگام‌سازی متوقف شد.');
@@ -466,27 +468,37 @@
         if(headerIndex_(headers,[h])<0){const col=Math.max(sh.getLastColumn(),1)+1;sh.getRange(1,col).setValue(h);headers=recordHeaders_(sh);}
       });
       ensureAdminFixedHeaders_(sh);
-      if(headerIndex_(recordHeaders_(sh),['شیفت کاری','شیفت'])<0){sh.getRange(1,sh.getLastColumn()+1).setValue('شیفت کاری');}
       ensureAdminOwnerColumnsPresent_(sh);
       sh.setRightToLeft(true);
       return sh;
     }
+    function moveAdminShiftColumnAfterDate_(sh){
+      const headers=recordHeaders_(sh), shiftIndex=headerIndex_(headers,['شیفت کاری','شیفت']);
+      if(shiftIndex<0){
+        sh.insertColumnBefore(3);
+        sh.getRange(1,3).setValue('شیفت کاری').setFontWeight('bold').setWrap(true);
+      }else if(shiftIndex!==2){
+        sh.moveColumns(sh.getRange(1,shiftIndex+1,sh.getMaxRows(),1),3);
+      }
+      SpreadsheetApp.flush();
+      return 3;
+    }
     function ensureCauseColumns_(sh,causes){
       let headers=recordHeaders_(sh);
       const isAdmin=String(sh.getName()).toLowerCase()==='admin';
-      // Admin has a fixed, authoritative weight schema in J:Q. Do not scan
+      // Admin has a fixed, authoritative weight schema in K:R. Do not scan
       // unrelated trailing columns for legacy/stray weight labels: those
       // columns are not part of the aggregate record layout and must not block
       // a valid write. recordSheet_ has already validated these eight cells.
       if(isAdmin){
         const expected=STANDARD_CAUSES.map(c=>'وزن: '+c);
         for(let i=0;i<expected.length;i++){
-          const actual=String(headers[9+i]||'').trim();
+          const actual=String(headers[10+i]||'').trim();
           if(normalizeHeaderKey_(actual)!==normalizeHeaderKey_(expected[i])){
-            throw new Error('عنوان ستون وزن '+(10+i)+' در شيت admin معتبر نيست؛ براي حفظ اطلاعات، همگام‌سازي متوقف شد.');
+            throw new Error('عنوان ستون وزن '+(11+i)+' در شيت admin معتبر نيست؛ براي حفظ اطلاعات، همگام‌سازي متوقف شد.');
           }
         }
-        // Keep the legacy eight columns in J:Q and place every custom cause
+        // Keep the legacy eight columns in K:R and place every custom cause
         // immediately before the total column, preserving existing column data.
         return appendDynamicCauseHeaders_(sh,configuredCauseNames_().concat(causes||[]));
       }
@@ -596,11 +608,11 @@
       return ensureAdminCauseHeaders_(sh);
     }
     function ensureAdminCauseHeaders_(sh){
-      // Columns J:Q are the eight fixed cause-weight columns.
+      // Columns K:R are the eight fixed cause-weight columns.
       const causes=STANDARD_CAUSES;
-      if(sh.getMaxColumns()<17) sh.insertColumnsAfter(sh.getMaxColumns(),17-sh.getMaxColumns());
+      if(sh.getMaxColumns()<18) sh.insertColumnsAfter(sh.getMaxColumns(),18-sh.getMaxColumns());
       for(let i=0;i<causes.length;i++){
-        const col=10+i, cell=sh.getRange(1,col), current=String(cell.getValue()||'').trim();
+        const col=11+i, cell=sh.getRange(1,col), current=String(cell.getValue()||'').trim();
         const expected='وزن: '+causes[i];
         if(!current){cell.setValue(expected);continue;}
         if(normalizeHeaderKey_(current)!==normalizeHeaderKey_(expected)){
@@ -652,9 +664,9 @@
     // older 14-column summary block beginning at column AN plus repeated owner/
     // creator columns. Preview merges complementary fields by the row ordinal,
     // validates dates/weights/IDs, and never edits the source sheet.
-    const ADMIN_CANONICAL_HEADERS = RECORD_BASE_HEADERS.concat(
+    const ADMIN_CANONICAL_HEADERS = ADMIN_RECORD_BASE_HEADERS.concat(
       STANDARD_CAUSES.map(c=>'وزن: '+c),
-      ['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','نام کاربری مالک','نام کاربری ثبت‌کننده','شیفت کاری']
+      ['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','نام کاربری مالک','نام کاربری ثبت‌کننده']
     );
 
     function repairAdminSchemaPreview(){
@@ -714,7 +726,8 @@
         if(sideActive){
           const expectedRow=Number(out[0]||r-1), sideRow=Number(side[0]);
           if(sideRow!==expectedRow) addConflict(r,id,'ردیف',expectedRow,sideRow,'ردیف جدول قدیمی با رکورد اصلی هم‌تراز نیست؛ ادغام انجام نشد.');
-          const iso=out[20];
+          const isoIndex=ADMIN_CANONICAL_HEADERS.findIndex(h=>normalizeHeaderKey_(h)===normalizeHeaderKey_('dateISO'));
+          const iso=isoIndex>=0?out[isoIndex]:'';
           if(!nonEmpty(out[1]) && nonEmpty(iso)) out[1]=jalaliDate_(iso);
           sideMap.forEach(m=>{
             const ci=ADMIN_CANONICAL_HEADERS.findIndex(h=>normalizeHeaderKey_(h)===normalizeHeaderKey_(m.name));
@@ -734,13 +747,17 @@
           if(unique.length>1) addConflict(r,id,label,unique.join(' | '),'','مقادیر ستون‌های تکراری با هم مغایرت دارند.');
           return unique.length?unique[0]:'';
         };
-        out[25]=collect(ownerIndexes,12,'نام کاربری مالک');
-        out[26]=collect(creatorIndexes,13,'نام کاربری ثبت‌کننده');
-        const weights=out.slice(9,17).map(v=>Number(v||0));
+        const ownerOutIndex=ADMIN_CANONICAL_HEADERS.findIndex(h=>normalizeHeaderKey_(h)===normalizeHeaderKey_('نام کاربری مالک'));
+        const creatorOutIndex=ADMIN_CANONICAL_HEADERS.findIndex(h=>normalizeHeaderKey_(h)===normalizeHeaderKey_('نام کاربری ثبت‌کننده'));
+        if(ownerOutIndex>=0) out[ownerOutIndex]=collect(ownerIndexes,12,'نام کاربری مالک');
+        if(creatorOutIndex>=0) out[creatorOutIndex]=collect(creatorIndexes,13,'نام کاربری ثبت‌کننده');
+        const weightStart=ADMIN_RECORD_BASE_HEADERS.length;
+        const weights=out.slice(weightStart,weightStart+STANDARD_CAUSES.length).map(v=>Number(v||0));
         const calculated=weights.reduce((a,v)=>a+v,0);
         if(sideActive && nonEmpty(side[10]) && Number(side[10])!==calculated)
           addConflict(r,id,'جمع کل',calculated,side[10],'جمع وزن هشت علت با جمع ثبت‌شده در جدول جانبی برابر نیست.');
-        out[17]=calculated;
+        const totalOutIndex=ADMIN_CANONICAL_HEADERS.findIndex(h=>normalizeHeaderKey_(h)===normalizeHeaderKey_('جمع کل ضايعات (گرم)'));
+        if(totalOutIndex>=0) out[totalOutIndex]=calculated;
         out[0]=Number(out[0]||r-1);
         previewRows.push(out);
       }
