@@ -1210,6 +1210,11 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
  }
 }
 </style>
+<style id="dynamic-table-columns-and-vertical-defect-headers">
+.cause-vertical-header{width:46px!important;min-width:46px!important;max-width:46px!important;height:150px!important;padding:6px 2px!important;vertical-align:bottom!important;text-align:center!important;white-space:nowrap!important}
+.cause-vertical-header>span{display:inline-block;white-space:nowrap;transform:rotate(-90deg);transform-origin:center center;font-size:12px;line-height:1.2}
+.cause-numeric-cell{white-space:nowrap}
+</style>
 </head>
 <body>
 
@@ -1919,25 +1924,15 @@ function buildTableHead(headId, causeNames) {
   var head = document.getElementById(headId);
   if (!head) return;
   var names = Array.isArray(causeNames) ? causeNames : db.master.causes;
-  var causesHTML = names.map(function(c){return '<th class="numeric-cell cause-numeric-cell">' + esc(c) + '</th>';}).join("");
+  var causesHTML = names.map(function(c){return '<th class="numeric-cell cause-numeric-cell cause-vertical-header"><span>' + esc(c) + '</span></th>';}).join("");
   var showOwner = headId==='recordsHead';
-  // Build an explicit column grid so browser intrinsic text sizing cannot widen numeric columns.
   var table = head.closest('table');
   if (table) {
-    var productColumnWidth = headId === 'entryRecordsHead' ? 240 : 190;
-    var widths = [50,78,72,50,108,92,50,96,productColumnWidth,50];
-    for (var wi = 0; wi < names.length; wi++) widths.push(50);
-    widths.push(50,120);
-    if (showOwner) widths.push(100);
-    else widths.push(100);
-    var oldCols = table.querySelector('colgroup');
-    if (oldCols) oldCols.remove();
-    var colgroup = document.createElement('colgroup');
-    colgroup.innerHTML = widths.map(function(w){ return '<col style="width:' + w + 'px">'; }).join('');
-    table.insertBefore(colgroup, table.firstChild);
+    table.dataset.dynamicColumns = 'true';
+    table.dataset.causeCount = String(names.length);
     table.style.setProperty('table-layout','fixed','important');
-    table.style.setProperty('width', widths.reduce(function(a,b){return a+b;},0) + 'px','important');
-    table.style.setProperty('min-width', widths.reduce(function(a,b){return a+b;},0) + 'px','important');
+    table.style.setProperty('width','max-content','important');
+    table.style.setProperty('min-width','100%','important');
   }
   head.innerHTML = '<tr>' +
     '<th rowspan="2" class="numeric-cell">ردیف</th><th rowspan="2">تاریخ ثبت</th><th rowspan="2">شیفت کاری</th><th rowspan="2" class="numeric-cell">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2" class="numeric-cell">کد دستگاه</th>' +
@@ -1945,6 +1940,46 @@ function buildTableHead(headId, causeNames) {
     '<th colspan="' + names.length + '" class="bg-green">علت / وزن (گرم)</th>' +
     '<th rowspan="2" class="numeric-cell total">جمع کل</th><th rowspan="2">توضیحات</th>' + (showOwner?'<th rowspan="2">ثبت‌کننده</th>':'<th rowspan="2">عملیات</th>') + '</tr><tr>' +
     '<th>قطعه</th><th>محصول</th>' + causesHTML + '</tr>';
+}
+
+function applyContentSizedTableColumns(table) {
+  if (!table || table.dataset.dynamicColumns !== 'true') return;
+  var rows = Array.from(table.querySelectorAll('thead tr, tbody tr, tfoot tr'));
+  var columnCount = 0;
+  rows.forEach(function(row){ columnCount=Math.max(columnCount,Array.from(row.cells).reduce(function(n,cell){return n+(cell.colSpan||1);},0)); });
+  if (!columnCount) return;
+  var causeCount = Number(table.dataset.causeCount || 0);
+  var causeStart = Math.max(0, columnCount - causeCount - 3);
+  var widths = Array(columnCount).fill(44);
+  var canvas = document.createElement('canvas');
+  var ctx = canvas.getContext('2d');
+  rows.forEach(function(row){
+    var col=0;
+    Array.from(row.cells).forEach(function(cell){
+      var span=cell.colSpan||1;
+      if (!(row.parentElement.tagName==='THEAD' && row.rowIndex===0)) {
+        for(var k=0;k<span;k++){
+          var idx=col+k;
+          if(idx>=columnCount) continue;
+          if(idx>=causeStart && idx<causeStart+causeCount){ widths[idx]=46; continue; }
+          var style=getComputedStyle(cell);
+          ctx.font=style.font || 'bold 12px Calibri';
+          var value=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
+          var measured=Math.ceil(ctx.measureText(value).width)+Number.parseFloat(style.paddingLeft||0)+Number.parseFloat(style.paddingRight||0)+20;
+          widths[idx]=Math.max(widths[idx],Math.min(520,measured));
+        }
+      }
+      col+=span;
+    });
+  });
+  var old=table.querySelector(':scope > colgroup');
+  if(old) old.remove();
+  var group=document.createElement('colgroup');
+  group.innerHTML=widths.map(function(w){return '<col style="width:'+w+'px">';}).join('');
+  table.insertBefore(group,table.firstChild);
+  var totalWidth=widths.reduce(function(a,b){return a+b;},0);
+  table.style.setProperty('width',totalWidth+'px','important');
+  table.style.setProperty('min-width',totalWidth+'px','important');
 }
 
 function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountId, causeNames) {
@@ -1987,6 +2022,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
     }
   }
 
+  applyContentSizedTableColumns(body.closest('table'));
   if (recordCountId) {
     var sumAll = records.reduce(function(s, r){return s + total(r);}, 0);
     document.getElementById(recordCountId).textContent = "تعداد سوابق: " + fmt(records.length) + " | جمع کل: " + fmt(sumAll) + " گرم";
