@@ -1235,6 +1235,37 @@ html body #mainApp #recordsTable tfoot td{
 }
 </style>
 
+
+<style id="waste-v37-navy-grid-and-wider-station">
+html body #mainApp #entryRecordsTable,
+html body #mainApp #recordsTable{
+  border:1px solid #102f55!important;
+}
+html body #mainApp #entryRecordsTable th,
+html body #mainApp #entryRecordsTable td,
+html body #mainApp #recordsTable th,
+html body #mainApp #recordsTable td{
+  border-color:#102f55!important;
+}
+html body #mainApp #entryRecordsTable thead th,
+html body #mainApp #recordsTable thead th{
+  border-color:#102f55!important;
+  border-bottom:1px solid #102f55!important;
+}
+html body #mainApp #entryRecordsTable tbody td,
+html body #mainApp #recordsTable tbody td,
+html body #mainApp #entryRecordsTable tfoot td,
+html body #mainApp #recordsTable tfoot td{
+  border-color:#102f55!important;
+}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(6),
+html body #mainApp #recordsTable colgroup col:nth-child(6){
+  width:68px!important;
+  min-width:68px!important;
+  max-width:118px!important;
+}
+</style>
+
 </head>
 <body>
 
@@ -1967,8 +1998,8 @@ function applyContentSizedTableColumns(table) {
   var causeCount = Number(table.dataset.causeCount || 0);
   var columnCount = 13 + causeCount;
   var causeStart = 10;
-  var minWidths = [30,74,50,42,72,54,50,58,260,48];
-  var maxWidths = [38,92,68,64,140,100,90,120,380,72];
+  var minWidths = [30,74,50,42,72,68,50,58,260,48];
+  var maxWidths = [38,92,68,64,140,118,90,120,380,72];
   var widths = Array(columnCount).fill(64);
   var canvas = document.createElement('canvas');
   var ctx = canvas.getContext('2d');
