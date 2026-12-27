@@ -1297,12 +1297,32 @@ html body #mainApp #entryRecordsBody td:last-child button[onclick^="deleteRecord
 </style>
 
 
-<style id="record-action-buttons-same-row-v1">
-html body #mainApp #entryRecordsTable td.record-action-cell{white-space:nowrap!important;min-width:142px!important;width:142px!important;padding:4px!important}
-html body #mainApp .record-action-buttons{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important}
-html body #mainApp .record-action-buttons button{flex:0 0 auto!important;margin:0!important;min-height:34px!important;padding:4px 7px!important;font-size:12px!important;line-height:1.15!important;white-space:nowrap!important}
-html body #mainApp .record-action-buttons .request-edit-button{width:82px!important;min-width:82px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important}
-html body #mainApp .record-action-buttons .delete-record-button{width:48px!important;min-width:48px!important}
+<style id="record-action-buttons-same-row-v2">
+/* Keep both action buttons fully inside the operation cell. */
+html body #mainApp #entryRecordsTable td.record-action-cell{
+  box-sizing:border-box!important;white-space:nowrap!important;
+  width:142px!important;min-width:142px!important;max-width:142px!important;
+  padding:3px!important;overflow:hidden!important;
+}
+html body #mainApp #entryRecordsTable td.record-action-cell .record-action-buttons{
+  box-sizing:border-box!important;display:flex!important;flex-direction:row!important;
+  flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  overflow:hidden!important;
+}
+html body #mainApp #entryRecordsTable td.record-action-cell .record-action-buttons button{
+  box-sizing:border-box!important;flex:0 0 auto!important;margin:0!important;
+  min-height:34px!important;padding:4px 3px!important;font-size:12px!important;
+  line-height:1.15!important;white-space:nowrap!important;
+}
+html body #mainApp #entryRecordsTable td.record-action-cell .request-edit-button{
+  width:78px!important;min-width:78px!important;max-width:78px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:1px!important;
+}
+html body #mainApp #entryRecordsTable td.record-action-cell .delete-record-button{
+  width:44px!important;min-width:44px!important;max-width:44px!important;
+}
 </style>
 </head>
 <body>
