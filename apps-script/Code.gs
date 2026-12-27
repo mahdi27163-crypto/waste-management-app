@@ -403,22 +403,41 @@
       for(let i=0;i<headers.length;i++) if(wanted.indexOf(normalizeHeaderKey_(headers[i]))>=0) return i;
       return -1;
     }
-    // One-time, non-destructive repair for deployments where the admin sheet
-    // is missing the shift header. Run manually from the Apps Script editor.
-    // It uses the configured SPREADSHEET_ID via ss_() and never edits old rows.
-    function repairAdminShiftColumnOnce(){
-      const ss=ss_();
-      const sh=ss.getSheetByName('admin');
-      if(!sh) throw new Error('شیت admin در فایل متصل به برنامه پیدا نشد.');
-      const headers=recordHeaders_(sh);
-      const existing=headerIndex_(headers,['شیفت کاری','شیفت']);
-      if(existing>=0) return 'ستون شیفت کاری از قبل در ستون '+(existing+1)+' وجود دارد. فایل: '+ss.getUrl();
-      const col=sh.getLastColumn()+1;
-      if(sh.getMaxColumns()<col) sh.insertColumnAfter(sh.getMaxColumns());
-      sh.getRange(1,col).setValue('شیفت کاری').setFontWeight('bold').setWrap(true);
-      sh.setRightToLeft(true);
+    // Merge duplicate shift columns without losing values, then retain one canonical column.
+    // If two duplicate cells contain different non-empty values, stop for manual review.
+    function dedupeAdminShiftColumns_(sh){
+      const headers=recordHeaders_(sh), key=normalizeHeaderKey_('شیفت کاری');
+      const cols=[];
+      headers.forEach((h,i)=>{if(normalizeHeaderKey_(h)===key||normalizeHeaderKey_(h)===normalizeHeaderKey_('شیفت'))cols.push(i+1);});
+      if(cols.length<=1)return cols[0]||-1;
+      const keep=cols[0], lastRow=sh.getLastRow();
+      const merged=lastRow>1?sh.getRange(2,keep,lastRow-1,1).getValues().map(r=>r[0]):[];
+      for(let c=1;c<cols.length;c++){
+        const duplicate=lastRow>1?sh.getRange(2,cols[c],lastRow-1,1).getValues().map(r=>r[0]):[];
+        for(let i=0;i<merged.length;i++){
+          const a=String(merged[i]===null?'':merged[i]).trim(), b=String(duplicate[i]===null?'':duplicate[i]).trim();
+          if(a&&b&&a!==b)throw new Error('دو ستون شیفت کاری در ردیف '+(i+2)+' مقادیر متفاوت دارند؛ برای جلوگیری از حذف اطلاعات، اصلاح متوقف شد.');
+          if(!a&&b)merged[i]=duplicate[i];
+        }
+      }
+      if(merged.length)sh.getRange(2,keep,merged.length,1).setValues(merged.map(v=>[v]));
+      cols.slice(1).sort((a,b)=>b-a).forEach(col=>sh.deleteColumn(col));
       SpreadsheetApp.flush();
-      return 'ستون شیفت کاری با موفقیت در ستون '+col+' شیت admin ایجاد شد. فایل: '+ss.getUrl();
+      return keep;
+    }
+    // Run manually from Apps Script. Duplicate shift columns are merged into the first
+    // one; conflicting non-empty values cause a safe stop. Existing report rows are preserved.
+    function repairAdminShiftColumnOnce(){
+      const ss=ss_(), sh=ss.getSheetByName('admin');
+      if(!sh)throw new Error('شیت admin در فایل متصل به برنامه پیدا نشد.');
+      let col=dedupeAdminShiftColumns_(sh);
+      if(col<0){
+        col=sh.getLastColumn()+1;
+        if(sh.getMaxColumns()<col)sh.insertColumnAfter(sh.getMaxColumns());
+        sh.getRange(1,col).setValue('شیفت کاری').setFontWeight('bold').setWrap(true);
+      }
+      sh.setRightToLeft(true); SpreadsheetApp.flush();
+      return 'اصلاح ستون شیفت کاری انجام شد. فقط یک ستون باقی ماند (ستون '+col+'). داده‌های شیفت ادغام و حفظ شدند. فایل: '+ss.getUrl();
     }
 
     function recordSheet_(username,create){
@@ -436,6 +455,7 @@
         sh.getRange(1,1,1,ADMIN_CANONICAL_HEADERS.length).setValues([ADMIN_CANONICAL_HEADERS]);
         sh.setFrozenRows(1); sh.setRightToLeft(true);
       }
+      dedupeAdminShiftColumns_(sh);
       let headers=recordHeaders_(sh);
       if(headers.indexOf('recordJSON')>=0 || headers.indexOf('json')>=0)
         throw new Error('ساختار قدیمی JSON در شیت admin شناسایی شد؛ همگام‌سازی متوقف شد.');
