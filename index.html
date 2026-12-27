@@ -2050,7 +2050,7 @@ function loadWasteEditWorkflow(){
       return '<tr>'+
         '<td>'+esc(r.recordId)+'</td>'+
         '<td>'+esc(rowNo)+'</td>'+
-        '<td>'+esc(rec.date||r.recordDate||'—')+'</td>'+
+        '<td>'+esc(toJalaliText(rec.date||r.recordDate||'')||'—')+'</td>'+
         '<td>'+esc(rec.shift||rec.workShift||rec.shiftName||rec['شیفت کاری']||'—')+'</td>'+
         '<td>'+esc(rec.personCode||'—')+'</td>'+
         '<td>'+esc(rec.personName||'—')+'</td>'+
