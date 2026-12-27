@@ -314,7 +314,7 @@
       return o.year+'/'+o.month+'/'+o.day;
     }
     const RECORD_BASE_HEADERS=['رديف','تاريخ شمسي','کد اپراتور','نام اپراتور','ايستگاه','کد دستگاه','قطعه / شبکه','نام محصول','تعداد ضايعات'];
-    const RECORD_TAIL_HEADERS=['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','ثبت‌کننده'];
+    const RECORD_TAIL_HEADERS=['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','ثبت‌کننده','شیفت کاری'];
     const ADMIN_RECORD_BASE_HEADERS=['رديف','تاريخ شمسي','شیفت کاری'].concat(RECORD_BASE_HEADERS.slice(2));
     const WASTE_EDIT_REQUEST_SHEET='درخواست‌های ویرایش';
     const WASTE_EDIT_AUDIT_SHEET='تاریخچه ویرایش';
@@ -666,7 +666,7 @@
     // validates dates/weights/IDs, and never edits the source sheet.
     const ADMIN_CANONICAL_HEADERS = ADMIN_RECORD_BASE_HEADERS.concat(
       STANDARD_CAUSES.map(c=>'وزن: '+c),
-      ['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','نام کاربری مالک','نام کاربری ثبت‌کننده']
+      ['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','نام کاربری مالک','نام کاربری ثبت‌کننده']
     );
 
     function repairAdminSchemaPreview(){
