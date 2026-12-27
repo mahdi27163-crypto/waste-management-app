@@ -1385,9 +1385,9 @@ html body #mainApp #entryRecordsTable td.record-action-cell .delete-record-butto
       <div class="reasons" id="reasonFields"></div>
       <div class="entry-total-wrap">
         <div class="stat entry-total-card">
-          <small>جمع کل ضایعات این ثبت</small>
+          <small class="entry-total-title">جمع کل ضایعات این ثبت</small>
           <strong id="entryTotal" class="total-highlight">۰</strong>
-          <small>گرم</small>
+          <small class="entry-total-unit">گرم</small>
         </div>
       </div>
       <div class="field" style="margin-top:16px"><label>توضیحات</label><textarea id="notes" placeholder="توضیحات تکمیلی..."></textarea></div>
@@ -6799,27 +6799,35 @@ html body svg text[data-numeric-info="true"]{
   font-weight:700!important;
   font-variant-numeric:lining-nums tabular-nums!important;
 }
-/* Prominent, high-contrast total for the current waste entry. */
+/* Emphasize the title without enlarging the total card. */
 .entry-total-wrap{
-  display:flex;justify-content:center;margin-top:22px;
+  display:flex;justify-content:center;margin-top:20px;
 }
 .entry-total-card{
-  box-sizing:border-box;width:min(440px,100%)!important;min-height:132px;
-  padding:22px 28px!important;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:8px;
-  background:linear-gradient(135deg,#082f5b 0%,#075985 52%,#0f766e 100%)!important;
-  border:2px solid #f4b942!important;border-radius:18px!important;
-  box-shadow:0 10px 26px rgba(8,47,91,.24),inset 0 1px 0 rgba(255,255,255,.18)!important;
-  color:#fff!important;
+  box-sizing:border-box;width:min(300px,100%)!important;min-height:0;
+  padding:14px 18px!important;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;
+  background:linear-gradient(135deg,#fff1c2 0%,#fbbf24 48%,#f97316 100%)!important;
+  border:2px solid #b45309!important;border-radius:14px!important;
+  box-shadow:0 6px 16px rgba(180,83,9,.22)!important;
+  color:#082f5b!important;
 }
-.entry-total-card small{color:#eaf6ff!important;font-size:14px!important;font-weight:700!important}
+.entry-total-card .entry-total-title{
+  display:block!important;color:#082f5b!important;font-size:18px!important;
+  line-height:1.45!important;font-weight:800!important;text-align:center!important;
+  white-space:normal!important;
+}
 .entry-total-card strong{
-  color:#fff!important;font-size:42px!important;line-height:1.15!important;
-  font-weight:800!important;text-shadow:0 2px 8px rgba(0,0,0,.2);
+  display:block!important;color:#082f5b!important;font-size:30px!important;
+  line-height:1.15!important;font-weight:800!important;
+}
+.entry-total-card .entry-total-unit{
+  color:#713f12!important;font-size:14px!important;font-weight:700!important;
 }
 @media(max-width:600px){
-  .entry-total-card{min-height:118px;padding:18px 20px!important}
-  .entry-total-card strong{font-size:36px!important}
+  .entry-total-card{padding:12px 14px!important}
+  .entry-total-card .entry-total-title{font-size:17px!important}
+  .entry-total-card strong{font-size:28px!important}
 }
 </style>
 <script id="waste-detect-numeric-text-v1">
