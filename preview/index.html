@@ -1239,7 +1239,7 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
 }
 /* Keep the product cell as a table-cell; clamp only its inner text. */
 #mainApp #entryRecordsBody td:nth-child(9),
-#mainApp #recordsBody td:nth-child(9){display:table-cell!important;white-space:normal!important;vertical-align:middle!important;max-width:260px!important}
+#mainApp #recordsBody td:nth-child(9){display:table-cell!important;white-space:normal!important;vertical-align:middle!important;max-width:360px!important}
 #mainApp #entryRecordsBody td:nth-child(9) .product-cell-text,
 #mainApp #recordsBody td:nth-child(9) .product-cell-text{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;max-height:2.7em!important}
 </style>
@@ -1994,7 +1994,7 @@ function applyContentSizedTableColumns(table) {
           ctx.font=style.font || 'bold 12px Calibri';
           var value=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
           var measured=Math.ceil(ctx.measureText(value).width)+Number.parseFloat(style.paddingLeft||0)+Number.parseFloat(style.paddingRight||0)+20;
-          if(idx===8) measured=Math.min(measured,260);
+          if(idx===8) measured=Math.min(measured,360);
           widths[idx]=Math.max(widths[idx],measured);
         }
       }
