@@ -1214,8 +1214,8 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
 #mainApp .cause-vertical-header{width:42px!important;min-width:42px!important;max-width:42px!important;height:92px!important;min-height:92px!important;max-height:92px!important;padding:3px 1px!important;vertical-align:middle!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important}
 #mainApp .cause-vertical-header>span{display:inline-block!important;white-space:nowrap!important;transform:rotate(-90deg);transform-origin:center center;font-family:Calibri,Arial,sans-serif!important;font-size:11px!important;font-weight:700!important;line-height:1!important}
 #mainApp .cause-numeric-cell{white-space:nowrap}
-#mainApp td.product-cell{display:table-cell!important;white-space:normal!important;vertical-align:middle!important}
-#mainApp td.product-cell .product-cell-text{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;max-height:2.7em!important}
+#mainApp td.product-cell{display:table-cell!important;width:360px!important;min-width:360px!important;max-width:420px!important;white-space:normal!important;vertical-align:middle!important}
+#mainApp td.product-cell .product-cell-text{display:-webkit-box!important;width:100%!important;min-width:0!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;max-height:2.7em!important}
 </style>
 <style id="history-table-font-and-product-wrap-v1">
 /* Tables: approved typography and compact two-line product names */
@@ -1994,7 +1994,7 @@ function applyContentSizedTableColumns(table) {
           ctx.font=style.font || 'bold 12px Calibri';
           var value=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
           var measured=Math.ceil(ctx.measureText(value).width)+Number.parseFloat(style.paddingLeft||0)+Number.parseFloat(style.paddingRight||0)+20;
-          if(idx===8) measured=Math.min(measured,360);
+          if(idx===8) measured=Math.min(Math.max(measured,360),420);
           widths[idx]=Math.max(widths[idx],measured);
         }
       }
