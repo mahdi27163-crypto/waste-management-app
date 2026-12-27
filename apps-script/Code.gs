@@ -314,7 +314,7 @@
       return o.year+'/'+o.month+'/'+o.day;
     }
     const RECORD_BASE_HEADERS=['رديف','تاريخ شمسي','کد اپراتور','نام اپراتور','ايستگاه','کد دستگاه','قطعه / شبکه','نام محصول','تعداد ضايعات'];
-    const RECORD_TAIL_HEADERS=['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','ثبت‌کننده'];
+    const RECORD_TAIL_HEADERS=['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','ثبت‌کننده','شیفت کاری'];
     const WASTE_EDIT_REQUEST_SHEET='درخواست‌های ویرایش';
     const WASTE_EDIT_AUDIT_SHEET='تاریخچه ویرایش';
     const WASTE_EDIT_REQUEST_HEADERS=['شناسه درخواست','شناسه رکورد','نام کاربری درخواست‌کننده','نام ثبت‌کننده','زمان درخواست','دلیل درخواست','وضعیت','بررسی‌کننده','زمان بررسی','یادداشت مدیر','مهلت مجوز ویرایش','زمان مصرف مجوز'];
@@ -428,6 +428,7 @@
         if(headerIndex_(headers,[h])<0){const col=Math.max(sh.getLastColumn(),1)+1;sh.getRange(1,col).setValue(h);headers=recordHeaders_(sh);}
       });
       ensureAdminFixedHeaders_(sh);
+      if(headerIndex_(recordHeaders_(sh),['شیفت کاری','شیفت'])<0){sh.getRange(1,sh.getLastColumn()+1).setValue('شیفت کاری');}
       ensureAdminOwnerColumnsPresent_(sh);
       sh.setRightToLeft(true);
       return sh;
@@ -507,7 +508,7 @@
         'ايستگاه':String(rec.station||''),'کد دستگاه':String(rec.machine||''),'قطعه / شبکه':String(rec.part||''),'نام محصول':String(rec.product||''),
         'تعداد ضايعات':Number(rec.quantity||0),'جمع کل ضايعات (گرم)':0,'توضيحات':String(rec.notes||''),'recordId':String(rec.id||''),
         'dateISO':normalizeDateISO_(rec.date),'updatedAt':new Date().toISOString(),'createdAt':(old&&headerIndex_(headers,['createdAt'])>=0&&old[headerIndex_(headers,['createdAt'])])?old[headerIndex_(headers,['createdAt'])]:(rec._serverCreatedAt||new Date()),'deleted':!!rec._deleted,'deletedAt':'','deletedBy':'',
-        'ثبت‌کننده':creator,'نام کاربري ثبت‌کننده':creator,'نام کاربري مالک':String(rec.owner||'')
+        'ثبت‌کننده':creator,'نام کاربري ثبت‌کننده':creator,'نام کاربري مالک':String(rec.owner||''),'شیفت کاری':String(rec.shift||'')
       };
       const valueMap={}; Object.keys(values).forEach(k=>valueMap[normalizeHeaderKey_(k)]=values[k]);
       const incoming={};
@@ -615,7 +616,7 @@
     // validates dates/weights/IDs, and never edits the source sheet.
     const ADMIN_CANONICAL_HEADERS = RECORD_BASE_HEADERS.concat(
       STANDARD_CAUSES.map(c=>'وزن: '+c),
-      ['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','نام کاربری مالک','نام کاربری ثبت‌کننده']
+      ['جمع کل ضايعات (گرم)','توضيحات','recordId','dateISO','updatedAt','deleted','deletedAt','deletedBy','نام کاربری مالک','نام کاربری ثبت‌کننده','شیفت کاری']
     );
 
     function repairAdminSchemaPreview(){
@@ -859,6 +860,7 @@
           id:String(r[idIndex]),
           date:normalizeDateISO_(get(r,['dateISO','تاريخ شمسي'])),
           rowNumber:values.indexOf(r)+2,
+          shift:String(get(r,['شیفت کاری','شیفت','shift'])||''),
           shift:String(get(r,['شیفت کاری','شیفت','shift'])||''),
           personCode:String(get(r,['کد اپراتور','کد'])||''),
           personName:String(get(r,['نام اپراتور'])||''),
