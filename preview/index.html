@@ -1383,10 +1383,10 @@ html body #mainApp #entryRecordsTable td.record-action-cell .delete-record-butto
       </div>
       <h3 style="margin-top:24px">علت ضایعات و وزن هر علت (گرم)</h3>
       <div class="reasons" id="reasonFields"></div>
-      <div style="display:flex;justify-content:center;margin-top:20px">
-        <div class="stat" style="width:min(300px,100%);background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#a7f3d0">
+      <div class="entry-total-wrap">
+        <div class="stat entry-total-card">
           <small>جمع کل ضایعات این ثبت</small>
-          <strong id="entryTotal" class="total-highlight" style="font-size:28px">۰</strong>
+          <strong id="entryTotal" class="total-highlight">۰</strong>
           <small>گرم</small>
         </div>
       </div>
@@ -6798,6 +6798,28 @@ html body svg text[data-numeric-info="true"]{
   font-size:13px!important;
   font-weight:700!important;
   font-variant-numeric:lining-nums tabular-nums!important;
+}
+/* Prominent, high-contrast total for the current waste entry. */
+.entry-total-wrap{
+  display:flex;justify-content:center;margin-top:22px;
+}
+.entry-total-card{
+  box-sizing:border-box;width:min(440px,100%)!important;min-height:132px;
+  padding:22px 28px!important;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,#082f5b 0%,#075985 52%,#0f766e 100%)!important;
+  border:2px solid #f4b942!important;border-radius:18px!important;
+  box-shadow:0 10px 26px rgba(8,47,91,.24),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  color:#fff!important;
+}
+.entry-total-card small{color:#eaf6ff!important;font-size:14px!important;font-weight:700!important}
+.entry-total-card strong{
+  color:#fff!important;font-size:42px!important;line-height:1.15!important;
+  font-weight:800!important;text-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+@media(max-width:600px){
+  .entry-total-card{min-height:118px;padding:18px 20px!important}
+  .entry-total-card strong{font-size:36px!important}
 }
 </style>
 <script id="waste-detect-numeric-text-v1">
