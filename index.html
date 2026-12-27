@@ -2006,18 +2006,58 @@ function loadWasteEditWorkflow(){
     wasteEditGrantIds={};
     requests.forEach(function(r){var until=Date.parse(r.grantUntil||'');if(r.status==='تأیید شد'&&!r.consumedAt&&Number.isFinite(until)&&until>Date.now())wasteEditGrantIds[String(r.recordId)]=true;});
     renderEntryHistory();
-    var rows=requests.length?requests.map(function(r){
+
+    // Resolve each request to its readable source record. Keep the internal ID visible,
+    // but never use it as a substitute for the record's actual identifying information.
+    var allRecords=(Array.isArray(sharedHistoryRecords)?sharedHistoryRecords:[]).concat(Array.isArray(db.records)?db.records:[]);
+    var rows=requests.length?requests.map(function(r,index){
+      var rec=(r.record&&typeof r.record==='object')?r.record:null;
+      if(!rec){
+        for(var j=0;j<allRecords.length;j++){
+          if(String(allRecords[j].id)===String(r.recordId)){rec=allRecords[j];break;}
+        }
+      }
+      rec=rec||{};
+      var rowNo=rec.rowNumber||rec.row||rec.rowIndex||'—';
+      if(rowNo==='—'){
+        var pos=allRecords.findIndex(function(x){return String(x.id)===String(r.recordId);});
+        if(pos>=0)rowNo=pos+1;
+      }
+      var requester=(r.displayName||r.username||'—');
+      var requesterCell=auth.role==='admin'?'<td>'+esc(requester)+'</td>':'';
       var actions=(auth.role==='admin'&&r.status==='در انتظار')
-        ? '<div class="actions"><button class="small success" onclick="reviewWasteEdit(\''+esc(r.id)+'\',\'تأیید\')">تأیید</button><button class="small danger" onclick="reviewWasteEdit(\''+esc(r.id)+'\',\'رد\')">رد</button></div>':'';
-      return '<tr><td>'+esc(r.recordId)+'</td><td>'+esc(r.displayName||r.username)+'</td><td>'+esc(r.reason)+'</td><td>'+esc(r.status)+'</td><td>'+esc(r.reviewer||'—')+'</td><td>'+esc(r.note||'—')+'</td><td>'+actions+'</td></tr>';
-    }).join(''):'<tr><td colspan="7">درخواستی ثبت نشده است.</td></tr>';
+        ? '<div class="actions"><button class="small success" onclick="reviewWasteEdit(\''+esc(r.id)+'\',\'تأیید\')">تأیید</button><button class="small danger" onclick="reviewWasteEdit(\''+esc(r.id)+'\',\'رد\')">رد</button></div>':'—';
+      return '<tr>'+
+        '<td>'+esc(r.recordId)+'</td>'+
+        '<td>'+esc(rowNo)+'</td>'+
+        '<td>'+esc(rec.date||r.recordDate||'—')+'</td>'+
+        '<td>'+esc(rec.shift||rec.workShift||rec.shiftName||'—')+'</td>'+
+        '<td>'+esc(rec.personCode||'—')+'</td>'+
+        '<td>'+esc(rec.personName||'—')+'</td>'+
+        '<td>'+esc(rec.station||'—')+'</td>'+
+        '<td>'+esc(rec.machine||'—')+'</td>'+
+        '<td>'+esc(rec.part||'—')+'</td>'+
+        '<td>'+esc(rec.product||'—')+'</td>'+
+        requesterCell+
+        '<td>'+esc(r.reason||'—')+'</td>'+
+        '<td>'+esc(r.status||'—')+'</td>'+
+        '<td>'+esc(r.reviewer||'—')+'</td>'+
+        (auth.role==='admin'?'<td>'+actions+'</td>':'')+
+        '</tr>';
+    }).join(''):'<tr><td colspan="'+(auth.role==='admin'?15:13)+'">درخواستی ثبت نشده است.</td></tr>';
+
+    var headers='<th>شناسه رکورد</th><th>ردیف</th><th>تاریخ ثبت</th><th>شیفت کاری</th><th>کد اپراتور</th><th>نام اپراتور</th><th>ایستگاه</th><th>کد دستگاه</th><th>قطعه</th><th>محصول</th>'+
+      (auth.role==='admin'?'<th>درخواست‌کننده</th>':'')+
+      '<th>دلیل درخواست</th><th>وضعیت</th><th>بررسی‌کننده</th>'+
+      (auth.role==='admin'?'<th>عملیات</th>':'');
+
     var audit='';
     if(auth.role==='admin'){
       var events=Array.isArray(data.audit)?data.audit:[];
       audit='<h3 style="margin-top:22px">تاریخچه عملیات ویرایش</h3><div class="table-wrap"><table><thead><tr><th>زمان</th><th>رکورد</th><th>کاربر</th><th>رویداد</th><th>شرح</th></tr></thead><tbody>'+
         (events.length?events.map(function(a){return '<tr><td>'+esc(a.at)+'</td><td>'+esc(a.recordId)+'</td><td>'+esc(a.username)+'</td><td>'+esc(a.type)+'</td><td>'+esc(a.description)+'</td></tr>';}).join(''):'<tr><td colspan="5">رویدادی ثبت نشده است.</td></tr>')+'</tbody></table></div>';
     }
-    host.innerHTML='<div class="table-wrap"><table><thead><tr><th>شناسه رکورد</th><th>درخواست‌کننده</th><th>دلیل</th><th>وضعیت</th><th>بررسی‌کننده</th><th>یادداشت مدیر</th><th>عملیات</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+audit;
+    host.innerHTML='<div class="table-wrap"><table><thead><tr>'+headers+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+audit;
     return true;
   }).catch(function(e){host.innerHTML='<p>دریافت درخواست‌ها ناموفق بود: '+esc(e.message)+'</p>';return false;});
 }
