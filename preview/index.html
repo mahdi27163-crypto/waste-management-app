@@ -1211,9 +1211,11 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
 }
 </style>
 <style id="dynamic-table-columns-and-vertical-defect-headers">
-.cause-vertical-header{width:46px!important;min-width:46px!important;max-width:46px!important;height:150px!important;padding:6px 2px!important;vertical-align:bottom!important;text-align:center!important;white-space:nowrap!important}
-.cause-vertical-header>span{display:inline-block;white-space:nowrap;transform:rotate(-90deg);transform-origin:center center;font-size:12px;line-height:1.2}
-.cause-numeric-cell{white-space:nowrap}
+#mainApp .cause-vertical-header{width:42px!important;min-width:42px!important;max-width:42px!important;height:92px!important;min-height:92px!important;max-height:92px!important;padding:3px 1px!important;vertical-align:middle!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important}
+#mainApp .cause-vertical-header>span{display:inline-block!important;white-space:nowrap!important;transform:rotate(-90deg);transform-origin:center center;font-family:Calibri,Arial,sans-serif!important;font-size:11px!important;font-weight:700!important;line-height:1!important}
+#mainApp .cause-numeric-cell{white-space:nowrap}
+#mainApp td.product-cell{display:table-cell!important;white-space:normal!important;vertical-align:middle!important}
+#mainApp td.product-cell .product-cell-text{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;max-height:2.7em!important}
 </style>
 <style id="history-table-font-and-product-wrap-v1">
 /* Tables: approved typography and compact two-line product names */
@@ -1235,20 +1237,11 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
   font-size:11px!important;
   font-weight:700!important;
 }
-/* Product is the ninth data column in both history tables */
+/* Keep the product cell as a table-cell; clamp only its inner text. */
 #mainApp #entryRecordsBody td:nth-child(9),
-#mainApp #recordsBody td:nth-child(9){
-  white-space:normal!important;
-  display:-webkit-box!important;
-  -webkit-box-orient:vertical!important;
-  -webkit-line-clamp:2!important;
-  line-clamp:2;
-  overflow:hidden!important;
-  overflow-wrap:anywhere!important;
-  line-height:1.35!important;
-  max-height:2.7em!important;
-  vertical-align:middle!important;
-}
+#mainApp #recordsBody td:nth-child(9){display:table-cell!important;white-space:normal!important;vertical-align:middle!important;max-width:260px!important}
+#mainApp #entryRecordsBody td:nth-child(9) .product-cell-text,
+#mainApp #recordsBody td:nth-child(9) .product-cell-text{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;max-height:2.7em!important}
 </style>
 </head>
 <body>
@@ -2001,6 +1994,7 @@ function applyContentSizedTableColumns(table) {
           ctx.font=style.font || 'bold 12px Calibri';
           var value=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
           var measured=Math.ceil(ctx.measureText(value).width)+Number.parseFloat(style.paddingLeft||0)+Number.parseFloat(style.paddingRight||0)+20;
+          if(idx===8) measured=Math.min(measured,260);
           widths[idx]=Math.max(widths[idx],measured);
         }
       }
@@ -2041,7 +2035,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
           + ' <button class="small danger" onclick="deleteRecord(\'' + r.id + '\')">حذف</button></td>'
         : '<td></td>');
       var ownerCell = bodyId==='recordsBody' ? '<td>' + esc(r.createdBy || r.owner || '—') + '</td>' : '';
-      return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td>' + esc(r.shift || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
+      return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td>' + esc(r.shift || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + '<span class="product-cell-text">' + esc(r.product) + '</span></td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
     }).join("");
 
     if (foot) {
