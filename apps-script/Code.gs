@@ -752,7 +752,7 @@
       let idx=-1; for(let i=0;i<rows.length;i++) if(String(rows[i][idCol]||'')===String(rec.id)&&String(rows[i][ownerCol]||'')===String(owner)){idx=i;break;}
       const old=idx>=0?rows[idx]:null;
       const vals={
-        'رديف':idx>=0?idx+1:Math.max(sh.getLastRow(),1),'تاريخ شمسي':jalaliDate_(rec.date),'کد اپراتور':String(rec.personCode||''),'نام اپراتور':String(rec.personName||''),
+        'رديف':idx>=0?idx+1:Math.max(sh.getLastRow(),1),'تاريخ شمسي':jalaliDate_(rec.date),'شیفت کاری':String(rec.shift||''),'کد اپراتور':String(rec.personCode||''),'نام اپراتور':String(rec.personName||''),
         'ايستگاه':String(rec.station||''),'کد دستگاه':String(rec.machine||''),'قطعه / شبکه':String(rec.part||''),'نام محصول':String(rec.product||''),
         'تعداد ضايعات':Number(rec.quantity||0),'جمع کل ضايعات (گرم)':0,'توضيحات':String(rec.notes||''),'recordId':String(rec.id||''),
         'dateISO':normalizeDateISO_(rec.date),'updatedAt':new Date().toISOString(),'deleted':!!rec._deleted,'deletedAt':'','deletedBy':'',
