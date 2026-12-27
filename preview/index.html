@@ -1266,6 +1266,36 @@ html body #mainApp #recordsTable colgroup col:nth-child(6){
 }
 </style>
 
+
+<style id="waste-v38-history-action-button-typography">
+/* More legible action labels; force the edit-request label onto two lines. */
+html body #mainApp #entryRecordsBody td:last-child button[onclick^="requestRecordEdit"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:82px!important;
+  min-width:82px!important;
+  max-width:82px!important;
+  min-height:42px!important;
+  padding:5px 6px!important;
+  font-size:12px!important;
+  line-height:1.25!important;
+  font-weight:700!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  text-align:center!important;
+}
+html body #mainApp #entryRecordsBody td:last-child button[onclick^="deleteRecord"]{
+  font-size:12px!important;
+  line-height:1.25!important;
+  font-weight:700!important;
+  min-height:36px!important;
+  padding:6px 10px!important;
+  white-space:nowrap!important;
+}
+</style>
+
 </head>
 <body>
 
