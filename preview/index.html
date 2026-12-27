@@ -1257,7 +1257,7 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
       <div class="grid">
         <div class="field"><label>تاریخ ثبت</label><div class="jalali-picker" data-picker="date"><input id="date" type="hidden"><button type="button" class="date-display" data-date-display="date">انتخاب تاریخ</button><div class="calendar-popover" data-calendar="date"></div></div></div>
         <div class="field"><label for="shift">شیفت کاری</label><select id="shift" required><option value="">انتخاب شیفت کاری</option><option value="روز">روز</option><option value="شب">شب</option></select></div>
-        <div class="field operator-code-field><label for="personCode">کد اپراتور</label><input id="personCode" name="personCode" type="text" placeholder="کد پرسنلی را وارد کنید" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" dir="ltr" aria-autocomplete="list" aria-controls="personCodeSuggestions" aria-expanded="false"><div id="personCodeSuggestions" class="operator-suggestions" role="listbox" aria-label="فهرست اپراتورها" hidden></div></div>
+        <div class="field operator-code-field"><label for="personCode">کد اپراتور</label><input id="personCode" name="personCode" type="text" placeholder="کد پرسنلی را وارد کنید" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" dir="ltr" aria-autocomplete="list" aria-controls="personCodeSuggestions" aria-expanded="false"><div id="personCodeSuggestions" class="operator-suggestions" role="listbox" aria-label="فهرست اپراتورها" hidden></div></div>
         <div class="field"><label>نام اپراتور</label><input id="personName" readonly style="background:#f1f5f9"></div>
         <div class="field"><label>ایستگاه</label><select id="station" required></select></div>
         <div class="field"><label>کد دستگاه</label><input id="machine" type="number" min="0" step="1" placeholder="مثلاً 102"></div>
@@ -1924,7 +1924,7 @@ function buildTableHead(headId, causeNames) {
   // Build an explicit column grid so browser intrinsic text sizing cannot widen numeric columns.
   var table = head.closest('table');
   if (table) {
-    var widths = [50,78,50,108,92,50,96,96,50];
+    var widths = [50,78,72,50,108,92,50,96,96,50];
     for (var wi = 0; wi < names.length; wi++) widths.push(50);
     widths.push(50,120);
     if (showOwner) widths.push(100);
@@ -1939,7 +1939,7 @@ function buildTableHead(headId, causeNames) {
     table.style.setProperty('min-width', widths.reduce(function(a,b){return a+b;},0) + 'px','important');
   }
   head.innerHTML = '<tr>' +
-    '<th rowspan="2" class="numeric-cell">ردیف</th><th rowspan="2">تاریخ ثبت</th><th rowspan="2" class="numeric-cell">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2" class="numeric-cell">کد دستگاه</th>' +
+    '<th rowspan="2" class="numeric-cell">ردیف</th><th rowspan="2">تاریخ ثبت</th><th rowspan="2">شیفت کاری</th><th rowspan="2" class="numeric-cell">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2" class="numeric-cell">کد دستگاه</th>' +
     '<th colspan="2">مشخصه محصول</th><th rowspan="2" class="numeric-cell">تعداد</th>' +
     '<th colspan="' + names.length + '" class="bg-green">علت / وزن (گرم)</th>' +
     '<th rowspan="2" class="numeric-cell total">جمع کل</th><th rowspan="2">توضیحات</th>' + (showOwner?'<th rowspan="2">ثبت‌کننده</th>':'<th rowspan="2">عملیات</th>') + '</tr><tr>' +
@@ -1953,7 +1953,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
   if (!body) return;
 
   if (!records.length) {
-    body.innerHTML = '<tr><td colspan="' + ((bodyId==='recordsBody'?12:13) + tableCauses.length) + '" style="text-align:center;padding:30px;color:var(--text-muted)">داده‌ای وجود ندارد.</td></tr>';
+    body.innerHTML = '<tr><td colspan="' + ((bodyId==='recordsBody'?13:14) + tableCauses.length) + '" style="text-align:center;padding:30px;color:var(--text-muted)">داده‌ای وجود ندارد.</td></tr>';
     if (foot) foot.innerHTML = '';
   } else {
     body.innerHTML = records.map(function(r, i) {
@@ -1970,7 +1970,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
           + ' <button class="small danger" onclick="deleteRecord(\'' + r.id + '\')">حذف</button></td>'
         : '<td></td>');
       var ownerCell = bodyId==='recordsBody' ? '<td>' + esc(r.createdBy || r.owner || '—') + '</td>' : '';
-      return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
+      return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td>' + esc(r.shift || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
     }).join("");
 
     if (foot) {
@@ -1982,7 +1982,7 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
       }).join("");
       var ownerFoot = bodyId==='recordsBody' ? '<td></td>' : '';
       var actionFoot = bodyId==='recordsBody' ? '' : '<td></td>';
-      foot.innerHTML = '<tr><td colspan="8">جمع کل</td><td class="numeric-cell">' + fmt(sumQty) + '</td>' + causeSums + '<td class="numeric-cell total">' + fmt(sumTotal) + '</td><td></td>' + ownerFoot + actionFoot + '</tr>';
+      foot.innerHTML = '<tr><td colspan="9">جمع کل</td><td class="numeric-cell">' + fmt(sumQty) + '</td>' + causeSums + '<td class="numeric-cell total">' + fmt(sumTotal) + '</td><td></td>' + ownerFoot + actionFoot + '</tr>';
     }
   }
 
