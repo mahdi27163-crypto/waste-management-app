@@ -503,7 +503,7 @@
       const preservedCreator=oldRow&&creatorIndex>=0?String(oldRow[creatorIndex]||''):'';
       const creator=String(rec.createdBy||preservedCreator||'');
       const values={
-        'رديف':idx>=0?idx+1:Math.max(sh.getLastRow(),1),'تاريخ شمسي':jalaliDate_(rec.date),'کد اپراتور':String(rec.personCode||''),'نام اپراتور':String(rec.personName||''),
+        'رديف':idx>=0?idx+1:Math.max(sh.getLastRow(),1),'تاريخ شمسي':jalaliDate_(rec.date),'شیفت کاری':String(rec.shift||''),'کد اپراتور':String(rec.personCode||''),'نام اپراتور':String(rec.personName||''),
         'ايستگاه':String(rec.station||''),'کد دستگاه':String(rec.machine||''),'قطعه / شبکه':String(rec.part||''),'نام محصول':String(rec.product||''),
         'تعداد ضايعات':Number(rec.quantity||0),'جمع کل ضايعات (گرم)':0,'توضيحات':String(rec.notes||''),'recordId':String(rec.id||''),
         'dateISO':normalizeDateISO_(rec.date),'updatedAt':new Date().toISOString(),'createdAt':(old&&headerIndex_(headers,['createdAt'])>=0&&old[headerIndex_(headers,['createdAt'])])?old[headerIndex_(headers,['createdAt'])]:(rec._serverCreatedAt||new Date()),'deleted':!!rec._deleted,'deletedAt':'','deletedBy':'',
@@ -823,7 +823,7 @@
       })).filter(x=>x.name && x.explicit);
 
       if(causeCols.length===0){
-        const reserved=new Set(['recordId','تاريخ شمسي','کد اپراتور','نام اپراتور','ايستگاه','کد دستگاه','قطعه / شبکه','نام محصول','تعداد ضايعات','جمع کل ضايعات (گرم)','توضيحات','dateISO','updatedAt','deleted','deletedAt','deletedBy','ثبت‌کننده','نام کاربري مالک','owner','archivedAt','archivedBy','رديف'].map(normalizeHeaderKey_));
+        const reserved=new Set(['recordId','تاريخ شمسي','شیفت کاری','شیفت','shift','کد اپراتور','نام اپراتور','ايستگاه','کد دستگاه','قطعه / شبکه','نام محصول','تعداد ضايعات','جمع کل ضايعات (گرم)','توضيحات','dateISO','updatedAt','deleted','deletedAt','deletedBy','ثبت‌کننده','نام کاربري مالک','owner','archivedAt','archivedBy','رديف'].map(normalizeHeaderKey_));
         causeCols=headers.map((h,i)=>({name:String(h||'').trim(),index:i,explicit:false}))
           .filter(x=>x.name && !reserved.has(normalizeHeaderKey_(x.name)) && !/^__/.test(x.name));
       }
@@ -858,6 +858,8 @@
         return {
           id:String(r[idIndex]),
           date:normalizeDateISO_(get(r,['dateISO','تاريخ شمسي'])),
+          rowNumber:values.indexOf(r)+2,
+          shift:String(get(r,['شیفت کاری','شیفت','shift'])||''),
           personCode:String(get(r,['کد اپراتور','کد'])||''),
           personName:String(get(r,['نام اپراتور'])||''),
           station:String(get(r,['ايستگاه','ایستگاه','ايستگاه مرتبط','ایستگاه مرتبط'])||''),
