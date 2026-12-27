@@ -1191,9 +1191,9 @@ html body #mainApp #recordsTable td.cause-numeric-cell{
 html body #mainApp #entryRecordsTable td.product-cell,
 html body #mainApp #recordsTable td.product-cell{
   display:table-cell!important;
-  width:260px!important;
+  width:auto!important;
   min-width:260px!important;
-  max-width:260px!important;
+  max-width:380px!important;
   padding:5px 7px!important;
   white-space:normal!important;
   overflow:hidden!important;
@@ -1965,29 +1965,51 @@ function buildTableHead(headId, causeNames) {
 function applyContentSizedTableColumns(table) {
   if (!table || table.dataset.dynamicColumns !== 'true') return;
   var causeCount = Number(table.dataset.causeCount || 0);
-  /* Logical column order: serial, date, shift, code, name, station,
-     machine, part, product, quantity, causes..., total, notes, owner/actions. */
   var columnCount = 13 + causeCount;
   var causeStart = 10;
+  var minWidths = [30,74,50,42,72,54,50,58,260,48];
+  var maxWidths = [38,92,68,64,140,100,90,120,380,72];
   var widths = Array(columnCount).fill(64);
-  var fixed = [34,76,58,52,92,68,68,76,260,58];
-  fixed.forEach(function(w,i){ if(i<columnCount) widths[i]=w; });
-  for(var i=0;i<causeCount;i++) widths[causeStart+i]=40;
-  widths[columnCount-3]=68;
-  widths[columnCount-2]=150;
-  widths[columnCount-1]=110;
+  var canvas = document.createElement('canvas');
+  var ctx = canvas.getContext('2d');
+  ctx.font = 'bold 11px Calibri, Arial, sans-serif';
+  var rows = table.tBodies && table.tBodies[0] ? Array.from(table.tBodies[0].rows) : [];
+  for (var col=0; col<columnCount; col++) {
+    var min = minWidths[col] || 48;
+    var max = maxWidths[col] || 150;
+    if (col>=causeStart && col<causeStart+causeCount) { min=38; max=52; }
+    if (col===columnCount-3) { min=58; max=82; }
+    if (col===columnCount-2) { min=110; max=210; }
+    if (col===columnCount-1) { min=80; max=150; }
+    var measured = min;
+    rows.forEach(function(row) {
+      var cell = row.cells[col];
+      if (!cell) return;
+      var text = (cell.innerText || cell.textContent || '').replace(/\s+/g,' ').trim();
+      if (!text) return;
+      var cellWidth = ctx.measureText(text).width + 16;
+      if (col===0) cellWidth = Math.max(30, Math.min(38, cellWidth));
+      measured = Math.max(measured, Math.min(max, cellWidth));
+    });
+    widths[col] = Math.max(min, Math.min(max, measured));
+  }
+  /* The product column is sized from the longest real product value,
+     while retaining enough room for readable two-line wrapping. */
+  widths[0] = 32;
+  widths[8] = Math.max(260, Math.min(380, widths[8]));
+  for (var ci=0; ci<causeCount; ci++) widths[causeStart+ci] = Math.max(38, Math.min(52, widths[causeStart+ci]));
   var old = table.querySelector(':scope > colgroup');
-  if(old) old.remove();
+  if (old) old.remove();
   var group = document.createElement('colgroup');
-  widths.forEach(function(w){
-    var col=document.createElement('col');
+  widths.forEach(function(w) {
+    var col = document.createElement('col');
     col.style.setProperty('width',w+'px','important');
     col.style.setProperty('min-width',w+'px','important');
     col.style.setProperty('max-width',w+'px','important');
     group.appendChild(col);
   });
   table.insertBefore(group,table.firstChild);
-  var totalWidth=widths.reduce(function(a,b){return a+b;},0);
+  var totalWidth = widths.reduce(function(a,b){return a+b;},0);
   table.style.setProperty('table-layout','fixed','important');
   table.style.setProperty('width',totalWidth+'px','important');
   table.style.setProperty('min-width',totalWidth+'px','important');
