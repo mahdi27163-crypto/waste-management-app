@@ -1276,6 +1276,43 @@ html body #entryRecordsBody td:nth-child(9),html body #recordsBody td:nth-child(
 }
 </style>
 
+
+<style id="waste-v31-force-history-column-widths">
+/* Override legacy selectors using the actual body/head IDs. */
+html body #mainApp #entryRecordsTable colgroup col:nth-child(1),
+html body #mainApp #recordsTable colgroup col:nth-child(1){width:24px!important;min-width:24px!important;max-width:24px!important}
+html body #mainApp #entryRecordsBody td:first-child,
+html body #mainApp #recordsBody td:first-child,
+html body #mainApp #entryRecordsHead th:first-child,
+html body #mainApp #recordsHead th:first-child{
+ width:24px!important;min-width:24px!important;max-width:24px!important;
+ padding-left:1px!important;padding-right:1px!important;white-space:nowrap!important
+}
+html body #mainApp #entryRecordsHead th.cause-numeric-cell,
+html body #mainApp #entryRecordsBody td.cause-numeric-cell,
+html body #mainApp #recordsHead th.cause-numeric-cell,
+html body #mainApp #recordsBody td.cause-numeric-cell{
+ width:26px!important;min-width:26px!important;max-width:26px!important;
+ padding:2px 0!important;white-space:nowrap!important;overflow:hidden!important
+}
+html body #mainApp #entryRecordsHead th.cause-vertical-header,
+html body #mainApp #recordsHead th.cause-vertical-header{
+ width:26px!important;min-width:26px!important;max-width:26px!important;
+ height:92px!important;padding:1px 0!important
+}
+html body #mainApp #entryRecordsBody td:nth-child(9),
+html body #mainApp #recordsBody td:nth-child(9),
+html body #mainApp #entryRecordsBody td.product-cell,
+html body #mainApp #recordsBody td.product-cell{
+ display:table-cell!important;width:700px!important;min-width:700px!important;
+ max-width:820px!important;white-space:normal!important;vertical-align:middle!important
+}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(9),
+html body #mainApp #recordsTable colgroup col:nth-child(9){
+ width:700px!important;min-width:700px!important;max-width:820px!important
+}
+</style>
+
 </head>
 <body>
 
@@ -2022,12 +2059,12 @@ function applyContentSizedTableColumns(table) {
         for(var k=0;k<span;k++){
           var idx=col+k;
           if(idx>=columnCount) continue;
-          if(idx>=causeStart && idx<causeStart+causeCount){ widths[idx]=30; continue; }
+          if(idx>=causeStart && idx<causeStart+causeCount){ widths[idx]=26; continue; }
           var style=getComputedStyle(cell);
           ctx.font=style.font || 'bold 12px Calibri';
           var value=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
           var measured=Math.ceil(ctx.measureText(value).width)+Number.parseFloat(style.paddingLeft||0)+Number.parseFloat(style.paddingRight||0)+20;
-          if(idx===8) measured=Math.min(Math.max(measured,480),700);
+          if(idx===8) measured=Math.min(Math.max(measured,700),820);
           widths[idx]=Math.max(widths[idx],measured);
         }
       }
@@ -2036,7 +2073,7 @@ function applyContentSizedTableColumns(table) {
   });
   /* Compact serial and date columns in both history tables. */
   if(columnCount>1){widths[0]=24;widths[1]=58;}
-  if(columnCount>8){widths[8]=Math.min(Math.max(widths[8],620),760);}
+  if(columnCount>8){widths[8]=Math.min(Math.max(widths[8],700),820);}
   var old=table.querySelector(':scope > colgroup');
   if(old) old.remove();
   var group=document.createElement('colgroup');
