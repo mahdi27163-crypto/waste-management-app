@@ -1215,6 +1215,41 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
 .cause-vertical-header>span{display:inline-block;white-space:nowrap;transform:rotate(-90deg);transform-origin:center center;font-size:12px;line-height:1.2}
 .cause-numeric-cell{white-space:nowrap}
 </style>
+<style id="history-table-font-and-product-wrap-v1">
+/* Tables: approved typography and compact two-line product names */
+#mainApp #entryRecordsHead th,
+#mainApp #entryRecordsBody td,
+#mainApp #entryRecordsFoot td,
+#mainApp #recordsHead th,
+#mainApp #recordsBody td,
+#mainApp #recordsFoot td{
+  font-family:Calibri,Arial,sans-serif!important;
+  font-size:11px!important;
+  font-weight:700!important;
+}
+#mainApp #entryRecordsBody td.numeric-cell,
+#mainApp #recordsBody td.numeric-cell,
+#mainApp #entryRecordsFoot td.numeric-cell,
+#mainApp #recordsFoot td.numeric-cell{
+  font-family:Arial,sans-serif!important;
+  font-size:11px!important;
+  font-weight:700!important;
+}
+/* Product is the ninth data column in both history tables */
+#mainApp #entryRecordsBody td:nth-child(9),
+#mainApp #recordsBody td:nth-child(9){
+  white-space:normal!important;
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  line-clamp:2;
+  overflow:hidden!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.35!important;
+  max-height:2.7em!important;
+  vertical-align:middle!important;
+}
+</style>
 </head>
 <body>
 
