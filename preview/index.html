@@ -1240,6 +1240,14 @@ html body #reportBuilder .dashboard-custom-report-card>.pareto-card #customRepor
 #mainApp #entryRecordsTable tbody td:first-child,#mainApp #recordsTable tbody td:first-child{width:30px!important;min-width:30px!important;max-width:30px!important;padding-left:2px!important;padding-right:2px!important}
 #mainApp #entryRecordsTable td.product-cell,#mainApp #recordsTable td.product-cell{width:480px!important;min-width:480px!important;max-width:700px!important;display:table-cell!important}
 </style>
+
+<style id="final-compact-table-columns-v29">
+/* Compact serial and defect-cause columns; preserve wide product column. */
+html body #entryRecordsTable th:first-child,html body #entryRecordsTable td:first-child,html body #recordsTable th:first-child,html body #recordsTable td:first-child{width:30px!important;min-width:30px!important;max-width:30px!important;padding-left:2px!important;padding-right:2px!important;text-align:center!important;white-space:nowrap!important}
+html body #entryRecordsTable th.cause-numeric-cell,html body #entryRecordsTable td.cause-numeric-cell,html body #recordsTable th.cause-numeric-cell,html body #recordsTable td.cause-numeric-cell{width:38px!important;min-width:38px!important;max-width:38px!important;padding:3px 1px!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important}
+html body #entryRecordsTable th.cause-vertical-header,html body #recordsTable th.cause-vertical-header{width:38px!important;min-width:38px!important;max-width:38px!important;height:92px!important;padding:2px 0!important}
+html body #entryRecordsTable td.product-cell,html body #recordsTable td.product-cell{width:480px!important;min-width:480px!important;max-width:700px!important;display:table-cell!important;white-space:normal!important}
+</style>
 </head>
 <body>
 
@@ -1986,7 +1994,7 @@ function applyContentSizedTableColumns(table) {
         for(var k=0;k<span;k++){
           var idx=col+k;
           if(idx>=columnCount) continue;
-          if(idx>=causeStart && idx<causeStart+causeCount){ widths[idx]=46; continue; }
+          if(idx>=causeStart && idx<causeStart+causeCount){ widths[idx]=38; continue; }
           var style=getComputedStyle(cell);
           ctx.font=style.font || 'bold 12px Calibri';
           var value=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
