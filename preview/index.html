@@ -1161,9 +1161,9 @@ html body #mainApp #recordsTable thead th{
 }
 html body #mainApp #entryRecordsTable thead th.cause-vertical-header,
 html body #mainApp #recordsTable thead th.cause-vertical-header{
-  width:38px!important;
-  min-width:38px!important;
-  max-width:38px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
   height:92px!important;
   padding:2px 1px!important;
   white-space:nowrap!important;
@@ -1182,18 +1182,18 @@ html body #mainApp #recordsTable thead th.cause-vertical-header>span{
 }
 html body #mainApp #entryRecordsTable td.cause-numeric-cell,
 html body #mainApp #recordsTable td.cause-numeric-cell{
-  width:38px!important;
-  min-width:38px!important;
-  max-width:38px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
   padding:3px 1px!important;
   white-space:nowrap!important;
 }
 html body #mainApp #entryRecordsTable td.product-cell,
 html body #mainApp #recordsTable td.product-cell{
   display:table-cell!important;
-  width:320px!important;
-  min-width:320px!important;
-  max-width:320px!important;
+  width:260px!important;
+  min-width:260px!important;
+  max-width:260px!important;
   padding:5px 7px!important;
   white-space:normal!important;
   overflow:hidden!important;
@@ -1212,9 +1212,9 @@ html body #mainApp #recordsTable td.product-cell .product-cell-text{
 }
 html body #mainApp #entryRecordsBody td:first-child,
 html body #mainApp #recordsBody td:first-child{
-  width:32px!important;
-  min-width:32px!important;
-  max-width:32px!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
   padding:3px 1px!important;
 }
 html body #mainApp #entryRecordsBody td.numeric-cell,
@@ -1970,9 +1970,9 @@ function applyContentSizedTableColumns(table) {
   var columnCount = 13 + causeCount;
   var causeStart = 10;
   var widths = Array(columnCount).fill(64);
-  var fixed = [32,76,58,52,92,68,68,76,320,58];
+  var fixed = [34,76,58,52,92,68,68,76,260,58];
   fixed.forEach(function(w,i){ if(i<columnCount) widths[i]=w; });
-  for(var i=0;i<causeCount;i++) widths[causeStart+i]=38;
+  for(var i=0;i<causeCount;i++) widths[causeStart+i]=40;
   widths[columnCount-3]=68;
   widths[columnCount-2]=150;
   widths[columnCount-1]=110;
@@ -1981,9 +1981,9 @@ function applyContentSizedTableColumns(table) {
   var group = document.createElement('colgroup');
   widths.forEach(function(w){
     var col=document.createElement('col');
-    col.style.width=w+'px';
-    col.style.minWidth=w+'px';
-    col.style.maxWidth=w+'px';
+    col.style.setProperty('width',w+'px','important');
+    col.style.setProperty('min-width',w+'px','important');
+    col.style.setProperty('max-width',w+'px','important');
     group.appendChild(col);
   });
   table.insertBefore(group,table.firstChild);
