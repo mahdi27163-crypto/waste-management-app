@@ -437,8 +437,9 @@
         if(sh.getMaxColumns()<col)sh.insertColumnAfter(sh.getMaxColumns());
         sh.getRange(1,col).setValue('شیفت کاری').setFontWeight('bold').setWrap(true);
       }
+      col=moveAdminShiftColumnAfterDate_(sh);
       sh.setRightToLeft(true); SpreadsheetApp.flush();
-      return 'اصلاح ستون شیفت کاری انجام شد. فقط یک ستون باقی ماند (ستون '+col+'). داده‌های شیفت ادغام و حفظ شدند. فایل: '+ss.getUrl();
+      return 'اصلاح ستون شیفت کاری انجام شد. فقط یک ستون باقی ماند و اکنون بلافاصله بعد از تاریخ (ستون '+col+') قرار دارد. داده‌های شیفت حفظ شدند. فایل: '+ss.getUrl();
     }
 
     function recordSheet_(username,create){
