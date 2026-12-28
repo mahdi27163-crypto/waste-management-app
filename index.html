@@ -1668,6 +1668,7 @@ function resetForm() {
   document.getElementById("personName").value = "";
   hideOperatorSuggestions();
   document.getElementById("editId").value = "";
+  setRecordEditingMode(false);
   setEntryDate('');
   document.getElementById("quantity").value = "";
   document.getElementById("saveBtn").textContent = "ثبت اطلاعات";
@@ -1841,6 +1842,22 @@ document.getElementById("clearBtn").addEventListener("click", function(){ setTim
     chooseOperator(matches[Number(button.getAttribute("data-operator-index"))]);
   });
 
+function setRecordEditingMode(active){
+  var form=document.getElementById('entryForm');
+  var card=form&&form.closest?form.closest('.card'):null;
+  var heading=card&&card.querySelector('h2');
+  if(form)form.classList.toggle('record-form-editing',!!active);
+  if(card)card.classList.toggle('record-form-editing-card',!!active);
+  if(heading){
+    var marker=heading.querySelector('.record-edit-mode-indicator');
+    if(active&&!marker){
+      marker=document.createElement('span');
+      marker.className='record-edit-mode-indicator';
+      marker.textContent='در حال ویرایش رکورد';
+      heading.appendChild(marker);
+    }else if(!active&&marker){marker.remove();}
+  }
+}
 function editRecord(id) {
   if(auth && auth.role!=='admin' && (auth.permissions||[]).indexOf('entry')<0){alert('دسترسی لازم را ندارید.');return;}
   var r = db.records.find(function(x){return String(x.id) === String(id);});
@@ -1858,6 +1875,7 @@ function editRecord(id) {
   document.getElementById("quantity").value = (r.quantity && Number(r.quantity) !== 0) ? r.quantity : "";
   document.getElementById("notes").value = r.notes || "";
   document.getElementById("editId").value = r.id;
+  setRecordEditingMode(true);
   document.getElementById("saveBtn").textContent = "ذخیره ویرایش";
   renderReasons();
   var weightByCause = {};
@@ -7371,4 +7389,86 @@ html body #entryRecordsTable tbody tr.record-editing:hover>td{
 html body #entryRecordsTable tbody tr.record-editing>td:first-child{border-right:2px solid #168b98!important}
 html body #entryRecordsTable tbody tr.record-editing>td:last-child{border-left:2px solid #168b98!important}
 </style>
+
+<style id="waste-v144-complete-inspector-style-edit-mode">
+/* Match the inspector-report edit workflow: selected row + complete edit form. */
+html body #mainApp #entryRecordsTable tbody tr.record-editing,
+html body #mainApp #entryRecordsTable tbody tr.record-editing:hover{
+  background:#fff3c4!important;
+  outline:2px solid #d5a12b!important;
+  outline-offset:-2px!important;
+  box-shadow:inset 0 0 0 1px #d5a12b!important;
+}
+html body #mainApp #entryRecordsTable tbody tr.record-editing>td,
+html body #mainApp #entryRecordsTable tbody tr.record-editing:hover>td{
+  background:#fff3c4!important;
+  color:#704b0b!important;
+  border-top:2px solid #d5a12b!important;
+  border-bottom:2px solid #d5a12b!important;
+}
+html body #mainApp #entryRecordsTable tbody tr.record-editing>td:first-child{border-right:2px solid #d5a12b!important}
+html body #mainApp #entryRecordsTable tbody tr.record-editing>td:last-child{border-left:2px solid #d5a12b!important}
+html body #mainApp #entry .card.record-form-editing-card{
+  border:2px solid #d5a12b!important;
+  background:#fffdf5!important;
+  box-shadow:0 0 0 4px rgba(213,161,43,.13),0 12px 30px rgba(112,75,11,.10)!important;
+}
+html body #mainApp #entryForm.record-form-editing{
+  border:1.5px solid #d5a12b!important;
+  border-radius:14px!important;
+  background:#fffdf5!important;
+  padding:14px!important;
+  box-shadow:inset 0 0 0 1px rgba(213,161,43,.14)!important;
+}
+html body #mainApp #entryForm.record-form-editing .field>label{
+  color:#805b12!important;
+  font-weight:800!important;
+}
+html body #mainApp #entryForm.record-form-editing input:not([type=hidden]),
+html body #mainApp #entryForm.record-form-editing select,
+html body #mainApp #entryForm.record-form-editing textarea,
+html body #mainApp #entryForm.record-form-editing .date-display,
+html body #mainApp #entryForm.record-form-editing [data-weight],
+html body #mainApp #entryForm.record-form-editing .reason,
+html body #mainApp #entryForm.record-form-editing .reason-card{
+  border:1.5px solid #d5a12b!important;
+  background-color:#fffaf0!important;
+  box-shadow:0 0 0 2px rgba(213,161,43,.10)!important;
+}
+html body #mainApp #entryForm.record-form-editing input:focus,
+html body #mainApp #entryForm.record-form-editing select:focus,
+html body #mainApp #entryForm.record-form-editing textarea:focus,
+html body #mainApp #entryForm.record-form-editing .date-display:focus{
+  border-color:#a87508!important;
+  box-shadow:0 0 0 3px rgba(213,161,43,.22)!important;
+}
+html body #mainApp .record-edit-mode-indicator{
+  display:inline-flex!important;align-items:center!important;
+  margin-inline-start:12px!important;padding:5px 11px!important;
+  border:1px solid #d5a12b!important;border-radius:999px!important;
+  background:#fff3c4!important;color:#704b0b!important;
+  font-size:12px!important;font-weight:800!important;vertical-align:middle!important;
+}
+/* Numeric and date values: Arial Narrow, 15px, throughout the application. */
+html body #mainApp .numeric-cell,
+html body #mainApp td[dir="ltr"],
+html body #mainApp input[type="number"],
+html body #mainApp #personCode,
+html body #mainApp #machine,
+html body #mainApp #quantity,
+html body #mainApp .date-display,
+html body #mainApp .cal-day,
+html body #mainApp .cal-title,
+html body #mainApp .stat strong,
+html body #mainApp .dashboard-stat strong,
+html body #mainApp .dashboard-insight-card strong,
+html body #mainApp #editWorkflowContent td:nth-child(1),
+html body #mainApp #editWorkflowContent td:nth-child(2),
+html body #mainApp #editWorkflowContent td:nth-child(3){
+  font-family:"Arial Narrow",Arial,sans-serif!important;
+  font-size:15px!important;
+  font-variant-numeric:tabular-nums!important;
+}
+</style>
+
 </body></html>
