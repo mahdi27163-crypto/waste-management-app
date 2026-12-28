@@ -1928,9 +1928,9 @@ function buildTableHead(headId, causeNames) {
   // Build an explicit column grid so browser intrinsic text sizing cannot widen numeric columns.
   var table = head.closest('table');
   if (table) {
-    var widths = [50,78,66,50,108,92,50,96,96,50];
-    for (var wi = 0; wi < names.length; wi++) widths.push(50);
-    widths.push(50,120);
+    var widths = [38,78,66,50,108,108,50,96,150,50];
+    for (var wi = 0; wi < names.length; wi++) widths.push(42);
+    widths.push(58,120);
     if (showOwner) widths.push(100);
     else widths.push(100);
     var oldCols = table.querySelector('colgroup');
@@ -3972,7 +3972,6 @@ html body #recordsTable td:nth-child(9) {
   font-weight: 700 !important;
 }
 </style>
-</body></html>
 <style id="v39-pdf-station-grid-layout">
 @media print{
  body.pdf-exporting .pdf-export-host .pdf-print-target .station-cause-report-wrap{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:visible!important;}
@@ -6560,3 +6559,141 @@ html body.custom-report-printing #reportBuilder .pareto-card{
 }
 
 </style>
+
+<style id="waste-v118-restored-inspector-ui">
+/* Restore the inspector-form visual hierarchy and keep the latest rules authoritative. */
+html body #mainApp,
+html body #mainApp *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon):not(ellipse):not(g):not(.material-icons):not(.material-symbols-outlined) {
+  font-family: Calibri, Arial, sans-serif !important;
+  font-weight: 700 !important;
+}
+html body #mainApp .card > h2 {
+  justify-content: center !important;
+  text-align: center !important;
+}
+html body #mainApp #entry #entryForm .field > label,
+html body #mainApp #entry #entryForm .reason > label {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+  font-weight: 800 !important;
+}
+html body #mainApp #entry #entryForm input:not([type="hidden"]),
+html body #mainApp #entry #entryForm select,
+html body #mainApp #entry #entryForm textarea,
+html body #mainApp #entry #entryForm .date-display,
+html body #mainApp #entry #entryForm .reason input {
+  font-size: 18px !important;
+  line-height: 1.5 !important;
+  font-weight: 700 !important;
+}
+html body #mainApp #entry #entryForm input:not([type="hidden"]),
+html body #mainApp #entry #entryForm select,
+html body #mainApp #entry #entryForm .date-display {
+  min-height: 52px !important;
+}
+html body #mainApp #entry #entryForm textarea { min-height: 96px !important; }
+html body #mainApp #entry #entryForm .reason {
+  border: 2px solid #b8d7e9 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg,#f4fbff,#fff) !important;
+}
+html body #mainApp #entry #entryForm .reason input { text-align: center !important; }
+html body #mainApp #entry .stat small {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  font-weight: 800 !important;
+}
+html body #mainApp #entry .stat #entryTotal {
+  font-size: 80px !important;
+  line-height: 1.12 !important;
+  font-weight: 900 !important;
+}
+/* Animated turquoise-blue focus, matching the incoming-inspection form. */
+@keyframes wasteV118FieldFocus {
+  from { box-shadow: 0 0 0 2px rgba(14,165,233,.12), 0 0 7px rgba(20,184,166,.14); }
+  to   { box-shadow: 0 0 0 5px rgba(14,165,233,.20), 0 0 15px rgba(20,184,166,.30); }
+}
+html body #mainApp #entry #entryForm input:focus,
+html body #mainApp #entry #entryForm select:focus,
+html body #mainApp #entry #entryForm textarea:focus,
+html body #mainApp #entry #entryForm .date-display:focus,
+html body #mainApp #entry #entryForm .reason:focus-within {
+  outline: none !important;
+  border-color: #0891b2 !important;
+  animation: wasteV118FieldFocus 1.15s ease-in-out infinite alternate !important;
+}
+html body #mainApp #entry #entryForm input,
+html body #mainApp #entry #entryForm select,
+html body #mainApp #entry #entryForm textarea,
+html body #mainApp #entry #entryForm .date-display {
+  transition: border-color .25s ease, background-color .25s ease, transform .25s ease !important;
+}
+/* Explicit table grid: row/cause columns compact; station and product columns readable. */
+html body #mainApp #entryRecordsTable,
+html body #mainApp #recordsTable {
+  border-collapse: collapse !important;
+  table-layout: fixed !important;
+}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(1),
+html body #mainApp #recordsTable colgroup col:nth-child(1) {
+  width: 38px !important; min-width: 38px !important; max-width: 38px !important;
+}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(6),
+html body #mainApp #recordsTable colgroup col:nth-child(6) {
+  width: 108px !important; min-width: 108px !important; max-width: 108px !important;
+}
+html body #mainApp #entryRecordsTable colgroup col:nth-child(9),
+html body #mainApp #recordsTable colgroup col:nth-child(9) {
+  width: 150px !important; min-width: 150px !important; max-width: 150px !important;
+}
+html body #mainApp #entryRecordsTable th.cause-numeric-cell,
+html body #mainApp #entryRecordsTable td.cause-numeric-cell,
+html body #mainApp #recordsTable th.cause-numeric-cell,
+html body #mainApp #recordsTable td.cause-numeric-cell {
+  width: 42px !important; min-width: 42px !important; max-width: 42px !important;
+  padding: 4px 2px !important; text-align: center !important;
+}
+html body #mainApp #entryRecordsTable th.total,
+html body #mainApp #entryRecordsTable td.total,
+html body #mainApp #recordsTable th.total,
+html body #mainApp #recordsTable td.total {
+  width: 58px !important; min-width: 58px !important; max-width: 58px !important;
+}
+html body #mainApp #entryRecordsTable th,
+html body #mainApp #entryRecordsTable td,
+html body #mainApp #recordsTable th,
+html body #mainApp #recordsTable td {
+  border: 1px solid #17365d !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  font-family: Calibri, Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+html body #mainApp #entryRecordsTable td.numeric-cell,
+html body #mainApp #recordsTable td.numeric-cell,
+html body #mainApp #entryRecordsTable td.cause-numeric-cell,
+html body #mainApp #recordsTable td.cause-numeric-cell,
+html body #mainApp #entryRecordsTable td.total,
+html body #mainApp #recordsTable td.total {
+  font-family: "Arial Narrow", Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+html body #mainApp #entryRecordsTable th,
+html body #mainApp #recordsTable th {
+  background: linear-gradient(180deg,#eaf5fb,#dcecf6) !important;
+  color: #123b5b !important;
+  border-color: #17365d !important;
+}
+html body #mainApp #entryRecordsTable tbody tr,
+html body #mainApp #recordsTable tbody tr {
+  animation: rowFadeIn .3s ease both !important;
+}
+</style>
+
+</body></html>
