@@ -1674,6 +1674,7 @@ function resetForm() {
   var inputs = document.querySelectorAll("[data-weight]");
   for (var i = 0; i < inputs.length; i++) inputs[i].value = "";
   updateTotal();
+  renderEntryHistory();
 }
 
 function saveEntryRecord() {
@@ -1867,6 +1868,7 @@ function editRecord(id) {
     wInputs[i].value = Object.prototype.hasOwnProperty.call(weightByCause, causeKey(causeName)) ? weightByCause[causeKey(causeName)] : 0;
   }
   updateTotal();
+  renderEntryHistory();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1974,7 +1976,8 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
           + ' <button class="small danger" onclick="deleteRecord(\'' + r.id + '\')">حذف</button></td>'
         : '<td></td>');
       var ownerCell = bodyId==='recordsBody' ? '<td>' + esc(r.createdBy || r.owner || '—') + '</td>' : '';
-      return '<tr><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td>' + esc(r.shift || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
+      var activeEdit = bodyId==='entryRecordsBody' && String(document.getElementById('editId').value||'')===String(r.id);
+      return '<tr class="' + (activeEdit ? 'record-editing' : '') + '" data-record-id="' + esc(r.id) + '"><td class="numeric-cell">' + fmt(i+1) + '</td><td dir="ltr">' + esc(toJalaliText(r.date) || "—") + '</td><td>' + esc(r.shift || "—") + '</td><td dir="ltr" class="numeric-cell">' + esc(r.personCode || "—") + '</td><td>' + esc(r.personName || "—") + '</td><td>' + esc(r.station) + '</td><td class="numeric-cell">' + esc(r.machine || "—") + '</td><td>' + esc(r.part || "—") + '</td><td>' + esc(r.product) + '</td><td class="numeric-cell">' + fmt(r.quantity) + '</td>' + causeCols + '<td class="numeric-cell total">' + fmt(total(r)) + '</td><td class="text-left">' + esc(r.notes || "—") + '</td>' + ownerCell + actionsHtml + '</tr>';
     }).join("");
 
     if (foot) {
@@ -7327,5 +7330,39 @@ html body #mainApp #entry #entryForm .date-display,
 html body #mainApp #entry #entryForm .reason input {
   font-size:13px!important;
 }
+</style>
+
+<style id="waste-v143-numeric-date-font-and-editing-row">
+/* Numeric and date values use a consistent condensed typeface. */
+html body #mainApp .numeric-cell,
+html body #mainApp td[dir="ltr"],
+html body #mainApp input[type="number"],
+html body #mainApp .date-display,
+html body #mainApp .cal-day,
+html body #mainApp .cal-title,
+html body #editWorkflowContent td:nth-child(3),
+html body #editWorkflowContent td:nth-child(1),
+html body #editWorkflowContent td:nth-child(2){
+  font-family:"Arial Narrow",Arial,sans-serif!important;
+  font-size:15px!important;
+  font-variant-numeric:tabular-nums!important;
+}
+/* Clearly mark the complete record currently loaded into the edit form. */
+html body #entryRecordsTable tbody tr.record-editing,
+html body #entryRecordsTable tbody tr.record-editing:hover{
+  background:#d9f1f3!important;
+  outline:2px solid #168b98!important;
+  outline-offset:-2px!important;
+  box-shadow:inset 0 0 0 1px #168b98!important;
+}
+html body #entryRecordsTable tbody tr.record-editing>td,
+html body #entryRecordsTable tbody tr.record-editing:hover>td{
+  background:#d9f1f3!important;
+  color:#123e49!important;
+  border-top:2px solid #168b98!important;
+  border-bottom:2px solid #168b98!important;
+}
+html body #entryRecordsTable tbody tr.record-editing>td:first-child{border-right:2px solid #168b98!important}
+html body #entryRecordsTable tbody tr.record-editing>td:last-child{border-left:2px solid #168b98!important}
 </style>
 </body></html>
