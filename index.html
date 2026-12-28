@@ -1948,7 +1948,7 @@ var sharedHistoryRecords = [];
 var wasteEditGrantIds = {};
 function refreshSharedHistory(silent){
   if(!auth || !navigator.onLine) return Promise.resolve(false);
-  return apiCall('listDashboardRecords',{}).then(function(data){
+  return apiCall('listSharedRecords',{}).then(function(data){
     if(!data || !Array.isArray(data.records)) throw new Error('فهرست مشترک سوابق معتبر نیست.');
     sharedHistoryRecords=data.records; renderRecords(); return true;
   }).catch(function(err){
@@ -2105,10 +2105,10 @@ function loadWasteEditWorkflow(){
   host.innerHTML='<p>در حال دریافت درخواست‌ها...</p>';
   // Load the authoritative shared record list before resolving request record IDs.
   // This prevents empty record details when the manager opens this page first.
-  return apiCall('listDashboardRecords',{}).then(function(shared){
-    if(shared && Array.isArray(shared.records)) sharedHistoryRecords=shared.records;
-    return apiCall('listEditWorkflow',{});
-  }).then(function(data){
+  var sharedLoad=(auth.role==='admin'||(auth.permissions||[]).indexOf('records')>=0)
+    ?apiCall('listSharedRecords',{}).then(function(shared){if(shared&&Array.isArray(shared.records))sharedHistoryRecords=shared.records;})
+    :Promise.resolve();
+  return sharedLoad.then(function(){return apiCall('listEditWorkflow',{});}).then(function(data){
     var requests=Array.isArray(data.requests)?data.requests:[];
     wasteEditGrantIds={};
     requests.forEach(function(r){var until=Date.parse(r.grantUntil||'');if(r.status==='تأیید شد'&&!r.consumedAt&&Number.isFinite(until)&&until>Date.now())wasteEditGrantIds[String(r.recordId)]=true;});
