@@ -7948,4 +7948,122 @@ html body #reportBuilder .custom-report-data-table td.total.numeric-cell{
   font-weight:700!important;
 }
 </style>
+
+<style id="waste-v171-unify-all-three-report-tables">
+/* Apply the overall report table's complete visual and responsive contract equally to day and night. */
+html body #reportBuilder .table-wrap:has(> #customReportTable),
+html body #reportBuilder .table-wrap:has(> #dayCustomReportTable),
+html body #reportBuilder .table-wrap:has(> #nightCustomReportTable){
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ overflow-x:auto!important;overflow-y:visible!important;-webkit-overflow-scrolling:touch!important;
+ box-sizing:border-box!important;border:1.5px solid #17365d!important;border-radius:12px!important;
+}
+html body #reportBuilder #customReportTable,
+html body #reportBuilder #dayCustomReportTable,
+html body #reportBuilder #nightCustomReportTable{
+ display:table!important;width:max-content!important;min-width:100%!important;max-width:none!important;
+ table-layout:auto!important;border-collapse:collapse!important;border-spacing:0!important;
+ direction:rtl!important;margin:0 auto!important;box-sizing:border-box!important;
+}
+html body #reportBuilder #customReportTable th,html body #reportBuilder #customReportTable td,
+html body #reportBuilder #dayCustomReportTable th,html body #reportBuilder #dayCustomReportTable td,
+html body #reportBuilder #nightCustomReportTable th,html body #reportBuilder #nightCustomReportTable td{
+ border:1px solid #17365d!important;text-align:center!important;vertical-align:middle!important;
+ white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;
+ padding:9px 10px!important;line-height:1.5!important;box-sizing:border-box!important;
+ font-family:Calibri,Arial,sans-serif!important;font-size:14px!important;font-weight:700!important;
+}
+html body #reportBuilder #customReportTable td.numeric-cell,
+html body #reportBuilder #dayCustomReportTable td.numeric-cell,
+html body #reportBuilder #nightCustomReportTable td.numeric-cell,
+html body #reportBuilder #customReportTable th.numeric-cell,
+html body #reportBuilder #dayCustomReportTable th.numeric-cell,
+html body #reportBuilder #nightCustomReportTable th.numeric-cell{
+ font-family:"Arial Narrow",Arial,sans-serif!important;font-size:14px!important;font-weight:700!important;
+ direction:ltr!important;font-variant-numeric:tabular-nums!important;text-align:center!important;
+}
+html body #reportBuilder #customReportTable th:first-child,html body #reportBuilder #customReportTable td:first-child,
+html body #reportBuilder #dayCustomReportTable th:first-child,html body #reportBuilder #dayCustomReportTable td:first-child,
+html body #reportBuilder #nightCustomReportTable th:first-child,html body #reportBuilder #nightCustomReportTable td:first-child{
+ text-align:center!important;
+}
+html body #reportBuilder #customReportTable th,
+html body #reportBuilder #dayCustomReportTable th,
+html body #reportBuilder #nightCustomReportTable th{background:#eaf0f6!important;color:#17365d!important;}
+html body #reportBuilder #customReportTable .grand-total-row td,
+html body #reportBuilder #dayCustomReportTable .grand-total-row td,
+html body #reportBuilder #nightCustomReportTable .grand-total-row td{
+ background:#e8f5f3!important;border-top:2px solid #17365d!important;font-weight:800!important;
+}
+html body #reportBuilder #customReportTable td.total,
+html body #reportBuilder #dayCustomReportTable td.total,
+html body #reportBuilder #nightCustomReportTable td.total{color:#17365d!important;}
+@media(max-width:700px){
+ html body #reportBuilder #customReportTable th,html body #reportBuilder #customReportTable td,
+ html body #reportBuilder #dayCustomReportTable th,html body #reportBuilder #dayCustomReportTable td,
+ html body #reportBuilder #nightCustomReportTable th,html body #reportBuilder #nightCustomReportTable td{
+  padding:9px 10px!important;font-size:12px!important;
+ }
+}
+</style>
+<script id="waste-v171-independent-dynamic-widths">
+(function(){
+ 'use strict';
+ var ids=['customReportTable','dayCustomReportTable','nightCustomReportTable'];
+ function fitOne(table){
+  if(!table)return;
+  var rows=Array.prototype.slice.call(table.rows||[]);
+  if(!rows.length)return;
+  var count=0;
+  rows.forEach(function(row){count=Math.max(count,row.cells?row.cells.length:0);});
+  if(!count)return;
+  var weights=new Array(count).fill(4);
+  rows.forEach(function(row){
+   Array.prototype.forEach.call(row.cells||[],function(cell,index){
+    var text=(cell.textContent||'').replace(/\s+/g,' ').trim();
+    var length=Math.min(42,Math.max(3,text.length));
+    var weight=Math.sqrt(length)*2.1;
+    if(cell.classList.contains('numeric-cell'))weight=Math.max(weight,6);
+    weights[index]=Math.max(weights[index],weight);
+   });
+  });
+  /* The first column is a compact row index; remaining columns grow with their own content. */
+  weights[0]=Math.min(weights[0],8);
+  var sum=weights.reduce(function(a,b){return a+b;},0);
+  var group=table.querySelector('colgroup');
+  if(!group){group=document.createElement('colgroup');table.insertBefore(group,table.firstChild);}
+  while(group.children.length<count)group.appendChild(document.createElement('col'));
+  while(group.children.length>count)group.removeChild(group.lastChild);
+  weights.forEach(function(weight,index){
+   group.children[index].style.width=(weight/sum*100).toFixed(3)+'%';
+  });
+  table.style.tableLayout='fixed';
+  table.style.width='100%';
+  table.style.minWidth='100%';
+  table.style.maxWidth='none';
+  var firstHead=table.querySelector('thead th:first-child');
+  if(firstHead)firstHead.classList.add('row-index-cell');
+  table.querySelectorAll('tbody tr').forEach(function(row){
+   var cell=row.querySelector('td:first-child');
+   if(cell&&!cell.hasAttribute('colspan'))cell.classList.add('row-index-cell');
+  });
+ }
+ function fitAll(){ids.forEach(function(id){fitOne(document.getElementById(id));});}
+ if(typeof window.renderCustomReport==='function'&&!window.__wasteV171ReportTablesWrapped){
+  var original=window.renderCustomReport;
+  window.renderCustomReport=function(){
+   var result=original.apply(this,arguments);
+   fitAll();
+   return result;
+  };
+  window.__wasteV171ReportTablesWrapped=true;
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fitAll);
+ else fitAll();
+ document.addEventListener('click',function(event){
+  if(event.target&&event.target.closest&&event.target.closest('#buildCustomReportBtn'))setTimeout(fitAll,0);
+ });
+ window.addEventListener('resize',fitAll);
+})();
+</script>
 </body></html>
