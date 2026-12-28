@@ -8164,6 +8164,38 @@ html body #reportBuilder #nightCustomReportTable td.total{color:#17365d!importan
  body.waste-v76-printing #reportBuilder #nightCustomReportSection>h3{display:block!important;text-align:center!important;margin:0 0 2mm!important}
 }
 </style>
+<style id="waste-v78-remove-blank-print-page">
+@media print{
+ body.waste-v76-printing #reportBuilder .dashboard-custom-report-card>.pareto-card,
+ body.waste-v76-printing #reportBuilder #customReportChart,
+ body.waste-v76-printing #reportBuilder #customReportChart svg{
+  break-before:auto!important;
+  page-break-before:auto!important;
+  break-after:auto!important;
+  page-break-after:auto!important;
+  break-inside:auto!important;
+  page-break-inside:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+ }
+ body.waste-v76-printing #reportBuilder #customReportChart svg{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+ }
+ body.waste-v76-printing #reportBuilder #dayCustomReportSection,
+ body.waste-v76-printing #reportBuilder #nightCustomReportSection{
+  break-inside:auto!important;
+  page-break-inside:auto!important;
+  break-after:auto!important;
+  page-break-after:auto!important;
+ }
+}
+</style>
 <style id="waste-v77-overview-chart-flow">
 @media print{
  body.waste-v76-printing #reportBuilder>.report-builder-page>.dashboard-custom-report-card>.pareto-card:first-of-type,
