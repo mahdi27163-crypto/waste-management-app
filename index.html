@@ -1262,10 +1262,10 @@ html body #entryTotal{font-size:80px!important;line-height:1.1!important;display
         <div class="field"><label for="shift">شیفت کاری</label><select id="shift" name="shift" required><option value="">انتخاب شیفت</option><option value="روز">روز</option><option value="شب">شب</option></select></div>
         <div class="field operator-code-field"><label for="personCode">کد اپراتور</label><input id="personCode" name="personCode" type="text" placeholder="کد پرسنلی را وارد کنید" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="next" dir="ltr" aria-autocomplete="list" aria-controls="personCodeSuggestions" aria-expanded="false"><div id="personCodeSuggestions" class="operator-suggestions" role="listbox" aria-label="فهرست اپراتورها" hidden></div></div>
         <div class="field"><label>نام اپراتور</label><input id="personName" readonly style="background:#f1f5f9"></div>
-        <div class="field"><label>ایستگاه</label><select id="station" required></select></div>
-        <div class="field"><label>کد دستگاه</label><input id="machine" type="number" min="0" step="1" placeholder="مثلاً 102"></div>
-        <div class="field"><label>قطعه / شبکه</label><select id="part"></select></div>
-        <div class="field"><label>محصول</label><select id="product" required></select></div>
+        <div class="field station-field"><label>ایستگاه</label><select id="station" required></select></div>
+        <div class="field machine-field"><label>کد دستگاه</label><input id="machine" type="number" min="0" step="1" placeholder="مثلاً 102"></div>
+        <div class="field part-field"><label>قطعه / شبکه</label><select id="part"></select></div>
+        <div class="field product-field"><label>محصول</label><select id="product" required></select></div>
         <div class="field"><label>تعداد ضایعات</label><input id="quantity" type="number" min="0" step="1" placeholder="مثلاً 10"></div>
       </div>
       <h3 style="margin-top:24px">علت ضایعات و وزن هر علت (گرم)</h3>
@@ -7251,6 +7251,51 @@ html body #editWorkflowContent .actions{white-space:nowrap!important}
 @media(min-width:901px){
   html body #mainApp.wrap{min-width:0!important;max-width:100%!important}
   html body #mainApp.wrap>.panel,html body #mainApp.wrap>section,html body #mainApp.wrap>main{min-width:0!important;max-width:100%!important}
+}
+</style>
+
+<style id="waste-v128-entry-field-proportions">
+/* Entry form: compact operator code, more room for station/part/product labels and values. */
+@media screen and (min-width:901px){
+  html body #entryForm>.grid{
+    display:grid!important;
+    grid-template-columns:repeat(8,minmax(0,1fr))!important;
+    gap:14px 12px!important;
+    align-items:end!important;
+  }
+  html body #entryForm>.grid>.field:nth-child(1){grid-column:span 2!important}
+  html body #entryForm>.grid>.field:nth-child(2){grid-column:span 2!important}
+  html body #entryForm>.grid>.operator-code-field{grid-column:span 1!important;max-width:118px!important}
+  html body #entryForm>.grid>.field:nth-child(4){grid-column:span 3!important}
+  html body #entryForm>.grid>.station-field{grid-column:span 2!important}
+  html body #entryForm>.grid>.machine-field{grid-column:span 1!important}
+  html body #entryForm>.grid>.part-field{grid-column:span 2!important}
+  html body #entryForm>.grid>.product-field{grid-column:span 2!important}
+  html body #entryForm>.grid>.field:nth-child(9){grid-column:span 1!important}
+  html body #entryForm .operator-code-field input{width:100%!important;min-width:0!important;padding-left:7px!important;padding-right:7px!important;text-align:center!important}
+  html body #entryForm .station-field select,
+  html body #entryForm .part-field select,
+  html body #entryForm .product-field select{
+    width:100%!important;min-width:0!important;min-height:54px!important;
+    padding-left:13px!important;padding-right:13px!important;font-size:15px!important;
+  }
+}
+@media screen and (min-width:601px) and (max-width:900px){
+  html body #entryForm>.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  html body #entryForm>.grid>.operator-code-field{max-width:125px!important}
+  html body #entryForm>.grid>.station-field,
+  html body #entryForm>.grid>.part-field,
+  html body #entryForm>.grid>.product-field{min-width:0!important}
+}
+@media screen and (max-width:600px){
+  html body #entryForm>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body #entryForm>.grid>.operator-code-field{max-width:128px!important}
+  html body #entryForm>.grid>.station-field,
+  html body #entryForm>.grid>.part-field,
+  html body #entryForm>.grid>.product-field{grid-column:span 2!important}
+  html body #entryForm .station-field select,
+  html body #entryForm .part-field select,
+  html body #entryForm .product-field select{min-height:52px!important;font-size:14px!important}
 }
 </style>
 </body></html>
