@@ -7565,4 +7565,42 @@ html body #editWorkflowContent .actions{white-space:nowrap!important}
 }
 </style>
 
-</body></html>
+
+<style id="waste-v137-balanced-form-widths">
+/* Restore the form to the full available width; only tune the requested fields. */
+@media screen and (min-width:901px){
+  html body #mainApp #entry #entryForm{width:100%!important;max-width:100%!important}
+  html body #mainApp #entry #entryForm>.grid{
+    display:grid!important;
+    width:100%!important;
+    grid-template-columns:
+      minmax(0,1.22fr) minmax(0,1.02fr) minmax(0,.78fr)
+      minmax(0,1.16fr) minmax(0,.94fr) minmax(0,.82fr)
+      minmax(0,.96fr) minmax(0,1fr) minmax(0,.86fr)!important;
+    gap:12px 9px!important;
+    justify-content:stretch!important;
+  }
+  html body #mainApp #entry #entryForm>.grid>.field{
+    grid-column:auto!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+  }
+  html body #mainApp #entry #entryForm>.grid>.field input,
+  html body #mainApp #entry #entryForm>.grid>.field select,
+  html body #mainApp #entry #entryForm>.grid>.field textarea,
+  html body #mainApp #entry #entryForm #personCode,
+  html body #mainApp #entry #entryForm #personName,
+  html body #mainApp #entry #entryForm #station,
+  html body #mainApp #entry #entryForm #machine,
+  html body #mainApp #entry #entryForm #part,
+  html body #mainApp #entry #entryForm #product,
+  html body #mainApp #entry #entryForm #quantity{
+    box-sizing:border-box!important;width:100%!important;
+    min-width:0!important;max-width:100%!important;
+    min-height:48px!important;height:auto!important;
+    padding:11px 10px!important;font-size:14px!important;
+  }
+  html body #mainApp #entry #entryForm #personCode{padding-left:5px!important;padding-right:5px!important}
+  html body #mainApp #entry #entryForm #personName{font-size:14px!important}
+}
+</style>
+<!-- waste-v137-balanced-form-widths --></body></html>
