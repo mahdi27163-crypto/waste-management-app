@@ -5598,13 +5598,15 @@ body.custom-report-printing #reportBuilder #customReportChart svg{
     activeCleanup=function(){if(done)return;done=true;cleanupPrint(page,oldTransform,oldOrigin);activeCleanup=null;};
     window.addEventListener('afterprint',onAfterPrint);
     try{
-      /* Call Android's PrintManager synchronously from the real button tap. */
-      if(window.WasteApp&&typeof window.WasteApp.printDashboardPdf==='function'){
+      /* Use the native bridge only inside an Android WebView; desktop browsers must use their own print dialog. */
+      var isAndroidWebView=/Android/i.test(navigator.userAgent||'') &&
+        window.WasteApp && typeof window.WasteApp.printDashboardPdf==='function';
+      if(isAndroidWebView){
         window.WasteApp.printDashboardPdf('گزارش‌ساز مدیریت');
       }else if(typeof window.print==='function'){
         window.print();
       }else{
-        throw new Error('سرویس چاپ در این محیط در دسترس نیست.');
+        throw new Error('قابلیت چاپ مرورگر در این محیط در دسترس نیست.');
       }
     }catch(e){
       if(activeCleanup)activeCleanup();
