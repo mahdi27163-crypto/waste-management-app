@@ -3524,10 +3524,16 @@ document.getElementById('clearCacheBtn').addEventListener('click', function() {
 window.addEventListener('online',function(){updateSyncStatus();if(auth)syncNow(true).catch(function(e){console.warn('Online sync:',e);});});
 window.addEventListener('offline',updateSyncStatus);
 
-// Keep the entry date empty until the user explicitly selects a date.
-renderAll();
-// Always require the user's password; offline entry validates the locally stored PBKDF2 verifier.
+// Start login-user retrieval before rendering other application views.
+// A rendering error must never leave the login selector stuck on its initial loading message.
 loadLoginUsers();
+// Keep the entry date empty until the user explicitly selects a date.
+try {
+  renderAll();
+} catch (renderError) {
+  console.error('Initial application rendering failed:', renderError);
+}
+// Always require the user's password; offline entry validates the locally stored PBKDF2 verifier.
 </script>
 
 <style id="v33-pdf-table-cell-text-fix">
