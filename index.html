@@ -8164,27 +8164,38 @@ html body #reportBuilder #nightCustomReportTable td.total{color:#17365d!importan
  body.waste-v75-printing #reportBuilder #nightCustomReportSection>h3{display:block!important;text-align:center!important;margin:0 0 2mm!important}
 }
 </style>
-<script id="waste-v75-live-print-controller">
+<script id="waste-v76-single-print-controller">
 (function(){
  'use strict';
  function install(){
-  var button=document.getElementById('printCustomReportBtn');
-  if(!button||button.dataset.wasteV75Bound==='1')return;
+  var previous=document.getElementById('printCustomReportBtn');
+  if(!previous||previous.dataset.wasteV76Bound==='1')return;
+  /* جایگزینی خود دکمه، تمام listenerهای چاپ قدیمی v72 تا v75 را از آن جدا می‌کند. */
+  var button=previous.cloneNode(true);
+  previous.parentNode.replaceChild(button,previous);
   var cleanTimer=null,cleaned=false;
   function cleanup(){
    if(cleanTimer){clearTimeout(cleanTimer);cleanTimer=null;}
-   if(!cleaned){cleaned=true;document.body.classList.remove('waste-v75-printing');}
+   document.body.classList.remove('waste-v76-printing','waste-v75-printing','waste-inspector-print-active','custom-report-printing');
+   var oldHost=document.getElementById('wasteInspectorPrintHost');
+   if(oldHost)oldHost.remove();
    window.removeEventListener('afterprint',cleanup);
    window.removeEventListener('focus',onFocus);
    document.removeEventListener('visibilitychange',onVisibility);
+   cleaned=true;
   }
   function onFocus(){setTimeout(function(){if(!document.hidden)cleanup();},500);}
   function onVisibility(){if(!document.hidden)setTimeout(cleanup,350);}
   button.addEventListener('click',function(){
    var report=document.getElementById('reportBuilder');
    if(!report||report.dataset.customReportReady!=='1'){alert('ابتدا گزارش را با دکمه «ساخت گزارش» آماده کنید.');return;}
+   if(cleanTimer){clearTimeout(cleanTimer);cleanTimer=null;}
    cleaned=false;
-   document.body.classList.add('waste-v75-printing');
+   /* پاک‌سازی آثار احتمالی روش‌های چاپ قبلی؛ فقط یک مسیر چاپ فعال می‌ماند. */
+   document.body.classList.remove('waste-v75-printing','waste-inspector-print-active','custom-report-printing');
+   var oldHost=document.getElementById('wasteInspectorPrintHost');
+   if(oldHost)oldHost.remove();
+   document.body.classList.add('waste-v76-printing');
    void report.offsetHeight;
    window.addEventListener('afterprint',cleanup);
    window.addEventListener('focus',onFocus);
@@ -8197,7 +8208,7 @@ html body #reportBuilder #nightCustomReportTable td.total{color:#17365d!importan
     cleanTimer=setTimeout(cleanup,300000);
    }catch(e){cleanup();alert('چاپ گزارش ناموفق بود: '+(e&&e.message?e.message:'خطای نامشخص'));}
   });
-  button.dataset.wasteV75Bound='1';
+  button.dataset.wasteV76Bound='1';
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
 })();
