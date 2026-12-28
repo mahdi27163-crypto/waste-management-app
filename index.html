@@ -7298,4 +7298,55 @@ html body #editWorkflowContent .actions{white-space:nowrap!important}
   html body #entryForm .product-field select{min-height:52px!important;font-size:14px!important}
 }
 </style>
+
+<style id="waste-v129-balanced-entry-grid">
+/* Restore balanced form proportions: no oversized name/select fields or squeezed operator code. */
+@media screen and (min-width:901px){
+  html body #entryForm>.grid{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:14px 12px!important;
+    align-items:end!important;
+  }
+  html body #entryForm>.grid>.field,
+  html body #entryForm>.grid>.operator-code-field,
+  html body #entryForm>.grid>.station-field,
+  html body #entryForm>.grid>.machine-field,
+  html body #entryForm>.grid>.part-field,
+  html body #entryForm>.grid>.product-field{
+    grid-column:span 1!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+  }
+  html body #entryForm .operator-code-field input,
+  html body #entryForm #personName,
+  html body #entryForm .station-field select,
+  html body #entryForm .machine-field input,
+  html body #entryForm .part-field select,
+  html body #entryForm .product-field select{
+    width:100%!important;max-width:none!important;min-width:0!important;
+    min-height:48px!important;height:48px!important;
+    box-sizing:border-box!important;font-size:14px!important;
+  }
+  html body #entryForm .operator-code-field input{padding-left:10px!important;padding-right:10px!important;text-align:center!important}
+  html body #entryForm .station-field select,
+  html body #entryForm .part-field select,
+  html body #entryForm .product-field select{padding-left:9px!important;padding-right:9px!important}
+}
+@media screen and (min-width:601px) and (max-width:900px){
+  html body #entryForm>.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  html body #entryForm>.grid>.field,
+  html body #entryForm>.grid>.operator-code-field,
+  html body #entryForm>.grid>.station-field,
+  html body #entryForm>.grid>.machine-field,
+  html body #entryForm>.grid>.part-field,
+  html body #entryForm>.grid>.product-field{grid-column:span 1!important;max-width:none!important}
+}
+@media screen and (max-width:600px){
+  html body #entryForm>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body #entryForm>.grid>.operator-code-field{max-width:none!important}
+  html body #entryForm>.grid>.station-field,
+  html body #entryForm>.grid>.part-field,
+  html body #entryForm>.grid>.product-field{grid-column:span 1!important}
+}
+</style>
 </body></html>
