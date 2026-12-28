@@ -1278,7 +1278,7 @@ html body #entryTotal{font-size:80px!important;line-height:1.1!important;display
         </div>
       </div>
       <div class="field" style="margin-top:16px"><label>توضیحات</label><textarea id="notes" placeholder="توضیحات تکمیلی..."></textarea></div>
-      <div class="actions"><button class="success" type="submit" id="saveBtn">ثبت اطلاعات</button><button class="secondary" type="reset" id="clearBtn">پاک‌کردن فرم</button></div>
+      <div class="actions"><button class="success" type="submit" id="saveBtn">ثبت اطلاعات</button><button class="secondary" type="reset" id="clearBtn">پاک‌کردن فرم</button><span id="entrySaveMessage" class="entry-save-message" role="status" aria-live="polite"></span></div>
       <input type="hidden" id="editId">
     </form>
   </div>
@@ -1672,6 +1672,8 @@ function resetForm() {
   setEntryDate('');
   document.getElementById("quantity").value = "";
   document.getElementById("saveBtn").textContent = "ثبت اطلاعات";
+  var saveMessage = document.getElementById("entrySaveMessage");
+  if (saveMessage) { saveMessage.textContent = ""; saveMessage.className = "entry-save-message"; }
   var inputs = document.querySelectorAll("[data-weight]");
   for (var i = 0; i < inputs.length; i++) inputs[i].value = "";
   updateTotal();
@@ -1720,7 +1722,19 @@ function saveEntryRecord() {
     saveDB();
     renderAll();
     resetForm();
-    alert(isEdit ? "تغییرات ذخیره شد." : "اطلاعات ثبت شد.");
+    var saveMessage = document.getElementById("entrySaveMessage");
+    var successText = isEdit ? "ویرایش اطلاعات با موفقیت ذخیره شد." : "اطلاعات با موفقیت ذخیره شد.";
+    if (saveMessage) {
+      saveMessage.textContent = "✓ " + successText;
+      saveMessage.className = "entry-save-message visible";
+      window.clearTimeout(window.entrySaveMessageTimer);
+      window.entrySaveMessageTimer = window.setTimeout(function(){
+        if (saveMessage.textContent === "✓ " + successText) {
+          saveMessage.textContent = "";
+          saveMessage.className = "entry-save-message";
+        }
+      }, 4000);
+    }
     syncNow(true).catch(function(e){ console.warn('Background sync failed:', e); });
     return false;
   } catch(err) { alert("خطا در ثبت: " + err.message); return false; }
@@ -7471,4 +7485,11 @@ html body #mainApp #editWorkflowContent td:nth-child(3){
 }
 </style>
 
+
+<style id="waste-v146-inline-save-confirmation">
+#entry .actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+#entrySaveMessage.entry-save-message{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;color:#15803d;font-family:inherit;font-size:14px;font-weight:800;line-height:1.6;opacity:0;visibility:hidden;transition:opacity .2s ease;white-space:normal}
+#entrySaveMessage.entry-save-message.visible{opacity:1;visibility:visible}
+@media(max-width:700px){#entrySaveMessage.entry-save-message{width:100%;justify-content:center;min-height:32px;padding:2px 6px}}
+</style>
 </body></html>
