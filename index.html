@@ -1233,6 +1233,11 @@ html body #entryTotal{font-size:80px!important;line-height:1.1!important;display
 
 <header class="waste-app-header">
   <h1>سامانه ثبت و کنترل ضایعات</h1>
+  <div class="waste-header-clock" aria-label="تاریخ و ساعت">
+    <span id="wasteHeaderWeekday">در حال بارگذاری روز هفته</span>
+    <strong id="wasteHeaderDate">----</strong>
+    <time id="wasteHeaderTime" dir="ltr">--:--:--</time>
+  </div>
 </header>
 
 <div class="wrap" id="mainApp" style="display:none">
@@ -2778,19 +2783,34 @@ function renderAll() {
   renderSelects(); renderReasons(); renderEntryHistory(); renderRecords(); renderReports(); renderMasterLists();
 }
 
+function userCanOpenTab_(tabId){
+  if(!auth)return false;
+  if(auth.role==='admin')return ['entry','records','dashboardManagement','reportBuilder','master','admin'].indexOf(tabId)>=0;
+  var p=Array.isArray(auth.permissions)?auth.permissions:[];
+  if(tabId==='dashboardManagement'||tabId==='reportBuilder')return p.indexOf('reports')>=0;
+  return p.indexOf(tabId)>=0;
+}
 document.querySelectorAll(".tab").forEach(function(b) {
   b.addEventListener("click", function() {
+    var target=b.dataset.tab;
+    if(!userCanOpenTab_(target)){
+      b.style.display='none';
+      alert('شما مجوز دسترسی به این صفحه را ندارید.');
+      return;
+    }
+    var panel=document.getElementById(target);
+    if(!panel){alert('صفحه موردنظر در دسترس نیست.');return;}
     document.querySelectorAll(".tab,.panel").forEach(function(x){ x.classList.remove("active"); });
-    b.classList.add("active"); document.getElementById(b.dataset.tab).classList.add("active");
-    if (b.dataset.tab === "records") { refreshSharedHistory(false); loadWasteEditWorkflow(); }
-    if (b.dataset.tab === "dashboardManagement") { renderReports(); refreshDashboardData(false); }
-    if (b.dataset.tab === "reportBuilder") {
+    b.classList.add("active"); panel.classList.add("active");
+    if (target === "records") { refreshSharedHistory(false); loadWasteEditWorkflow(); }
+    if (target === "dashboardManagement") { renderReports(); refreshDashboardData(false); }
+    if (target === "reportBuilder") {
       refreshCustomReportOptions();
       if(auth&&(auth.role==='admin'||(auth.permissions||[]).indexOf('reports')>=0)&&navigator.onLine){
         refreshDashboardData(true).then(refreshCustomReportOptions);
       }
     }
-    if (b.dataset.tab === "master") renderMasterLists();
+    if (target === "master") renderMasterLists();
   });
 });
 
@@ -3044,11 +3064,14 @@ function showApp(){
   document.getElementById('mainApp').style.display='block';
   document.getElementById('whoAmI').textContent='کاربر: '+auth.username;
   document.getElementById('adminTab').style.display=auth.role==='admin'?'':'none';
-  var allowed=auth.role==='admin'?['entry','records','reports','dashboardManagement','reportBuilder','master']:((auth.permissions&&auth.permissions.length)?auth.permissions.slice():['entry']);
-  // Shared history is a read-only page available to every signed-in account.
-  if(allowed.indexOf('records')<0) allowed.push('records');
-  if(allowed.indexOf('reports')>=0 && allowed.indexOf('dashboardManagement')<0) allowed.push('dashboardManagement');
-  if((auth.role==='admin'||allowed.indexOf('reports')>=0||allowed.indexOf('dashboardManagement')>=0)&&allowed.indexOf('reportBuilder')<0)allowed.push('reportBuilder');
+  // Permissions are authoritative: never add pages that the administrator did not grant.
+  var permissions=Array.isArray(auth.permissions)?auth.permissions:[];
+  var allowed=auth.role==='admin'?['entry','records','reports','dashboardManagement','reportBuilder','master']:permissions.slice();
+  // Both reporting pages are governed by the single "reports" permission in the admin panel.
+  if(auth.role!=='admin' && allowed.indexOf('reports')>=0){
+    if(allowed.indexOf('dashboardManagement')<0)allowed.push('dashboardManagement');
+    if(allowed.indexOf('reportBuilder')<0)allowed.push('reportBuilder');
+  }
   document.querySelectorAll('.tabs .tab').forEach(function(tab){ tab.style.display=(tab.dataset.tab==='admin'?(auth.role==='admin'?'':'none'):(allowed.indexOf(tab.dataset.tab)>=0?'':'none')); });
   document.querySelectorAll('.panel').forEach(function(panel){ if(panel.id!=='admin' && allowed.indexOf(panel.id)<0) panel.classList.remove('active'); });
   var initialTab=['entry','records','dashboardManagement','reportBuilder','master'].find(function(id){return allowed.indexOf(id)>=0;}) || 'entry';
@@ -8353,4 +8376,31 @@ html body #reportBuilder .dashboard-custom-report-card table#customReportTable>t
 }
 </style>
 
+
+<style id="waste-v83-header-clock">
+.waste-app-header{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.waste-app-header h1{margin:0}
+.waste-header-clock{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 16px;border:1px solid rgba(255,255,255,.24);border-radius:13px;background:rgba(255,255,255,.09);color:#fff;font-weight:700}
+.waste-header-clock span{color:#bae6fd;font-size:13px}
+.waste-header-clock strong{font-size:15px;letter-spacing:.4px}
+.waste-header-clock time{font-family:Arial Narrow,Arial,sans-serif;font-size:19px;font-weight:800;letter-spacing:1px;color:#fff;min-width:88px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.waste-app-header{padding:18px 12px;gap:12px}.waste-app-header h1{font-size:18px}.waste-header-clock{width:100%;gap:8px;padding:8px}.waste-header-clock time{font-size:17px}}
+</style>
+<script id="waste-v83-live-header-clock">
+(function(){
+  function updateWasteHeaderClock(){
+    var now=new Date(),dateEl=document.getElementById('wasteHeaderDate'),dayEl=document.getElementById('wasteHeaderWeekday'),timeEl=document.getElementById('wasteHeaderTime');
+    if(!dateEl||!dayEl||!timeEl)return;
+    try{
+      var localNoon=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),12));
+      var jp=jalaliParts(localNoon);
+      dateEl.textContent=String(jp.year)+'.'+String(jp.month).padStart(2,'0')+'.'+String(jp.day).padStart(2,'0');
+      dayEl.textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(now);
+      timeEl.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now);
+    }catch(e){dayEl.textContent='';dateEl.textContent='';timeEl.textContent='--:--:--';}
+  }
+  updateWasteHeaderClock();
+  setInterval(updateWasteHeaderClock,1000);
+})();
+</script>
 </body></html>
