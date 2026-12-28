@@ -1387,13 +1387,28 @@ html body #entryTotal{font-size:80px!important;line-height:1.1!important;display
         <div class="field"><label>از تاریخ</label><div class="jalali-picker" data-picker="customReportFrom"><input id="customReportFrom" type="hidden"><button type="button" class="date-display" data-date-display="customReportFrom">انتخاب تاریخ</button><div class="calendar-popover" data-calendar="customReportFrom"></div></div></div>
         <div class="field"><label>تا تاریخ</label><div class="jalali-picker" data-picker="customReportTo"><input id="customReportTo" type="hidden"><button type="button" class="date-display" data-date-display="customReportTo">انتخاب تاریخ</button><div class="calendar-popover" data-calendar="customReportTo"></div></div></div>
         <div class="field"><label for="reportDimension">گزارش بر اساس</label><select id="reportDimension">
-          <option value="product">محصول</option><option value="operator">اپراتور</option><option value="machine">دستگاه</option><option value="station">ایستگاه</option><option value="part">قطعه</option><option value="date">تاریخ</option><option value="month">ماه شمسی</option><option value="week">هفته سال شمسی</option>
+          <option value="date">تاریخ</option><option value="operator">اپراتور</option><option value="station">ایستگاه</option><option value="machine">دستگاه</option><option value="part">قطعه</option><option value="product">محصول</option><option value="month">ماه شمسی</option><option value="week">هفته (شنبه تا جمعه)</option>
         </select></div>
         <div class="field"><label for="customReportValue">مقدار موردنظر</label><select id="customReportValue"><option value="">همه مقادیر موجود</option></select></div>
       </div>
       <div class="actions" style="margin-top:8px"><button type="button" class="success" id="buildCustomReportBtn">ساخت گزارش</button><button type="button" class="secondary" id="printCustomReportBtn">چاپ گزارش</button></div>
-      <div class="table-wrap" style="max-width:100%;overflow:auto;margin-top:16px"><table id="customReportTable"><thead id="customReportHead"></thead><tbody id="customReportBody"><tr><td>برای ساخت گزارش، تاریخ و بُعد را انتخاب کنید.</td></tr></tbody></table></div>
+      <div id="customReportSummary" class="custom-report-summary" aria-live="polite">
+        <div class="custom-report-stat"><span>تعداد رکوردها</span><b>—</b></div><div class="custom-report-stat"><span>تعداد ضایعات</span><b>—</b></div><div class="custom-report-stat"><span>جمع وزن ضایعات (گرم)</span><b>—</b></div>
+      </div>
+      <div class="table-wrap custom-report-table-wrap" style="max-width:100%;overflow:auto;margin-top:16px"><table id="customReportTable" class="custom-report-data-table"><thead id="customReportHead"></thead><tbody id="customReportBody"><tr><td>برای ساخت گزارش، تاریخ و معیار را انتخاب کنید.</td></tr></tbody></table></div>
       <div class="pareto-card"><h4 class="pareto-title" id="customReportChartTitle">نمودار وزن ضایعات</h4><p id="customReportRangeNote" class="report-subtitle"></p><div id="customReportChart" class="pareto-chart" style="overflow-x:auto;max-width:100%"></div></div>
+      <div class="custom-report-shift-section" id="dayCustomReportSection">
+        <h3>گزارش اختصاصی شیفت روز</h3>
+        <div id="dayCustomReportSummary" class="custom-report-summary" aria-live="polite"></div>
+        <div class="table-wrap custom-report-table-wrap"><table id="dayCustomReportTable" class="custom-report-data-table"><thead id="dayCustomReportHead"></thead><tbody id="dayCustomReportBody"></tbody></table></div>
+        <div class="pareto-card"><h4 class="pareto-title">نمودار وزن ضایعات ـ شیفت روز</h4><div id="dayCustomReportChart" class="pareto-chart"></div></div>
+      </div>
+      <div class="custom-report-shift-section" id="nightCustomReportSection">
+        <h3>گزارش اختصاصی شیفت شب</h3>
+        <div id="nightCustomReportSummary" class="custom-report-summary" aria-live="polite"></div>
+        <div class="table-wrap custom-report-table-wrap"><table id="nightCustomReportTable" class="custom-report-data-table"><thead id="nightCustomReportHead"></thead><tbody id="nightCustomReportBody"></tbody></table></div>
+        <div class="pareto-card"><h4 class="pareto-title">نمودار وزن ضایعات ـ شیفت شب</h4><div id="nightCustomReportChart" class="pareto-chart"></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -2365,7 +2380,7 @@ function renderReports() {
 
 
 function reportDimensionLabel(key){
-  return ({machine:'کد دستگاه',operator:'نام و کد اپراتور',station:'ایستگاه',product:'محصول',part:'قطعه',date:'تاریخ',month:'ماه شمسی',week:'هفته سال شمسی'})[key]||'گروه';
+  return ({date:'تاریخ',operator:'اپراتور',station:'ایستگاه',machine:'دستگاه',part:'قطعه',product:'محصول',month:'ماه شمسی',week:'هفته شمسی (شنبه تا جمعه)'})[key]||'گروه';
 }
 function reportMachineValue(r){
   var v=r.machine;
@@ -2447,26 +2462,35 @@ function customReportSourceRows_(){
   });
 }
 function customReportDimensionValue_(r,dim){
-  if(dim==='product')return String(r.product||'').trim()||'بدون محصول';
-  if(dim==='machine')return reportMachineValue(r);
-  if(dim==='station')return String(r.station||'').trim()||'بدون ایستگاه';
-  if(dim==='part')return String(r.part||'').trim()||'بدون قطعه';
-  if(dim==='date'){var d=String(r.dateISO||r.date||'').slice(0,10);return d?toJalaliText(d):'بدون تاریخ';}
-  if(dim==='month'||dim==='week'){
-    var iso=String(r.dateISO||r.date||'').slice(0,10);
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return dim==='month'?'بدون ماه':'بدون هفته';
-    var jp=jalaliParts(new Date(Date.UTC.apply(null,iso.split('-').map(function(v,i){return i===1?Number(v)-1:Number(v);}).concat([12]))));
-    var jy=jp.year,jm=jp.month;
-    if(dim==='month')return {key:jy+'-'+String(jm).padStart(2,'0'),label:jalaliMonths[jm-1]+' '+jy};
-    var yearStart=jalaliToISO(jy+'/01/01');
-    var a=Date.UTC.apply(null,iso.split('-').map(function(v,i){return i===1?Number(v)-1:Number(v);}).concat([12]));
-    var b=Date.UTC.apply(null,yearStart.split('-').map(function(v,i){return i===1?Number(v)-1:Number(v);}).concat([12]));
-    var week=Math.floor((a-b)/604800000)+1;
-    return {key:jy+'-W'+String(week).padStart(2,'0'),label:'هفته '+week+' سال '+jy};
+  if(dim==='date'){
+    var dateISO=String(r.dateISO||r.date||'').slice(0,10);
+    return dateISO?toJalaliText(dateISO):'بدون تاریخ';
   }
   if(dim==='operator'){
     var code=String(r.personCode||'').trim(),name=String(r.personName||'').trim();
     return {key:code+'|'+name,label:(name||'بدون نام')+(code?' ('+code+')':'')};
+  }
+  if(dim==='station')return String(r.station||'').trim()||'بدون ایستگاه';
+  if(dim==='machine')return reportMachineValue(r);
+  if(dim==='part')return String(r.part||'').trim()||'بدون قطعه';
+  if(dim==='product')return String(r.product||'').trim()||'بدون محصول';
+  if(dim==='month'||dim==='week'){
+    var iso=String(r.dateISO||r.date||'').slice(0,10);
+    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(iso))return dim==='month'?'بدون ماه':'بدون هفته';
+    var parts=iso.split('-').map(Number),dateMs=Date.UTC(parts[0],parts[1]-1,parts[2],12);
+    var jp=jalaliParts(new Date(dateMs)),jy=jp.year,jm=jp.month;
+    if(dim==='month')return {key:jy+'-'+String(jm).padStart(2,'0'),label:jalaliMonths[jm-1]+' '+jy};
+    // Weeks are Saturday through Friday. The week is identified by its Saturday.
+    var date=new Date(dateMs),daysSinceSaturday=(date.getUTCDay()+1)%7;
+    var saturdayMs=dateMs-daysSinceSaturday*86400000,saturday=new Date(saturdayMs);
+    var weekYear=jalaliParts(saturday).year;
+    var yearStartISO=jalaliToISO(weekYear+'/01/01'),yp=yearStartISO.split('-').map(Number);
+    var yearStartMs=Date.UTC(yp[0],yp[1]-1,yp[2],12),yearStartDate=new Date(yearStartMs);
+    var firstSaturdayMs=yearStartMs-((yearStartDate.getUTCDay()+1)%7)*86400000;
+    var weekNumber=Math.floor((saturdayMs-firstSaturdayMs)/604800000)+1;
+    var startText=toJalaliText(new Date(saturdayMs).toISOString().slice(0,10));
+    var endText=toJalaliText(new Date(saturdayMs+6*86400000).toISOString().slice(0,10));
+    return {key:weekYear+'-W'+String(weekNumber).padStart(2,'0'),label:'هفته '+weekNumber+' سال '+weekYear+' ('+startText+' تا '+endText+')'};
   }
   return 'بدون مقدار';
 }
@@ -2544,10 +2568,8 @@ function buildCustomReportWithData_(){
   });
 }
 
-function renderCustomReport(){
-  var rows=customReportSourceRows_(),dim=document.getElementById('reportDimension').value;
-  var selected=document.getElementById('customReportValue').value;
-  var groups={},causes=customReportCauseData_(rows);
+function renderCustomReportSection_(rows,dim,selected,prefix,sectionLabel,causes){
+  var groups={};
   rows.forEach(function(r){
     var raw=customReportDimensionValue_(r,dim),key=typeof raw==='object'?raw.key:String(raw),label=typeof raw==='object'?raw.label:String(raw);
     if(selected&&key!==selected)return;
@@ -2562,37 +2584,46 @@ function renderCustomReport(){
     });
   });
   var entries=Object.keys(groups).map(function(k){return groups[k];}).sort(function(a,b){return b.total-a.total||a.label.localeCompare(b.label,'fa');});
-  var head=document.getElementById('customReportHead'),body=document.getElementById('customReportBody');
-  var dimensionLabel=reportDimensionLabel(dim);
-  var headers=['ردیف',dimensionLabel,'تعداد ضایعات'].concat(causes).concat(['جمع کل وزن (گرم)']);
+  var head=document.getElementById(prefix+'Head'),body=document.getElementById(prefix+'Body');
+  var headers=['ردیف',reportDimensionLabel(dim),'تعداد ضایعات'].concat(causes).concat(['جمع کل وزن (گرم)']);
   if(head)head.innerHTML='<tr>'+headers.map(function(h,i){return '<th'+(i===headers.length-1?' class="bg-green"':'')+'>'+esc(h)+'</th>';}).join('')+'</tr>';
-  if(body){
-    var totalQuantity=0,totalWeight=0,totalCauseWeights={};
-    causes.forEach(function(c){totalCauseWeights[causeKey(c)]=0;});
-    entries.forEach(function(g){
-      totalQuantity+=Number(g.quantity)||0;
-      totalWeight+=Number(g.total)||0;
-      causes.forEach(function(c){
-        var ck=causeKey(c);
-        totalCauseWeights[ck]+=(Number(g.weights[ck])||0);
-      });
-    });
-    var detailRows=entries.map(function(g,i){
-      var cells=['<td class="numeric-cell">'+fmt(i+1)+'</td>','<td class="text-left">'+esc(g.label)+'</td>','<td class="numeric-cell">'+fmt(g.quantity)+'</td>'];
-      causes.forEach(function(c){cells.push('<td class="numeric-cell">'+fmt(g.weights[causeKey(c)]||0)+'</td>');});
-      cells.push('<td class="total numeric-cell">'+fmt(g.total)+'</td>');
-      return '<tr>'+cells.join('')+'</tr>';
-    }).join('');
-    var totalCells=['<td colspan="2" class="total">جمع کل</td>','<td class="total numeric-cell">'+fmt(totalQuantity)+'</td>'];
-    causes.forEach(function(c){totalCells.push('<td class="total numeric-cell">'+fmt(totalCauseWeights[causeKey(c)]||0)+'</td>');});
-    totalCells.push('<td class="total numeric-cell">'+fmt(totalWeight)+'</td>');
-    body.innerHTML=entries.length?detailRows+'<tr class="grand-total-row" style="background:#e8f5f3;font-weight:800;border-top:2px solid #168f9b">'+totalCells.join('')+'</tr>':'<tr><td colspan="'+headers.length+'" style="text-align:center">در بازه انتخاب‌شده داده‌ای وجود ندارد.</td></tr>';
+  var totalQuantity=0,totalWeight=0,totalCauseWeights={};
+  causes.forEach(function(c){totalCauseWeights[causeKey(c)]=0;});
+  entries.forEach(function(g){
+    totalQuantity+=Number(g.quantity)||0;totalWeight+=Number(g.total)||0;
+    causes.forEach(function(c){var ck=causeKey(c);totalCauseWeights[ck]+=(Number(g.weights[ck])||0);});
+  });
+  var detailRows=entries.map(function(g,i){
+    var cells=['<td class="numeric-cell">'+fmt(i+1)+'</td>','<td class="text-left">'+esc(g.label)+'</td>','<td class="numeric-cell">'+fmt(g.quantity)+'</td>'];
+    causes.forEach(function(c){cells.push('<td class="numeric-cell">'+fmt(g.weights[causeKey(c)]||0)+'</td>');});
+    cells.push('<td class="total numeric-cell">'+fmt(g.total)+'</td>');
+    return '<tr>'+cells.join('')+'</tr>';
+  }).join('');
+  var totalCells=['<td colspan="2" class="total">جمع کل</td>','<td class="total numeric-cell">'+fmt(totalQuantity)+'</td>'];
+  causes.forEach(function(c){totalCells.push('<td class="total numeric-cell">'+fmt(totalCauseWeights[causeKey(c)]||0)+'</td>');});
+  totalCells.push('<td class="total numeric-cell">'+fmt(totalWeight)+'</td>');
+  if(body)body.innerHTML=entries.length?detailRows+'<tr class="grand-total-row">'+totalCells.join('')+'</tr>':'<tr><td colspan="'+headers.length+'" style="text-align:center">برای این شیفت و فیلترها داده‌ای وجود ندارد.</td></tr>';
+  var quantity=rows.reduce(function(a,r){return a+num(r.quantity);},0);
+  var weight=rows.reduce(function(a,r){return a+total(r);},0);
+  var summary=document.getElementById(prefix+'Summary');
+  if(summary)summary.innerHTML='<div class="custom-report-stat"><span>تعداد رکوردها</span><b>'+fmt(rows.length)+'</b></div><div class="custom-report-stat"><span>تعداد ضایعات</span><b>'+fmt(quantity)+'</b></div><div class="custom-report-stat"><span>جمع وزن ضایعات (گرم)</span><b>'+fmt(weight)+'</b></div>';
+  if(prefix==='customReport'){
+    var chartTitle=document.getElementById('customReportChartTitle');
+    if(chartTitle)chartTitle.textContent='مقایسه وزن ضایعات به تفکیک '+reportDimensionLabel(dim);
   }
-  var title='گزارش '+dimensionLabel+'؛ مجموع وزن علت‌های ضایعات';
-  document.getElementById('customReportChartTitle').textContent='مقایسه وزن ضایعات به تفکیک '+dimensionLabel;
-  renderCustom3DBarChart_('customReportChart',entries.map(function(g){return {label:g.label,value:g.total};}));
+  renderCustom3DBarChart_(prefix+'Chart',entries.map(function(g){return {label:g.label,value:g.total};}));
+  return {entries:entries,quantity:quantity,weight:weight,records:rows.length};
+}
+function renderCustomReport(){
+  var rows=customReportSourceRows_(),dim=document.getElementById('reportDimension').value;
+  var selected=document.getElementById('customReportValue').value,causes=customReportCauseData_(rows);
+  renderCustomReportSection_(rows,dim,selected,'customReport','گزارش کلی',causes);
+  var dayRows=rows.filter(function(r){return String(r.shift||'').trim().indexOf('روز')>=0;});
+  var nightRows=rows.filter(function(r){return String(r.shift||'').trim().indexOf('شب')>=0;});
+  renderCustomReportSection_(dayRows,dim,selected,'dayCustomReport','گزارش شیفت روز',causes);
+  renderCustomReportSection_(nightRows,dim,selected,'nightCustomReport','گزارش شیفت شب',causes);
   var note=document.getElementById('customReportRangeNote');
-  if(note)note.textContent=title+' | '+fmt(rows.length)+' رکورد بررسی شد';
+  if(note)note.textContent='گزارش '+reportDimensionLabel(dim)+' | '+fmt(rows.length)+' رکورد بررسی شد | هفته‌ها از شنبه تا جمعه محاسبه می‌شوند.';
   var reportRoot=document.getElementById('reportBuilder');
   if(reportRoot)reportRoot.dataset.customReportReady='1';
 }
@@ -7674,4 +7705,28 @@ html body table tr{
 }
 </style>
 
+<style id="waste-v152-inspector-style-custom-report">
+#reportBuilder .custom-report-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+#reportBuilder .custom-report-stat{min-width:0;padding:14px 12px;border:1px solid #d5e0eb;border-radius:12px;background:#f7fafc;text-align:center;display:flex;flex-direction:column;gap:7px}
+#reportBuilder .custom-report-stat span{font-size:12px;color:#52677d;font-weight:700}
+#reportBuilder .custom-report-stat b{font-family:"Arial Narrow",Arial,sans-serif!important;font-size:20px;font-weight:800;color:#17365d;direction:ltr;font-variant-numeric:tabular-nums}
+#reportBuilder .custom-report-shift-section{margin-top:24px;padding-top:20px;border-top:2px solid #17365d}
+#reportBuilder .custom-report-shift-section>h3{margin:0 0 12px;color:#17365d;font-size:17px;font-weight:800}
+#reportBuilder .custom-report-data-table{width:max-content;min-width:100%;border-collapse:collapse;table-layout:auto}
+#reportBuilder .custom-report-data-table th,#reportBuilder .custom-report-data-table td{border:1px solid #8da3b8!important;text-align:center;vertical-align:middle;white-space:nowrap;padding:8px 10px;font-family:Calibri,Arial,sans-serif;font-size:12px;font-weight:700}
+#reportBuilder .custom-report-data-table th{background:#eaf0f6;color:#17365d}
+#reportBuilder .custom-report-data-table .grand-total-row td{background:#e8f5f3!important;border-top:2px solid #17365d!important;font-weight:800}
+#reportBuilder .custom-report-data-table td.numeric-cell{font-family:"Arial Narrow",Arial,sans-serif!important;font-size:15px!important;font-weight:800!important;direction:ltr;font-variant-numeric:tabular-nums}
+#reportBuilder .custom-report-table-wrap{max-width:100%;overflow-x:auto;overflow-y:visible}
+#reportBuilder .custom-report-shift-section .pareto-card{margin-top:12px}
+#reportBuilder .custom-report-data-table td.total{color:#17365d}
+@media(max-width:700px){#reportBuilder .custom-report-summary{grid-template-columns:1fr}#reportBuilder .custom-report-stat{padding:10px}#reportBuilder .custom-report-shift-section>h3{font-size:15px}}
+@media print{
+ #reportBuilder .custom-report-controls,#reportBuilder #buildCustomReportBtn,#reportBuilder #printCustomReportBtn{display:none!important}
+ #reportBuilder .custom-report-shift-section{break-before:page;page-break-before:always}
+ #reportBuilder .custom-report-table-wrap{overflow:visible!important}
+ #reportBuilder .custom-report-data-table{width:100%!important;min-width:0!important}
+ #reportBuilder .custom-report-data-table th,#reportBuilder .custom-report-data-table td{white-space:normal!important;padding:5px 4px!important}
+}
+</style>
 </body></html>
