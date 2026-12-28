@@ -7382,35 +7382,67 @@ html body #editWorkflowContent .actions{white-space:nowrap!important}
 }
 </style>
 
-<style id="waste-v131-fine-entry-field-tuning">
-/* Fine tune only desktop field proportions: slightly narrower code, wider name, slightly narrower selects. */
-@media screen and (min-width:901px){
+<style id="waste-v132-content-fit-field-proportions">
+/* Allocate width by the real information each field must display. */
+@media screen and (min-width:1201px){
   html body #entryForm>.grid{
     display:grid!important;
-    grid-template-columns:1.8fr 1.8fr .9fr 1.15fr 1.7fr .9fr 1.7fr 1.7fr .9fr!important;
+    grid-template-columns:
+      minmax(135px,1.35fr)
+      minmax(105px,1.05fr)
+      minmax(66px,.62fr)
+      minmax(125px,1.30fr)
+      minmax(112px,1.10fr)
+      minmax(78px,.75fr)
+      minmax(112px,1.05fr)
+      minmax(118px,1.10fr)
+      minmax(82px,.78fr)!important;
     gap:14px 10px!important;
     align-items:end!important;
   }
-  html body #entryForm>.grid>.field:nth-child(1),
-  html body #entryForm>.grid>.field:nth-child(2),
-  html body #entryForm>.grid>.operator-code-field:nth-child(3),
-  html body #entryForm>.grid>.field:nth-child(4),
-  html body #entryForm>.grid>.station-field:nth-child(5),
-  html body #entryForm>.grid>.machine-field:nth-child(6),
-  html body #entryForm>.grid>.part-field:nth-child(7),
-  html body #entryForm>.grid>.product-field:nth-child(8),
-  html body #entryForm>.grid>.field:nth-child(9){
-    grid-column:span 1!important;
-    width:100%!important;max-width:none!important;min-width:0!important;
+}
+@media screen and (min-width:901px) and (max-width:1200px){
+  html body #entryForm>.grid{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:14px 12px!important;
   }
-  html body #entryForm #personCode,
-  html body #entryForm #personName,
+  html body #entryForm>.grid>.field,
+  html body #entryForm>.grid>.operator-code-field,
+  html body #entryForm>.grid>.station-field,
+  html body #entryForm>.grid>.machine-field,
+  html body #entryForm>.grid>.part-field,
+  html body #entryForm>.grid>.product-field{
+    grid-column:span 1!important;width:100%!important;
+    min-width:0!important;max-width:none!important;
+  }
+  html body #entryForm>.grid>.operator-code-field{max-width:170px!important}
+  html body #entryForm>.grid>.field:nth-child(4){min-width:170px!important}
+}
+@media screen and (min-width:901px){
+  html body #entryForm>.grid>.field{
+    min-width:0!important;max-width:none!important;
+  }
+  html body #entryForm #personCode{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;text-align:center!important;
+  }
+  html body #entryForm #personName{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
   html body #entryForm #station,
-  html body #entryForm #machine,
   html body #entryForm #part,
   html body #entryForm #product{
-    width:100%!important;max-width:100%!important;min-width:0!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
     box-sizing:border-box!important;
+    padding-left:8px!important;padding-right:8px!important;
+    font-size:14px!important;text-overflow:ellipsis!important;
+  }
+  html body #entryForm #machine,
+  html body #entryForm #quantity{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;text-align:center!important;
   }
 }
 </style>
