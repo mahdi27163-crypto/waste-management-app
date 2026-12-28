@@ -7517,4 +7517,47 @@ html body #mainApp table td.numeric-value {
 }
 </style>
 
+
+<style id="waste-v148-form-font-and-all-table-gridlines">
+/* Form only: numeric/date values one step larger than table values. */
+html body #mainApp #entry #entryForm #personCode,
+html body #mainApp #entry #entryForm #machine,
+html body #mainApp #entry #entryForm #quantity,
+html body #mainApp #entry #entryForm [data-weight],
+html body #mainApp #entry #entryForm .date-display {
+  font-family:"Arial Narrow",Arial,sans-serif!important;
+  font-size:17px!important;
+  font-weight:700!important;
+  font-variant-numeric:tabular-nums!important;
+}
+/* Consistent visible vertical and horizontal gridlines in all three record tables. */
+html body #mainApp #entryRecordsTable,
+html body #mainApp #recordsTable,
+html body #mainApp #editWorkflowContent table {
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+  border:1px solid #8da3b8!important;
+}
+html body #mainApp #entryRecordsTable th,
+html body #mainApp #entryRecordsTable td,
+html body #mainApp #recordsTable th,
+html body #mainApp #recordsTable td,
+html body #mainApp #editWorkflowContent table th,
+html body #mainApp #editWorkflowContent table td {
+  border:1px solid #8da3b8!important;
+  border-color:#8da3b8!important;
+  box-sizing:border-box!important;
+}
+html body #mainApp #entryRecordsTable thead th,
+html body #mainApp #recordsTable thead th,
+html body #mainApp #editWorkflowContent table thead th {
+  border:1px solid #647f99!important;
+}
+html body #mainApp #entryRecordsTable tbody td,
+html body #mainApp #recordsTable tbody td,
+html body #mainApp #editWorkflowContent table tbody td {
+  border-bottom:1px solid #a6b7c8!important;
+}
+</style>
+
 </body></html>
