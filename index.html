@@ -2549,16 +2549,16 @@ function renderCustom3DBarChart_(hostId,entries){
   [0,.25,.5,.75,1].forEach(function(t){
     var x=plotRight-plotW*t;
     out.push('<line x1="'+x+'" y1="'+(top-8)+'" x2="'+x+'" y2="'+(height-bottom+1)+'" stroke="#d5e2ee" stroke-dasharray="4 5"/>');
-    out.push('<text class="chart-numeric" x="'+x+'" y="'+(height-13)+'" text-anchor="middle" fill="#17365d">'+esc(fmt(max*t))+'</text>');
+    out.push('<text class="chart-numeric" style="font-family:Arial Narrow,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;" x="'+x+'" y="'+(height-13)+'" text-anchor="middle" fill="#17365d">'+esc(fmt(max*t))+'</text>');
   });
   data.forEach(function(e,i){
     var val=Number(e.value)||0,w=Math.max(2,plotW*val/max),barH=25,y=top+i*rowH+(rowH-barH)/2,x=plotRight-w;
     var colors=['#168f9b','#2376b8','#258caa','#327f9b','#399c91'],color=colors[i%colors.length];
     out.push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+barH+'" rx="5" fill="'+color+'"><title>'+esc(e.label+': '+fmt(val)+' گرم')+'</title></rect>');
-    if(w>92)out.push('<text class="chart-numeric" x="'+(x+9).toFixed(1)+'" y="'+(y+18).toFixed(1)+'" text-anchor="start" fill="#ffffff">'+esc(fmt(val))+'</text>');
-    else out.push('<text class="chart-numeric" x="'+(x-8).toFixed(1)+'" y="'+(y+18).toFixed(1)+'" text-anchor="end" fill="#173b57">'+esc(fmt(val))+'</text>');
+    if(w>92)out.push('<text class="chart-numeric" style="font-family:Arial Narrow,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;" x="'+(x+9).toFixed(1)+'" y="'+(y+18).toFixed(1)+'" text-anchor="start" fill="#ffffff">'+esc(fmt(val))+'</text>');
+    else out.push('<text class="chart-numeric" style="font-family:Arial Narrow,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;" x="'+(x-8).toFixed(1)+'" y="'+(y+18).toFixed(1)+'" text-anchor="end" fill="#173b57">'+esc(fmt(val))+'</text>');
     var labelX=scrollWidth-rightPad,labelY=top+i*rowH+rowH/2+5;
-    out.push('<text class="chart-label" x="'+labelX+'" y="'+labelY+'" text-anchor="start" direction="rtl" unicode-bidi="plaintext" style="font-family:Calibri,Arial,sans-serif;font-size:13px;font-weight:700;fill:#17365d;white-space:pre;">'+esc(String(e.label==null?'':e.label))+'<title>'+esc(e.label)+'</title></text>');
+    out.push('<text class="chart-label" style="font-family:Calibri,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;" x="'+labelX+'" y="'+labelY+'" text-anchor="start" direction="rtl" unicode-bidi="plaintext" style="font-family:Calibri,Arial,sans-serif;font-size:13px;font-weight:700;fill:#17365d;white-space:pre;">'+esc(String(e.label==null?'':e.label))+'<title>'+esc(e.label)+'</title></text>');
   });
   host.style.width='100%';host.style.minWidth='0';host.style.maxWidth='100%';host.style.boxSizing='border-box';host.style.overflowX=scrollWidth>hostWidth?'auto':'hidden';host.style.overflowY='hidden';
   host.innerHTML='<svg class="custom-report-readable-chart" width="'+scrollWidth+'" height="'+height+'" viewBox="0 0 '+scrollWidth+' '+height+'" preserveAspectRatio="none" role="img" aria-label="نمودار میله‌ای افقی راست‌به‌چپ مجموع وزن ضایعات؛ '+data.length+' دسته">'+out.join('')+'</svg><div class="pareto-legend"><span><i class="pareto-key" style="background:#168f9b"></i>مجموع وزن ضایعات (گرم)</span></div>';
@@ -2607,7 +2607,7 @@ function renderCustomReportSection_(rows,dim,selected,prefix,sectionLabel,causes
   var entries=Object.keys(groups).map(function(k){return groups[k];}).sort(function(a,b){return b.total-a.total||a.label.localeCompare(b.label,'fa');});
   var head=document.getElementById(prefix+'Head'),body=document.getElementById(prefix+'Body');
   var headers=['ردیف',reportDimensionLabel(dim),'تعداد ضایعات'].concat(causes).concat(['جمع کل وزن (گرم)']);
-  if(head)head.innerHTML='<tr>'+headers.map(function(h,i){return '<th'+(i===headers.length-1?' class="bg-green"':'')+'>'+esc(h)+'</th>';}).join('')+'</tr>';
+  if(head)head.innerHTML='<tr>'+headers.map(function(h,i){return '<th'+(i===headers.length-1?' class="bg-green"':'')+' style="font-family:Calibri,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;text-align:center!important;">'+esc(h)+'</th>';}).join('')+'</tr>';
   var totalQuantity=0,totalWeight=0,totalCauseWeights={};
   causes.forEach(function(c){totalCauseWeights[causeKey(c)]=0;});
   entries.forEach(function(g){
@@ -2615,20 +2615,20 @@ function renderCustomReportSection_(rows,dim,selected,prefix,sectionLabel,causes
     causes.forEach(function(c){var ck=causeKey(c);totalCauseWeights[ck]+=(Number(g.weights[ck])||0);});
   });
   var detailRows=entries.map(function(g,i){
-    var cells=['<td class="numeric-cell">'+fmt(i+1)+'</td>','<td class="text-left">'+esc(g.label)+'</td>','<td class="numeric-cell">'+fmt(g.quantity)+'</td>'];
-    causes.forEach(function(c){cells.push('<td class="numeric-cell">'+fmt(g.weights[causeKey(c)]||0)+'</td>');});
-    cells.push('<td class="total numeric-cell">'+fmt(g.total)+'</td>');
+    var numericStyle='font-family:Arial Narrow,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;text-align:center!important;font-variant-numeric:tabular-nums!important;direction:ltr;';var textStyle='font-family:Calibri,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;text-align:center!important;';var cells=['<td class="numeric-cell" style="'+numericStyle+'">'+fmt(i+1)+'</td>','<td class="text-left" style="'+textStyle+'">'+esc(g.label)+'</td>','<td class="numeric-cell" style="'+numericStyle+'">'+fmt(g.quantity)+'</td>'];
+    causes.forEach(function(c){cells.push('<td class="numeric-cell" style="'+numericStyle+'">'+fmt(g.weights[causeKey(c)]||0)+'</td>');});
+    cells.push('<td class="total numeric-cell" style="'+numericStyle+'">'+fmt(g.total)+'</td>');
     return '<tr>'+cells.join('')+'</tr>';
   }).join('');
-  var totalCells=['<td colspan="2" class="total">جمع کل</td>','<td class="total numeric-cell">'+fmt(totalQuantity)+'</td>'];
-  causes.forEach(function(c){totalCells.push('<td class="total numeric-cell">'+fmt(totalCauseWeights[causeKey(c)]||0)+'</td>');});
-  totalCells.push('<td class="total numeric-cell">'+fmt(totalWeight)+'</td>');
+  var totalCells=['<td colspan="2" class="total" style="'+textStyle+'">جمع کل</td>','<td class="total numeric-cell" style="'+numericStyle+'">'+fmt(totalQuantity)+'</td>'];
+  causes.forEach(function(c){totalCells.push('<td class="total numeric-cell" style="'+numericStyle+'">'+fmt(totalCauseWeights[causeKey(c)]||0)+'</td>');});
+  totalCells.push('<td class="total numeric-cell" style="'+numericStyle+'">'+fmt(totalWeight)+'</td>');
   if(body)body.innerHTML=entries.length?detailRows+'<tr class="grand-total-row">'+totalCells.join('')+'</tr>':'<tr><td colspan="'+headers.length+'" style="text-align:center">برای این شیفت و فیلترها داده‌ای وجود ندارد.</td></tr>';
   var quantity=entries.reduce(function(a,g){return a+(Number(g.quantity)||0);},0);
   var weight=entries.reduce(function(a,g){return a+(Number(g.total)||0);},0);
   var recordCount=entries.reduce(function(a,g){return a+(Number(g.records)||0);},0);
   var summary=document.getElementById(prefix+'Summary');
-  if(summary)summary.innerHTML='<div class="custom-report-stat"><span>تعداد رکوردها</span><b>'+fmt(recordCount)+'</b></div><div class="custom-report-stat"><span>تعداد ضایعات</span><b>'+fmt(quantity)+'</b></div><div class="custom-report-stat"><span>جمع وزن ضایعات (گرم)</span><b>'+fmt(weight)+'</b></div>';
+  if(summary)summary.innerHTML='<div class="custom-report-stat"><span style="font-family:Calibri,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;">تعداد رکوردها</span><b style="font-family:Arial Narrow,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;direction:ltr;">'+fmt(recordCount)+'</b></div><div class="custom-report-stat"><span style="font-family:Calibri,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;">تعداد ضایعات</span><b style="font-family:Arial Narrow,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;direction:ltr;">'+fmt(quantity)+'</b></div><div class="custom-report-stat"><span style="font-family:Calibri,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;">جمع وزن ضایعات (گرم)</span><b style="font-family:Arial Narrow,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;direction:ltr;">'+fmt(weight)+'</b></div>';
   var chartTitle=document.getElementById(prefix+'ChartTitle');
   if(chartTitle){
     var sectionName=prefix==='customReport'?'گزارش کلی':(prefix==='dayCustomReport'?'گزارش شیفت روز':'گزارش شیفت شب');
