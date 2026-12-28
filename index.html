@@ -1234,9 +1234,14 @@ html body #entryTotal{font-size:80px!important;line-height:1.1!important;display
 <header class="waste-app-header">
   <h1>سامانه ثبت و کنترل ضایعات</h1>
   <div class="waste-header-clock" aria-label="تاریخ و ساعت">
-    <span id="wasteHeaderWeekday">در حال بارگذاری روز هفته</span>
-    <strong id="wasteHeaderDate">----</strong>
-    <time id="wasteHeaderTime" dir="ltr">--:--:--</time>
+    <div class="waste-header-clock-box waste-date-box" aria-label="تاریخ روز">
+      <span id="wasteHeaderWeekday">در حال بارگذاری روز هفته</span>
+      <strong id="wasteHeaderDate">----</strong>
+    </div>
+    <div class="waste-header-clock-box waste-time-box" aria-label="ساعت">
+      <span>ساعت</span>
+      <time id="wasteHeaderTime" dir="ltr">--:--:--</time>
+    </div>
   </div>
 </header>
 
@@ -8377,14 +8382,16 @@ html body #reportBuilder .dashboard-custom-report-card table#customReportTable>t
 </style>
 
 
-<style id="waste-v83-header-clock">
+<style id="waste-v85-separate-date-time-boxes">
 .waste-app-header{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
 .waste-app-header h1{margin:0}
-.waste-header-clock{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 16px;border:1px solid rgba(255,255,255,.24);border-radius:13px;background:rgba(255,255,255,.09);color:#fff;font-weight:700}
-.waste-header-clock span{color:#bae6fd;font-size:13px}
-.waste-header-clock strong{font-size:15px;letter-spacing:.4px}
-.waste-header-clock time{font-family:Arial Narrow,Arial,sans-serif;font-size:19px;font-weight:800;letter-spacing:1px;color:#fff;min-width:88px;text-align:center;font-variant-numeric:tabular-nums}
-@media(max-width:700px){.waste-app-header{padding:18px 12px;gap:12px}.waste-app-header h1{font-size:18px}.waste-header-clock{width:100%;gap:8px;padding:8px}.waste-header-clock time{font-size:17px}}
+.waste-header-clock{display:flex;align-items:stretch;justify-content:center;gap:10px;flex-wrap:nowrap;color:#fff;font-weight:700}
+.waste-header-clock-box{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:7px 13px;border:1px solid rgba(255,255,255,.34);border-radius:11px;background:rgba(255,255,255,.10);white-space:nowrap}
+.waste-header-clock-box span{color:#bae6fd;font-size:13px}
+.waste-header-clock-box strong{font-size:15px;letter-spacing:.4px}
+.waste-header-clock-box time{font-family:Arial Narrow,Arial,sans-serif;font-size:19px;font-weight:800;letter-spacing:1px;color:#fff;min-width:88px;text-align:center;font-variant-numeric:tabular-nums}
+.waste-time-box{min-width:150px}
+@media(max-width:700px){.waste-app-header{padding:18px 12px;gap:12px}.waste-app-header h1{font-size:18px}.waste-header-clock{width:auto;max-width:100%;gap:7px}.waste-header-clock-box{gap:7px;padding:7px 9px;min-height:44px}.waste-header-clock-box span{font-size:11px}.waste-header-clock-box strong{font-size:13px}.waste-header-clock-box time{font-size:16px;min-width:76px}.waste-time-box{min-width:126px}}
 </style>
 <script id="waste-v83-live-header-clock">
 (function(){
