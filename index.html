@@ -8286,4 +8286,43 @@ html body #reportBuilder #nightCustomReportTable td.total{color:#17365d!importan
 #reportBuilder #printCustomReportBtn:active{transform:translateY(1px)!important}
 </style>
 
+
+<style id="waste-v81-visible-horizontal-table-lines">
+/* Consistent visible horizontal and vertical gridlines across application tables */
+html body table,
+html body table thead,
+html body table tbody,
+html body table tfoot,
+html body table tr,
+html body table th,
+html body table td{
+ border-color:#17365d!important;
+}
+html body table{
+ border-collapse:collapse!important;
+ border-spacing:0!important;
+}
+html body table th,
+html body table td{
+ border-top:1px solid #17365d!important;
+ border-bottom:1px solid #17365d!important;
+}
+html body table thead th{
+ border-bottom:2px solid #17365d!important;
+}
+html body table tbody tr:last-child td,
+html body table tfoot td{
+ border-bottom:1px solid #17365d!important;
+}
+@media print{
+ html body table th,
+ html body table td{
+  border-top:1px solid #17365d!important;
+  border-bottom:1px solid #17365d!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+ }
+ html body table thead th{border-bottom:2px solid #17365d!important}
+}
+</style>
 </body></html>
