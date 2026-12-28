@@ -2834,7 +2834,92 @@ function exportExcel() {
     var sumQty=records.reduce(function(a,r){return a+num(r.quantity);},0);
     var causeSums=causes.map(function(c){var v=records.reduce(function(a,r){return a+exportCauseValue(r,c);},0);return '<td style="'+cellStyle+'font-weight:bold;background:#C6EFCE;">'+(v?fmt(v):'')+'</td>';}).join('');
     var footer='<tr><td colspan="7" style="'+cellStyle+'font-weight:bold;background:#D9E1F2;">جمع کل</td><td style="'+cellStyle+'font-weight:bold;">'+fmt(sumQty)+'</td>'+causeSums+'<td style="'+cellStyle+'font-weight:bold;background:#E2EFDA;">'+fmt(sumTotal)+'</td><td style="'+cellStyle+'"></td></tr>';
-    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\@";}</style>\n\n</head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table></body></html>';
+    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\@";}</style>\n\n</head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table>
+
+<style id="waste-v122-desktop-sidebar-layout">
+@media screen and (min-width:901px) and (pointer:fine){
+  html body #mainApp.wrap{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 138px!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+    align-items:start!important;
+    justify-content:stretch!important;
+    gap:14px!important;
+    width:min(1600px,calc(100% - 36px))!important;
+    max-width:none!important;
+    min-height:calc(100vh - 28px)!important;
+    margin:14px auto!important;
+    padding:16px!important;
+    box-sizing:border-box!important;
+  }
+  html body #mainApp.wrap>.notice{
+    grid-column:1 / -1!important;grid-row:1!important;
+    width:100%!important;min-width:0!important;margin:0 0 2px!important;
+    box-sizing:border-box!important;
+  }
+  html body #mainApp.wrap>nav.tabs{
+    grid-column:2!important;grid-row:2!important;
+    display:flex!important;position:sticky!important;top:14px!important;
+    flex-direction:column!important;flex-wrap:nowrap!important;
+    align-items:stretch!important;justify-content:flex-start!important;
+    gap:10px!important;width:138px!important;min-width:138px!important;
+    max-width:138px!important;height:max-content!important;max-height:calc(100vh - 58px)!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    margin:0!important;padding:12px 9px!important;
+    border:1px solid #9dbbd3!important;border-radius:18px!important;
+    background:linear-gradient(180deg,#082d50,#0b4774)!important;
+    box-shadow:0 8px 24px rgba(8,38,67,.18)!important;
+    box-sizing:border-box!important;
+  }
+  html body #mainApp.wrap>nav.tabs:before{display:none!important;content:none!important}
+  html body #mainApp.wrap>nav.tabs>.tab{
+    display:flex!important;position:relative!important;
+    flex:0 0 auto!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:7px!important;width:100%!important;min-width:0!important;
+    min-height:104px!important;margin:0!important;padding:10px 5px!important;
+    border:1px solid rgba(204,226,244,.9)!important;border-radius:13px!important;
+    background:linear-gradient(145deg,#fbfdff,#e6f1fa)!important;
+    color:#173b5b!important;text-align:center!important;
+    white-space:normal!important;font-size:13px!important;
+    line-height:1.35!important;font-weight:800!important;
+    box-shadow:0 2px 7px rgba(0,15,35,.12)!important;
+  }
+  html body #mainApp.wrap>nav.tabs>.tab:before{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 52px!important;width:52px!important;height:52px!important;
+    border:2px solid #b8d7ed!important;border-radius:50%!important;
+    background:linear-gradient(145deg,#0b4777,#087eae)!important;
+    color:#fff!important;font-size:25px!important;line-height:1!important;
+    box-shadow:0 3px 9px rgba(4,42,76,.25),inset 0 0 0 2px rgba(255,255,255,.12)!important;
+  }
+  html body #mainApp nav.tabs>.tab[data-tab="entry"]:before{content:"✎"!important}
+  html body #mainApp nav.tabs>.tab[data-tab="records"]:before{content:"▤"!important}
+  html body #mainApp nav.tabs>.tab[data-tab="dashboardManagement"]:before{content:"▥"!important}
+  html body #mainApp nav.tabs>.tab[data-tab="reportBuilder"]:before{content:"▧"!important}
+  html body #mainApp nav.tabs>.tab[data-tab="master"]:before{content:"⚙"!important}
+  html body #mainApp nav.tabs>.tab[data-tab="admin"]:before{content:"♙"!important}
+  html body #mainApp.wrap>nav.tabs>.tab.active{
+    border:2px solid #32b9c3!important;
+    background:linear-gradient(145deg,#d9f5f5,#c6e7f5)!important;
+    color:#07395d!important;box-shadow:0 0 0 3px rgba(39,180,190,.13)!important;
+  }
+  html body #mainApp.wrap>.panel{
+    grid-column:1!important;grid-row:2!important;
+    display:none!important;width:100%!important;min-width:0!important;
+    max-width:none!important;margin:0!important;padding:0!important;
+    box-sizing:border-box!important;
+  }
+  html body #mainApp.wrap>.panel.active{display:block!important}
+  html body #mainApp.wrap>.panel>.card{
+    width:100%!important;max-width:none!important;min-width:0!important;
+    margin:0 0 14px!important;box-sizing:border-box!important;
+  }
+  html body #mainApp.wrap>.mobile-page-toolbar{display:none!important}
+}
+</style>
+
+</body></html>';
     downloadBlob('\ufeff'+html,'application/vnd.ms-excel;charset=utf-8','گزارش-ضایعات.xls');
   } catch(e) { alert('تهیه فایل اکسل ناموفق بود: ' + (e.message || e)); }
 }
