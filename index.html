@@ -2528,40 +2528,31 @@ function renderCustom3DBarChart_(hostId,entries){
   var host=document.getElementById(hostId);if(!host)return;
   var data=(entries||[]).filter(function(e){return Number(e.value)>0;});
   if(!data.length){host.innerHTML='<div class="chart-empty">داده‌ای برای نمایش وجود ندارد</div>';return;}
-  /* Responsive SVG: the complete plot and labels remain inside the chart card. */
-  var width=900,top=34,bottom=48,plotLeft=220,plotRight=560,labelX=884,plotW=plotRight-plotLeft;
-  function labelLines(value){
-    var str=String(value==null?'':value),parts=[],line='';
-    str.split(/\s+/).forEach(function(word){
-      if(!word)return;
-      if((line+' '+word).trim().length>17&&line){parts.push(line);line=word;}
-      else line=(line+' '+word).trim();
-      while(line.length>19){parts.push(line.slice(0,19));line=line.slice(19);}
-    });
-    if(line)parts.push(line);
-    return parts.length?parts:[''];
-  }
-  var prepared=data.map(function(e){var lines=labelLines(e.label);return {entry:e,lines:lines,rowH:Math.max(48,lines.length*22+14)};});
+  /* HTML foreignObject delegates mixed Persian/Latin labels to the browser RTL layout engine. */
+  var width=900,top=34,bottom=52,plotLeft=220,plotRight=560,labelLeft=580,labelWidth=310,plotW=plotRight-plotLeft;
+  var prepared=data.map(function(e){
+    var label=String(e.label==null?'':e.label);
+    var approxLines=Math.max(1,Math.ceil(label.length/27));
+    return {entry:e,rowH:Math.max(58,Math.min(96,approxLines*23+20))};
+  });
   var height=top+prepared.reduce(function(sum,item){return sum+item.rowH;},0)+bottom;
   var max=Math.max.apply(null,data.map(function(e){return Number(e.value)||0;}))||1,out=[];
   [0,.25,.5,.75,1].forEach(function(t){
     var x=plotRight-plotW*t;
     out.push('<line x1="'+x+'" y1="'+(top-10)+'" x2="'+x+'" y2="'+(height-bottom+2)+'" stroke="#d5e2ee" stroke-dasharray="4 5"/>');
-    out.push('<text class="chart-numeric" x="'+x+'" y="'+(height-12)+'" text-anchor="middle" fill="#17365d">'+esc(fmt(max*t))+'</text>');
+    out.push('<text class="chart-numeric" x="'+x+'" y="'+(height-14)+'" text-anchor="middle" fill="#17365d">'+esc(fmt(max*t))+'</text>');
   });
   var yCursor=top;
   prepared.forEach(function(item,i){
     var e=item.entry,val=Number(e.value)||0,w=Math.max(2,plotW*val/max),barH=25,y=yCursor+(item.rowH-barH)/2,x=plotRight-w;
     var colors=['#168f9b','#2376b8','#258caa','#327f9b','#399c91'],color=colors[i%colors.length];
     out.push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+barH+'" rx="5" fill="'+color+'"><title>'+esc(e.label+': '+fmt(val)+' گرم')+'</title></rect>');
-    out.push('<text class="chart-numeric" x="'+Math.max(plotLeft-5,x-8)+'" y="'+(y+18)+'" text-anchor="end" fill="#173b57">'+esc(fmt(val))+'</text>');
-    var labelY=yCursor+(item.rowH-item.lines.length*22)/2+15;
-    var tspans=item.lines.map(function(line,k){return '<tspan x="'+labelX+'" dy="'+(k===0?0:22)+'">'+esc(line)+'</tspan>';}).join('');
-    out.push('<text class="chart-label" x="'+labelX+'" y="'+labelY+'" text-anchor="start" direction="rtl" unicode-bidi="plaintext" fill="#17365d"><title>'+esc(e.label)+'</title>'+tspans+'</text>');
+    if(w>92)out.push('<text class="chart-numeric" x="'+(x+9).toFixed(1)+'" y="'+(y+18).toFixed(1)+'" text-anchor="start" fill="#ffffff">'+esc(fmt(val))+'</text>');
+    else out.push('<text class="chart-numeric" x="'+(x-8).toFixed(1)+'" y="'+(y+18).toFixed(1)+'" text-anchor="end" fill="#173b57">'+esc(fmt(val))+'</text>');
+    out.push('<foreignObject x="'+labelLeft+'" y="'+(yCursor+2)+'" width="'+labelWidth+'" height="'+(item.rowH-4)+'"><div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;text-align:right;direction:rtl;unicode-bidi:plaintext;white-space:normal;overflow-wrap:anywhere;word-break:normal;font-family:Calibri,Arial,sans-serif;font-size:17px;font-weight:700;line-height:1.35;color:#17365d;">'+esc(e.label)+'</div></foreignObject>');
     yCursor+=item.rowH;
   });
-  host.style.width='100%';host.style.minWidth='0';host.style.maxWidth='100%';host.style.boxSizing='border-box';
-  host.style.overflow='hidden';
+  host.style.width='100%';host.style.minWidth='0';host.style.maxWidth='100%';host.style.boxSizing='border-box';host.style.overflow='hidden';
   host.innerHTML='<svg class="custom-report-readable-chart" width="100%" height="'+height+'" viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="xMidYMin meet" role="img" aria-label="نمودار میله‌ای افقی راست‌به‌چپ مجموع وزن ضایعات؛ '+data.length+' دسته">'+out.join('')+'</svg><div class="pareto-legend"><span><i class="pareto-key" style="background:#168f9b"></i>مجموع وزن ضایعات (گرم)</span></div>';
 }
 function buildCustomReportWithData_(){
