@@ -2832,7 +2832,33 @@ function exportExcel() {
     var sumQty=records.reduce(function(a,r){return a+num(r.quantity);},0);
     var causeSums=causes.map(function(c){var v=records.reduce(function(a,r){return a+exportCauseValue(r,c);},0);return '<td style="'+cellStyle+'font-weight:bold;background:#C6EFCE;">'+(v?fmt(v):'')+'</td>';}).join('');
     var footer='<tr><td colspan="7" style="'+cellStyle+'font-weight:bold;background:#D9E1F2;">جمع کل</td><td style="'+cellStyle+'font-weight:bold;">'+fmt(sumQty)+'</td>'+causeSums+'<td style="'+cellStyle+'font-weight:bold;background:#E2EFDA;">'+fmt(sumTotal)+'</td><td style="'+cellStyle+'"></td></tr>';
-    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\@";}</style></head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table></body></html>';
+    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\@";}</style>
+<style id="waste-global-calibri-bold-numeric-arial-narrow">
+/* Global typography: consistent bold Calibri across login and every application view. */
+html body,
+html body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon):not(ellipse):not(g):not(.material-icons):not(.material-symbols-outlined):not([class*="icon-font"]) {
+  font-family: Calibri, Arial, sans-serif !important;
+  font-weight: 700 !important;
+}
+/* Numeric data: compact Arial Narrow at 14px, without changing layout dimensions. */
+html body .numeric-cell,
+html body .cause-numeric-cell,
+html body .chart-numeric,
+html body .operator-suggestion-code,
+html body input[type="number"],
+html body input[inputmode="numeric"],
+html body input[inputmode="decimal"],
+html body .operator-code-field input,
+html body #entryRecordsTable td.numeric-cell,
+html body #recordsTable td.numeric-cell,
+html body #entryRecordsTable th.numeric-cell,
+html body #recordsTable th.numeric-cell {
+  font-family: "Arial Narrow", Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+</style>
+</head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table></body></html>';
     downloadBlob('\ufeff'+html,'application/vnd.ms-excel;charset=utf-8','گزارش-ضایعات.xls');
   } catch(e) { alert('تهیه فایل اکسل ناموفق بود: ' + (e.message || e)); }
 }
