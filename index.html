@@ -2728,8 +2728,8 @@ function renderPicker(base) {
   var pop = document.querySelector('[data-calendar="' + base + '"]'); if (!pop) return;
   var st = pickerState[pickerKey(base)] || getPickerDate(base); pickerState[pickerKey(base)] = st;
   var selected = getPickerDate(base); var max = daysInJalaliMonth(st.y, st.m);
-  var firstISO = jalaliToISO(st.y + "/" + st.m + "/1"); var start = firstISO ? new Date(firstISO + 'T12:00:00').getDay() : 0;
-  var week = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  var firstISO = jalaliToISO(st.y + "/" + st.m + "/1"); var start = firstISO ? (new Date(firstISO + 'T12:00:00').getDay() + 1) % 7 : 0;
+  var week = ['ش','ی','د','س','چ','پ','ج'];
   var html = '<div class="cal-head"><div class="cal-title">' + jalaliMonths[st.m - 1] + ' ' + String(st.y) + '</div><div class="cal-nav-stack"><button type="button" class="cal-nav" aria-label="ماه قبل" title="ماه قبل" data-cal-prev="' + base + '">↑</button><button type="button" class="cal-nav" aria-label="ماه بعد" title="ماه بعد" data-cal-next="' + base + '">↓</button></div></div>';
   html += '<div class="cal-week">' + week.map(function(x){return '<span>' + x + '</span>';}).join('') + '</div><div class="cal-days">';
   for (var i = 0; i < start; i++) html += '<span class="cal-empty"></span>';
