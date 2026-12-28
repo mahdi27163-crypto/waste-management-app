@@ -7446,4 +7446,45 @@ html body #editWorkflowContent .actions{white-space:nowrap!important}
   }
 }
 </style>
+<style id="waste-v133-explicit-field-span-sizing">
+/* Explicitly size each form field by its expected content; avoid fractional tracks. */
+@media screen and (min-width:901px){
+  html body #entryForm>.grid{
+    display:grid!important;
+    grid-template-columns:repeat(26,minmax(0,1fr))!important;
+    gap:14px 6px!important;
+    align-items:end!important;
+  }
+  html body #entryForm>.grid>.field:nth-child(1){grid-column:span 4!important}
+  html body #entryForm>.grid>.field:nth-child(2){grid-column:span 3!important}
+  html body #entryForm>.grid>.operator-code-field:nth-child(3){grid-column:span 2!important}
+  html body #entryForm>.grid>.field:nth-child(4){grid-column:span 4!important}
+  html body #entryForm>.grid>.station-field:nth-child(5){grid-column:span 3!important}
+  html body #entryForm>.grid>.machine-field:nth-child(6){grid-column:span 2!important}
+  html body #entryForm>.grid>.part-field:nth-child(7){grid-column:span 3!important}
+  html body #entryForm>.grid>.product-field:nth-child(8){grid-column:span 3!important}
+  html body #entryForm>.grid>.field:nth-child(9){grid-column:span 2!important}
+  html body #entryForm>.grid>.field{
+    min-width:0!important;max-width:none!important;width:100%!important;
+  }
+  html body #entryForm #personCode,
+  html body #entryForm #personName,
+  html body #entryForm #station,
+  html body #entryForm #machine,
+  html body #entryForm #part,
+  html body #entryForm #product,
+  html body #entryForm #quantity{
+    display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body #entryForm #personCode{text-align:center!important;padding-left:4px!important;padding-right:4px!important}
+  html body #entryForm #personName{font-size:14px!important}
+  html body #entryForm #station,
+  html body #entryForm #part,
+  html body #entryForm #product{
+    padding-left:6px!important;padding-right:6px!important;
+    font-size:13px!important;text-overflow:ellipsis!important;
+  }
+}
+</style>
 </body></html>
