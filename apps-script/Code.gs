@@ -81,8 +81,8 @@
             case 'listEditWorkflow': data = listWasteEditWorkflow_(session); break;
             case 'requestRecordEdit': requirePage_(session,'entry'); data = requestWasteRecordEdit_(session,body.id,body.reason); break;
             case 'reviewRecordEdit': requireAdmin_(session); data = reviewWasteRecordEdit_(session,body.requestId,body.decision,body.note); break;
-            case 'listRecords': data = listRecords_(session); break; // سوابق عادي: کاربر فقط رکوردهاي خودش، مدير همه
-            case 'listDashboardRecords': data = listDashboardRecords_(session); break; // داشبورد فقط‌خواندني مشترک براي همه کاربران واردشده
+            case 'listRecords': requirePage_(session,'records'); data = listRecords_(session); break; // سوابق عادي: کاربر فقط رکوردهاي خودش، مدير همه
+            case 'listDashboardRecords': requirePage_(session,'reports'); data = listDashboardRecords_(session); break; // داشبورد فقط‌خواندني مشترک براي همه کاربران واردشده
             case 'getMasterData': requireAnyPage_(session,['entry','reports']); data = getMasterData_(); break;
             case 'saveMasterData': requireAdmin_(session); data = saveMasterData_(body.master); break;
             case 'listDeletedRecords': requireAdmin_(session); data = listDeletedRecords_(); break;
