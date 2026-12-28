@@ -7525,4 +7525,44 @@ html body #editWorkflowContent .actions{white-space:nowrap!important}
   html body #entryForm #product{padding-left:4px!important;padding-right:4px!important;font-size:12px!important}
 }
 </style>
+
+<style id="waste-v136-override-specificity-fix">
+/* The main v120 layout selector overrode the earlier field sizing rules. */
+@media screen and (min-width:901px){
+  html body #mainApp #entry #entryForm>.grid{
+    display:grid!important;
+    grid-template-columns:108px 82px 64px 112px 92px 72px 100px 105px 78px!important;
+    grid-auto-flow:row!important;
+    justify-content:start!important;
+    align-items:end!important;
+    gap:8px 7px!important;
+  }
+  html body #mainApp #entry #entryForm>.grid>.field{
+    grid-column:auto!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;margin:0!important;
+  }
+  html body #mainApp #entry #entryForm #personCode,
+  html body #mainApp #entry #entryForm #personName,
+  html body #mainApp #entry #entryForm #station,
+  html body #mainApp #entry #entryForm #machine,
+  html body #mainApp #entry #entryForm #part,
+  html body #mainApp #entry #entryForm #product,
+  html body #mainApp #entry #entryForm #quantity{
+    display:block!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;box-sizing:border-box!important;
+    height:44px!important;min-height:44px!important;
+  }
+  html body #mainApp #entry #entryForm #personCode{
+    padding-left:3px!important;padding-right:3px!important;text-align:center!important;
+  }
+  html body #mainApp #entry #entryForm #personName{font-size:14px!important}
+  html body #mainApp #entry #entryForm #station,
+  html body #mainApp #entry #entryForm #part,
+  html body #mainApp #entry #entryForm #product{
+    padding-left:4px!important;padding-right:4px!important;
+    font-size:12px!important;text-overflow:ellipsis!important;
+  }
+}
+</style>
+
 </body></html>
