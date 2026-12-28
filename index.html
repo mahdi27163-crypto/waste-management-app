@@ -2614,8 +2614,10 @@ function renderCustomReportSection_(rows,dim,selected,prefix,sectionLabel,causes
     totalQuantity+=Number(g.quantity)||0;totalWeight+=Number(g.total)||0;
     causes.forEach(function(c){var ck=causeKey(c);totalCauseWeights[ck]+=(Number(g.weights[ck])||0);});
   });
+  var numericStyle='font-family:Arial Narrow,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;text-align:center!important;font-variant-numeric:tabular-nums!important;direction:ltr;';
+  var textStyle='font-family:Calibri,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;text-align:center!important;';
   var detailRows=entries.map(function(g,i){
-    var numericStyle='font-family:Arial Narrow,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;text-align:center!important;font-variant-numeric:tabular-nums!important;direction:ltr;';var textStyle='font-family:Calibri,Arial,sans-serif!important;font-size:13px!important;font-weight:700!important;text-align:center!important;';var cells=['<td class="numeric-cell" style="'+numericStyle+'">'+fmt(i+1)+'</td>','<td class="text-left" style="'+textStyle+'">'+esc(g.label)+'</td>','<td class="numeric-cell" style="'+numericStyle+'">'+fmt(g.quantity)+'</td>'];
+    var cells=['<td class="numeric-cell" style="'+numericStyle+'">'+fmt(i+1)+'</td>','<td class="text-left" style="'+textStyle+'">'+esc(g.label)+'</td>','<td class="numeric-cell" style="'+numericStyle+'">'+fmt(g.quantity)+'</td>'];
     causes.forEach(function(c){cells.push('<td class="numeric-cell" style="'+numericStyle+'">'+fmt(g.weights[causeKey(c)]||0)+'</td>');});
     cells.push('<td class="total numeric-cell" style="'+numericStyle+'">'+fmt(g.total)+'</td>');
     return '<tr>'+cells.join('')+'</tr>';
