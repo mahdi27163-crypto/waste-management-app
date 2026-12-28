@@ -2557,7 +2557,7 @@ function renderCustom3DBarChart_(hostId,entries){
     out.push('<text class="chart-numeric" x="'+Math.max(plotLeft-5,x-8)+'" y="'+(y+18)+'" text-anchor="end" fill="#173b57">'+esc(fmt(val))+'</text>');
     var labelY=yCursor+(item.rowH-item.lines.length*22)/2+15;
     var tspans=item.lines.map(function(line,k){return '<tspan x="'+labelX+'" dy="'+(k===0?0:22)+'">'+esc(line)+'</tspan>';}).join('');
-    out.push('<text class="chart-label" x="'+labelX+'" y="'+labelY+'" text-anchor="end" direction="rtl" unicode-bidi="plaintext" fill="#17365d"><title>'+esc(e.label)+'</title>'+tspans+'</text>');
+    out.push('<text class="chart-label" x="'+labelX+'" y="'+labelY+'" text-anchor="start" direction="rtl" unicode-bidi="plaintext" fill="#17365d"><title>'+esc(e.label)+'</title>'+tspans+'</text>');
     yCursor+=item.rowH;
   });
   host.style.width='100%';host.style.minWidth='0';host.style.maxWidth='100%';host.style.boxSizing='border-box';
