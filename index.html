@@ -2528,27 +2528,44 @@ function renderCustom3DBarChart_(hostId,entries){
   var host=document.getElementById(hostId);if(!host)return;
   var data=(entries||[]).filter(function(e){return Number(e.value)>0;});
   if(!data.length){host.innerHTML='<div class="chart-empty">داده‌ای برای نمایش وجود ندارد</div>';return;}
-  /* RTL horizontal bars: zero is on the right and bars extend leftward. */
-  var width=1200,rowH=48,top=28,bottom=44,height=top+data.length*rowH+bottom;
-  var plotLeft=390,plotRight=1080,labelX=1180,plotW=plotRight-plotLeft;
+  /* Keep a readable fixed-width canvas inside a horizontal scroller; wrap long RTL labels. */
+  var width=1160,top=34,bottom=52,plotLeft=300,plotRight=820,labelX=1135,plotW=plotRight-plotLeft;
+  function labelLines(value){
+    var str=String(value==null?'':value),parts=[],line='';
+    var words=str.split(/\s+/);
+    words.forEach(function(word){
+      if(!word)return;
+      if((line+' '+word).trim().length>20&&line){parts.push(line);line=word;}
+      else line=(line+' '+word).trim();
+      while(line.length>22){parts.push(line.slice(0,22));line=line.slice(22);}
+    });
+    if(line)parts.push(line);
+    return parts.length?parts:[''];
+  }
+  var prepared=data.map(function(e){var lines=labelLines(e.label);return {entry:e,lines:lines,rowH:Math.max(46,lines.length*21+16)};});
+  var height=top+prepared.reduce(function(sum,item){return sum+item.rowH;},0)+bottom;
   var max=Math.max.apply(null,data.map(function(e){return Number(e.value)||0;}))||1;
   var out=[];
   [0,.25,.5,.75,1].forEach(function(t){
     var x=plotRight-plotW*t;
-    out.push('<line x1="'+x+'" y1="'+(top-8)+'" x2="'+x+'" y2="'+(height-bottom+4)+'" stroke="#d5e2ee" stroke-dasharray="4 5"/>');
-    out.push('<text class="chart-numeric" x="'+x+'" y="'+(height-12)+'" text-anchor="middle" fill="#496779">'+esc(fmt(max*t))+'</text>');
+    out.push('<line x1="'+x+'" y1="'+(top-10)+'" x2="'+x+'" y2="'+(height-bottom+3)+'" stroke="#d5e2ee" stroke-dasharray="4 5"/>');
+    out.push('<text class="chart-numeric" x="'+x+'" y="'+(height-14)+'" text-anchor="middle" fill="#496779">'+esc(fmt(max*t))+'</text>');
   });
-  data.forEach(function(e,i){
-    var y=top+i*rowH+7,val=Number(e.value)||0,w=Math.max(2,plotW*val/max),barH=25,x=plotRight-w;
+  var yCursor=top;
+  prepared.forEach(function(item,i){
+    var e=item.entry,val=Number(e.value)||0,w=Math.max(2,plotW*val/max),barH=25,y=yCursor+(item.rowH-barH)/2,x=plotRight-w;
     var colors=['#168f9b','#2376b8','#258caa','#327f9b','#399c91'],color=colors[i%colors.length];
-    out.push('<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+barH+'" rx="5" fill="'+color+'"><title>'+esc(e.label+': '+fmt(val)+' گرم')+'</title></rect>');
-    out.push('<rect x="'+(plotRight-Math.min(5,w))+'" y="'+y+'" width="'+Math.min(5,w).toFixed(1)+'" height="'+barH+'" rx="2" fill="#0c596b" opacity=".55"/>');
+    out.push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+barH+'" rx="5" fill="'+color+'"><title>'+esc(e.label+': '+fmt(val)+' گرم')+'</title></rect>');
+    out.push('<rect x="'+(plotRight-Math.min(5,w))+'" y="'+y.toFixed(1)+'" width="'+Math.min(5,w).toFixed(1)+'" height="'+barH+'" rx="2" fill="#0c596b" opacity=".55"/>');
     out.push('<text class="chart-numeric" x="'+Math.max(plotLeft-8,x-9)+'" y="'+(y+18)+'" text-anchor="end" fill="#173b57">'+esc(fmt(val))+'</text>');
-    out.push('<text class="chart-label" x="'+labelX+'" y="'+(y+18)+'" text-anchor="end" direction="rtl" unicode-bidi="plaintext" fill="#334e68"><title>'+esc(e.label)+'</title>'+esc(e.label)+'</text>');
+    var labelY=yCursor+(item.rowH-(item.lines.length*21))/2+15;
+    var tspans=item.lines.map(function(line,k){return '<tspan x="'+labelX+'" dy="'+(k===0?0:21)+'">'+esc(line)+'</tspan>';}).join('');
+    out.push('<text class="chart-label" x="'+labelX+'" y="'+labelY+'" text-anchor="end" direction="rtl" unicode-bidi="plaintext" fill="#17365d"><title>'+esc(e.label)+'</title>'+tspans+'</text>');
+    yCursor+=item.rowH;
   });
   host.style.width='100%';host.style.minWidth='0';host.style.maxWidth='100%';
-  host.style.overflowX='auto';host.style.overflowY='visible';
-  host.innerHTML='<svg width="100%" height="auto" viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="xMidYMin meet" role="img" aria-label="نمودار میله‌ای افقی راست‌به‌چپ مجموع وزن ضایعات؛ '+data.length+' دسته">'+out.join('')+'</svg><div class="pareto-legend"><span><i class="pareto-key" style="background:#168f9b"></i>مجموع وزن ضایعات (گرم)</span></div>';
+  host.style.overflowX='auto';host.style.overflowY='visible';host.style.webkitOverflowScrolling='touch';
+  host.innerHTML='<svg class="custom-report-readable-chart" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="xMinYMin meet" role="img" aria-label="نمودار میله‌ای افقی راست‌به‌چپ مجموع وزن ضایعات؛ '+data.length+' دسته">'+out.join('')+'</svg><div class="pareto-legend"><span><i class="pareto-key" style="background:#168f9b"></i>مجموع وزن ضایعات (گرم)</span></div>';
 }
 function buildCustomReportWithData_(){
   var btn=document.getElementById('buildCustomReportBtn');
@@ -7747,5 +7764,14 @@ html body table tr{
 #reportBuilder .pareto-card .pareto-title{direction:rtl!important;text-align:center!important;white-space:normal!important;font-family:Calibri,Arial,sans-serif!important;font-size:15px!important;font-weight:700!important;line-height:1.7!important}
 #reportBuilder .pareto-chart svg text.chart-label{font-family:Calibri,Arial,sans-serif!important;font-size:14px!important;font-weight:700!important}
 #reportBuilder .pareto-chart svg text.chart-numeric{font-family:"Arial Narrow",Arial,sans-serif!important;font-size:15px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
+</style>
+
+<style id="waste-v156-readable-chart-labels">
+#reportBuilder .pareto-card{min-width:0!important;overflow:visible!important}
+#reportBuilder .pareto-chart{width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:visible!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}
+#reportBuilder .pareto-chart svg.custom-report-readable-chart{display:block!important;width:1160px!important;min-width:1160px!important;max-width:none!important;height:auto!important;overflow:visible!important}
+#reportBuilder .pareto-chart svg.custom-report-readable-chart text.chart-label{font-family:Calibri,Arial,sans-serif!important;font-size:16px!important;font-weight:700!important;fill:#17365d!important}
+#reportBuilder .pareto-chart svg.custom-report-readable-chart text.chart-numeric{font-family:"Arial Narrow",Arial,sans-serif!important;font-size:15px!important;font-weight:700!important;fill:#17365d!important}
+@media print{#reportBuilder .pareto-chart{overflow:visible!important}#reportBuilder .pareto-chart svg.custom-report-readable-chart{width:100%!important;min-width:0!important;max-width:100%!important}}
 </style>
 </body></html>
