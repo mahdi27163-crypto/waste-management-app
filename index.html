@@ -1928,19 +1928,19 @@ function buildTableHead(headId, causeNames) {
   // Build an explicit column grid so browser intrinsic text sizing cannot widen numeric columns.
   var table = head.closest('table');
   if (table) {
-    var widths = [48,104,82,70,132,132,76,138,150,82];
-    for (var wi = 0; wi < names.length; wi++) widths.push(82);
-    widths.push(88,240);
-    if (showOwner) widths.push(100);
-    else widths.push(100);
+    var widths = [44,82,54,54,88,82,62,86,92,58];
+    for (var wi = 0; wi < names.length; wi++) widths.push(58);
+    widths.push(68,118);
+    widths.push(showOwner ? 92 : 118);
     var oldCols = table.querySelector('colgroup');
     if (oldCols) oldCols.remove();
     var colgroup = document.createElement('colgroup');
     colgroup.innerHTML = widths.map(function(w){ return '<col style="width:' + w + 'px">'; }).join('');
     table.insertBefore(colgroup, table.firstChild);
-    table.style.setProperty('table-layout','fixed','important');
-    table.style.setProperty('width', widths.reduce(function(a,b){return a+b;},0) + 'px','important');
-    table.style.setProperty('min-width', widths.reduce(function(a,b){return a+b;},0) + 'px','important');
+    table.style.setProperty('table-layout','auto','important');
+    table.style.setProperty('width','max-content','important');
+    table.style.setProperty('min-width','100%','important');
+    table.style.removeProperty('max-width');
   }
   head.innerHTML = '<tr>' +
     '<th rowspan="2" class="numeric-cell">ردیف</th><th rowspan="2">تاریخ ثبت</th><th rowspan="2">شیفت کاری</th><th rowspan="2" class="numeric-cell">کد</th><th rowspan="2">نام اپراتور</th><th rowspan="2">ایستگاه</th><th rowspan="2" class="numeric-cell">کد دستگاه</th>' +
@@ -1994,6 +1994,32 @@ function renderExcelLikeTable(bodyId, footId, records, showActions, recordCountI
     var sumAll = records.reduce(function(s, r){return s + total(r);}, 0);
     document.getElementById(recordCountId).textContent = "تعداد سوابق: " + fmt(records.length) + " | جمع کل: " + fmt(sumAll) + " گرم";
   }
+  fitWasteRecordTable(bodyId === 'recordsBody' ? 'recordsTable' : 'entryRecordsTable');
+}
+function fitWasteRecordTable(tableId){
+  var table=document.getElementById(tableId);
+  if(!table)return;
+  var cols=table.querySelectorAll('colgroup col');
+  if(!cols.length)return;
+  var rows=Array.prototype.slice.call(table.querySelectorAll('thead tr,tbody tr')).slice(0,42);
+  var count=cols.length;
+  for(var c=0;c<count;c++){
+    var maxChars=0, numeric=false;
+    rows.forEach(function(row){
+      var cells=Array.prototype.slice.call(row.children);
+      var cell=cells[c];
+      if(!cell)return;
+      if(cell.classList && cell.classList.contains('numeric-cell'))numeric=true;
+      var txt=(cell.innerText||cell.textContent||'').trim();
+      maxChars=Math.max(maxChars,txt.length);
+    });
+    var cap=(c===0||c===2||c===3||c===6||c===9)?68:((c>=10 && c<count-3)?72:((c===count-2)?150:((c===count-1)?138:142)));
+    var estimate=Math.max(42,Math.min(cap,Math.ceil(maxChars*6.2+18)));
+    if(numeric)estimate=Math.min(estimate,72);
+    cols[c].style.width=estimate+'px';
+  }
+  table.style.width='max-content';
+  table.style.minWidth='100%';
 }
 
 function isRecordEditable(record){
@@ -7186,5 +7212,45 @@ html body #editWorkflowContent table tbody tr:nth-child(even){background:#f0f5f9
 html body #editWorkflowContent table tbody tr:nth-child(odd){background:#fff!important}
 html body #editWorkflowContent .actions{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;justify-content:center!important}
 html body #editWorkflowContent .actions button{white-space:nowrap!important;font:700 12px Calibri,Arial,sans-serif!important;padding:7px 10px!important}
+</style>
+
+<style id="waste-v127-content-fit-contained-tables">
+/* Keep the table frame inside the page; only the table contents may scroll horizontally. */
+html,body,#mainApp,#mainApp .panel,#mainApp .card{min-width:0!important;max-width:100%!important}
+html body #mainApp .table-wrap,
+html body #editWorkflowContent .table-wrap{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;
+  box-sizing:border-box!important;
+}
+html body #entryRecordsTable,html body #recordsTable{
+  table-layout:auto!important;width:max-content!important;min-width:100%!important;
+  max-width:none!important;
+}
+html body #entryRecordsTable th,html body #entryRecordsTable td,
+html body #recordsTable th,html body #recordsTable td{
+  min-width:0!important;max-width:150px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  padding:7px 7px!important;box-sizing:border-box!important;
+}
+html body #entryRecordsTable th:nth-child(1),html body #entryRecordsTable td:nth-child(1),
+html body #recordsTable th:nth-child(1),html body #recordsTable td:nth-child(1){max-width:48px!important}
+html body #entryRecordsTable th:nth-child(2),html body #entryRecordsTable td:nth-child(2),
+html body #recordsTable th:nth-child(2),html body #recordsTable td:nth-child(2){max-width:88px!important}
+html body #entryRecordsTable th:nth-child(3),html body #entryRecordsTable td:nth-child(3),
+html body #recordsTable th:nth-child(3),html body #recordsTable td:nth-child(3){max-width:60px!important}
+html body #entryRecordsTable th:nth-child(10),html body #entryRecordsTable td:nth-child(10),
+html body #recordsTable th:nth-child(10),html body #recordsTable td:nth-child(10){max-width:64px!important}
+html body #entryRecordsTable td.text-left,html body #recordsTable td.text-left{max-width:150px!important}
+html body #editWorkflowContent table{width:max-content!important;min-width:100%!important;max-width:none!important;table-layout:auto!important}
+html body #editWorkflowContent table th,html body #editWorkflowContent table td{
+  min-width:0!important;max-width:160px!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;padding:8px 9px!important;
+}
+html body #editWorkflowContent .actions{white-space:nowrap!important}
+@media(min-width:901px){
+  html body #mainApp.wrap{min-width:0!important;max-width:100%!important}
+  html body #mainApp.wrap>.panel,html body #mainApp.wrap>section,html body #mainApp.wrap>main{min-width:0!important;max-width:100%!important}
+}
 </style>
 </body></html>
