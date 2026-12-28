@@ -6983,4 +6983,42 @@ html body #mainApp #entryForm #entryTotal{font-size:58px!important}
 }
 </style>
 
+
+<style id="waste-v124-maximize-table-area">
+@media screen and (min-width:901px) and (pointer:fine){
+  html body #mainApp.wrap{
+    width:calc(100% - 12px)!important;
+    max-width:none!important;
+    margin:12px 6px 12px auto!important;
+    padding:12px 0 12px 12px!important;
+    grid-template-columns:minmax(0,1fr) 112px!important;
+    column-gap:5px!important;
+  }
+  html body #mainApp.wrap>nav.tabs{
+    grid-column:2!important;
+    justify-self:end!important;
+    width:112px!important;min-width:112px!important;max-width:112px!important;
+    margin:0!important;padding:9px 6px!important;
+    right:0!important;
+  }
+  html body #mainApp.wrap>nav.tabs>.tab{
+    min-height:94px!important;padding:8px 3px!important;
+    font-size:12px!important;
+  }
+  html body #mainApp.wrap>nav.tabs>.tab:before{
+    flex-basis:46px!important;width:46px!important;height:46px!important;
+    font-size:22px!important;
+  }
+  html body #mainApp.wrap>.panel,
+  html body #mainApp.wrap>section,
+  html body #mainApp.wrap>main{
+    min-width:0!important;width:100%!important;
+  }
+  html body #mainApp.wrap .table-wrap{
+    width:100%!important;max-width:100%!important;
+    overflow-x:auto!important;overscroll-behavior-x:contain!important;
+  }
+}
+</style>
+
 </body></html>
