@@ -1488,7 +1488,9 @@ var db = loadDB();
 var dashboardRecords = [];
 var DASHBOARD_CACHE_KEY = 'wasteAppDashboardCache_v1';
 var auth = null, apiUrl = 'https://script.google.com/macros/s/AKfycbzwWkr84HPTcXMP9b7pPuArU5ND_fZncRJwwtBfLAvBLsrj7JRAAwInH90lr22BoDsK/exec';
-localStorage.setItem(API_KEY, apiUrl);
+// The API URL is already configured in code; caching it is optional.
+// A full browser storage quota must not stop the application script from starting.
+try { localStorage.setItem(API_KEY, apiUrl); } catch (storageError) { console.warn('Could not cache API URL:', storageError); }
 var syncQueue = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
 var suppressQueue = false;
 var syncInFlight = null;
