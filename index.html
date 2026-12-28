@@ -3239,7 +3239,7 @@ function doLogin(){
   }
   if(!navigator.onLine){enterOffline();return;}
   apiCall('login',{username:username,password:password}).then(function(data){
-    setAuth({username:data.username,role:data.role,permissions:data.permissions||['entry'],token:data.token});
+    setAuth({username:data.username,role:data.role,permissions:Array.isArray(data.permissions)?data.permissions:[],token:data.token});
     // Cache a one-way, salted password verifier for secure offline login.
     return saveOfflineCredential(username,password).catch(function(err){console.warn('Offline credential cache:',err);return false;}).then(function(){
       if(auth.role!=='admin') {
@@ -3498,14 +3498,14 @@ function editUser(username,currentRole){
   var permissions=[];
   if(row) permissions=Array.from(row.querySelectorAll('input[data-perm]:checked')).map(function(x){return x.dataset.perm;});
   if(role==='admin') permissions=['entry','records','reports','master'];
-  if(role==='user'&&!permissions.length) permissions=['entry'];
+  // A regular user receives no page access until the administrator explicitly grants it.
   if(!confirm('اطلاعات حساب «'+username+'» ویرایش شود؟'))return;
   apiCall('updateUser',{username:username,newUsername:newUsername,role:role,password:password,permissions:permissions}).then(function(){alert('اطلاعات کاربر به‌روزرسانی شد.');refreshUsers();}).catch(function(e){alert(e.message);});
 }
 
 function saveUserPermissions(username,button){
   var row=button.closest('tr'), permissions=Array.from(row.querySelectorAll('input[data-perm]:checked')).map(function(x){return x.dataset.perm;});
-  if(!permissions.length){alert('حداقل یک دسترسی انتخاب کنید.');return;}
+  if(!confirm(permissions.length?'مجوزهای انتخاب‌شده برای این کاربر ذخیره شود؟':'تمام دسترسی‌های این کاربر لغو شود؟'))return;
   apiCall('setUserPermissions',{username:username,permissions:permissions}).then(function(){alert('ذخیره شد.');refreshUsers();}).catch(function(e){alert(e.message);});
 }
 
