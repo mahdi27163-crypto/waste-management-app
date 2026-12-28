@@ -8085,10 +8085,10 @@ html body #reportBuilder #nightCustomReportTable td.total{color:#17365d!importan
   height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;
   overflow:visible!important;zoom:.68!important;break-inside:auto!important;page-break-inside:auto!important;
  }
- #wasteInspectorPrintHost>#wasteAllReportPage{break-before:auto!important;page-break-before:auto!important;break-after:page!important;page-break-after:always!important}
- #wasteInspectorPrintHost>#wasteDayReportPage{break-before:page!important;page-break-before:always!important;break-after:page!important;page-break-after:always!important}
+ #wasteInspectorPrintHost>#wasteAllReportPage{break-before:auto!important;page-break-before:auto!important;break-after:auto!important;page-break-after:auto!important}
+ #wasteInspectorPrintHost>#wasteDayReportPage{break-before:page!important;page-break-before:always!important;break-after:auto!important;page-break-after:auto!important}
  #wasteInspectorPrintHost>#wasteNightReportPage{break-before:page!important;page-break-before:always!important;break-after:auto!important;page-break-after:auto!important}
- #wasteInspectorPrintHost .waste-print-page-title{display:block!important;text-align:center!important;margin:0 0 3mm!important;color:#111!important;font-family:Tahoma,Arial,sans-serif!important}
+ #wasteInspectorPrintHost .panel{display:block!important;visibility:visible!important;position:relative!important;opacity:1!important}\n #wasteInspectorPrintHost .waste-print-page-title{display:block!important;text-align:center!important;margin:0 0 3mm!important;color:#111!important;font-family:Tahoma,Arial,sans-serif!important}
  #wasteInspectorPrintHost .waste-print-page-title h2{font-size:14pt!important;margin:0 0 1mm!important}
  #wasteInspectorPrintHost .waste-print-page-title p{font-size:7.5pt!important;margin:0!important}
  #wasteInspectorPrintHost .custom-report-summary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:1mm 0!important;gap:1mm!important}
@@ -8129,28 +8129,30 @@ html body #reportBuilder #nightCustomReportTable td.total{color:#17365d!importan
  #wasteInspectorPrintHost .pareto-chart{max-height:none!important;height:auto!important;overflow:visible!important}
 }
 </style>
-<script id="waste-v73-print-data-preservation">
+<script id="waste-v74-print-controller">
 (function(){
  'use strict';
  function install(){
   var old=document.getElementById('printCustomReportBtn');
-  if(!old||old.dataset.wasteV73Bound==='1')return;
-  var button=old.cloneNode(true);old.parentNode.replaceChild(button,old);button.dataset.wasteV73Bound='1';
+  if(!old||old.dataset.wasteV74Bound==='1')return;
+  var button=old.cloneNode(true);old.parentNode.replaceChild(button,old);button.dataset.wasteV74Bound='1';
   var host=null,timer=null;
-  function makePage(id,title,source,meta){
-   var section=document.createElement('section');section.className='report-page-print';section.id=id;
+  function makePage(id,title,source,meta,removeShiftSections){
+   var page=document.createElement('section');page.className='report-page-print';page.id=id;
    var header=document.createElement('div');header.className='waste-print-page-title';
    var h=document.createElement('h2');h.textContent=title;header.appendChild(h);
-   var p=document.createElement('p');p.textContent=meta;header.appendChild(p);section.appendChild(header);
+   var p=document.createElement('p');p.textContent=meta;header.appendChild(p);page.appendChild(header);
    var clone=source.cloneNode(true);
-   /* Copy the live rendered table contents explicitly; do not rely on cloned DOM state. */
+   clone.style.setProperty('display','block','important');
+   clone.style.setProperty('visibility','visible','important');
+   if(removeShiftSections)clone.querySelectorAll('#dayCustomReportSection,#nightCustomReportSection').forEach(function(el){el.remove();});
    ['customReportTable','dayCustomReportTable','nightCustomReportTable'].forEach(function(tableId){
     var live=document.getElementById(tableId),copy=clone.querySelector('#'+tableId);
     if(live&&copy){copy.innerHTML=live.innerHTML;copy.className=live.className;copy.style.cssText=live.style.cssText;}
    });
    clone.querySelectorAll('button,input,select,label,.custom-report-controls,.actions,.custom-report-scrollbar-v81,.custom-chart-scroll-controls-v80').forEach(function(el){el.remove();});
    clone.querySelectorAll('[id]').forEach(function(el){el.removeAttribute('id');});
-   section.appendChild(clone);return section;
+   page.appendChild(clone);return page;
   }
   function cleanup(){
    if(timer){clearTimeout(timer);timer=null;}
@@ -8161,17 +8163,16 @@ html body #reportBuilder #nightCustomReportTable td.total{color:#17365d!importan
   function onFocus(){setTimeout(function(){if(!document.hidden)cleanup();},500);}
   function onVisibility(){if(!document.hidden)setTimeout(cleanup,350);}
   button.addEventListener('click',function(){
-   var report=document.getElementById('reportBuilder'),overall=document.querySelector('#reportBuilder .dashboard-custom-report-card');
+   var report=document.getElementById('reportBuilder');
    var day=document.getElementById('dayCustomReportSection'),night=document.getElementById('nightCustomReportSection');
-   if(!report||!overall||!day||!night||report.dataset.customReportReady!=='1'){alert('ابتدا گزارش را با دکمه «ساخت گزارش» آماده کنید.');return;}
+   if(!report||!day||!night||report.dataset.customReportReady!=='1'){alert('ابتدا گزارش را با دکمه «ساخت گزارش» آماده کنید.');return;}
    if(host)cleanup();
    try{
     host=document.createElement('div');host.id='wasteInspectorPrintHost';host.className='waste-inspector-print-host';
     var meta='فیلترهای انتخاب‌شده در گزارش';
-    var all=makePage('wasteAllReportPage','گزارش کلی ضایعات',overall,meta);
-    var dayPage=makePage('wasteDayReportPage','گزارش شیفت روز',day,meta);
-    var nightPage=makePage('wasteNightReportPage','گزارش شیفت شب',night,meta);
-    host.appendChild(all);host.appendChild(dayPage);host.appendChild(nightPage);
+    host.appendChild(makePage('wasteAllReportPage','گزارش کلی ضایعات',report,meta,true));
+    host.appendChild(makePage('wasteDayReportPage','گزارش شیفت روز',day,meta,false));
+    host.appendChild(makePage('wasteNightReportPage','گزارش شیفت شب',night,meta,false));
     document.body.appendChild(host);document.body.classList.add('waste-inspector-print-active');void host.offsetHeight;
     window.addEventListener('afterprint',cleanup);window.addEventListener('focus',onFocus);document.addEventListener('visibilitychange',onVisibility);
     var nativeAndroid=/Android/i.test(navigator.userAgent||'')&&window.WasteApp&&typeof window.WasteApp.printDashboardPdf==='function';
