@@ -6576,11 +6576,17 @@ html body.custom-report-printing #reportBuilder .pareto-card{
       void report.offsetHeight;
       var chart=document.getElementById('customReportChart');
       if(chart)void chart.offsetHeight;
-      if(!window.WasteApp||typeof window.WasteApp.printDashboardPdf!=='function'){
-        cleanup();alert('ارتباط چاپ بومی اندروید برقرار نیست.');return;
-      }
       try{
-        window.WasteApp.printDashboardPdf('گزارش ضایعات');
+        /* Desktop Chrome/Edge uses the browser print dialog; only Android WebView uses the native bridge. */
+        var androidNativePrint=/Android/i.test(navigator.userAgent||'') &&
+          window.WasteApp && typeof window.WasteApp.printDashboardPdf==='function';
+        if(androidNativePrint){
+          window.WasteApp.printDashboardPdf('گزارش ضایعات');
+        }else if(typeof window.print==='function'){
+          window.print();
+        }else{
+          cleanup();alert('قابلیت چاپ مرورگر در این محیط در دسترس نیست.');return;
+        }
       }catch(e){cleanup();alert('بازکردن چاپ/PDF ناموفق بود: '+(e&&e.message?e.message:'خطای نامشخص'));}
     });
   }
