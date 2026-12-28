@@ -8164,6 +8164,35 @@ html body #reportBuilder #nightCustomReportTable td.total{color:#17365d!importan
  body.waste-v76-printing #reportBuilder #nightCustomReportSection>h3{display:block!important;text-align:center!important;margin:0 0 2mm!important}
 }
 </style>
+<style id="waste-v77-overview-chart-flow">
+@media print{
+ body.waste-v76-printing #reportBuilder>.report-builder-page>.dashboard-custom-report-card>.pareto-card:first-of-type,
+ body.waste-v76-printing #reportBuilder .dashboard-custom-report-card>.pareto-card{
+  display:block!important;
+  break-before:auto!important;
+  page-break-before:auto!important;
+  break-inside:auto!important;
+  page-break-inside:auto!important;
+  margin-top:1mm!important;
+  padding:1mm!important;
+ }
+ body.waste-v76-printing #reportBuilder .dashboard-custom-report-card>.pareto-card .pareto-chart{
+  height:48mm!important;
+  max-height:48mm!important;
+  overflow:visible!important;
+ }
+ body.waste-v76-printing #reportBuilder .dashboard-custom-report-card>.pareto-card .pareto-chart>svg{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:46mm!important;
+  max-height:46mm!important;
+  object-fit:contain!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+ }
+}
+</style>
 <script id="waste-v76-single-print-controller">
 (function(){
  'use strict';
