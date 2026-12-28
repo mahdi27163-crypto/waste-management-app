@@ -2951,7 +2951,54 @@ function exportExcel() {
     var sumQty=records.reduce(function(a,r){return a+num(r.quantity);},0);
     var causeSums=causes.map(function(c){var v=records.reduce(function(a,r){return a+exportCauseValue(r,c);},0);return '<td style="'+cellStyle+'font-weight:bold;background:#C6EFCE;">'+(v?fmt(v):'')+'</td>';}).join('');
     var footer='<tr><td colspan="8" style="'+cellStyle+'font-weight:bold;background:#D9E1F2;">جمع کل</td><td style="'+cellStyle+'font-weight:bold;">'+fmt(sumQty)+'</td>'+causeSums+'<td style="'+cellStyle+'font-weight:bold;background:#E2EFDA;">'+fmt(sumTotal)+'</td><td style="'+cellStyle+'"></td></tr>';
-    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\@";}</style>\n\n</head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table>\n\n</body></html>';
+    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\@";}</style>\n\n</head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table>\n\n
+<style id="waste-v79-report-builder-contrast">
+/* کنتراست واضح‌تر برای کارت و فیلترهای گزارش‌ساز */
+#reportBuilder .dashboard-custom-report-card{
+  border:2px solid #8298b3!important;
+  box-shadow:0 2px 9px rgba(20,48,82,.08)!important;
+}
+#reportBuilder .custom-report-controls>.field{
+  border:1.5px solid #8b9db2!important;
+  border-radius:10px!important;
+  padding:9px!important;
+  background:#f8fafc!important;
+  min-width:0!important;
+}
+#reportBuilder .custom-report-controls>.field>label{
+  color:#173b67!important;
+  font-weight:800!important;
+}
+#reportBuilder .custom-report-controls input,
+#reportBuilder .custom-report-controls select,
+#reportBuilder .custom-report-controls .date-display{
+  border:1.5px solid #71869f!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  box-shadow:inset 0 1px 2px rgba(15,35,60,.05)!important;
+}
+#reportBuilder .custom-report-controls input:focus,
+#reportBuilder .custom-report-controls select:focus,
+#reportBuilder .custom-report-controls .date-display:focus{
+  border-color:#1769aa!important;
+  outline:2px solid rgba(23,105,170,.16)!important;
+  outline-offset:1px!important;
+}
+#reportBuilder #printCustomReportBtn{
+  background:linear-gradient(135deg,#1769aa 0%,#123f78 100%)!important;
+  color:#fff!important;
+  border:1px solid #103765!important;
+  font-weight:800!important;
+  box-shadow:0 3px 8px rgba(18,63,120,.24)!important;
+}
+#reportBuilder #printCustomReportBtn:hover{
+  background:linear-gradient(135deg,#2184cf 0%,#174f91 100%)!important;
+  box-shadow:0 4px 11px rgba(18,63,120,.3)!important;
+}
+#reportBuilder #printCustomReportBtn:active{transform:translateY(1px)!important}
+</style>
+
+</body></html>';
     downloadBlob('\ufeff'+html,'application/vnd.ms-excel;charset=utf-8','گزارش-ضایعات.xls');
   } catch(e) { alert('تهیه فایل اکسل ناموفق بود: ' + (e.message || e)); }
 }
