@@ -2479,7 +2479,7 @@ function customReportDimensionValue_(r,dim){
     if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(iso))return dim==='month'?'بدون ماه':'بدون هفته';
     var parts=iso.split('-').map(Number),dateMs=Date.UTC(parts[0],parts[1]-1,parts[2],12);
     var jp=jalaliParts(new Date(dateMs)),jy=jp.year,jm=jp.month;
-    if(dim==='month')return {key:jy+'-'+String(jm).padStart(2,'0'),label:jalaliMonths[jm-1]+' '+jy};
+    if(dim==='month')return {key:jy+'-'+String(jm).padStart(2,'0'),label:String(jm).padStart(2,'0')+' - '+jalaliMonths[jm-1]+' '+jy};
     // Weeks are Saturday through Friday. The week is identified by its Saturday.
     var date=new Date(dateMs),daysSinceSaturday=(date.getUTCDay()+1)%7;
     var saturdayMs=dateMs-daysSinceSaturday*86400000,saturday=new Date(saturdayMs);
