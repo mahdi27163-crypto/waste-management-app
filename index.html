@@ -7487,4 +7487,49 @@ html body #editWorkflowContent .actions{white-space:nowrap!important}
   }
 }
 </style>
+
+<style id="waste-v134-compact-field-sizing">
+/* Compact one-row desktop form: narrower operator code and selectors, modestly wider operator name. */
+@media screen and (min-width:901px){
+  html body #entryForm>.grid{
+    display:grid!important;
+    grid-template-columns:
+      minmax(0,1.15fr)
+      minmax(0,.92fr)
+      minmax(0,.58fr)
+      minmax(0,1.12fr)
+      minmax(0,.82fr)
+      minmax(0,.68fr)
+      minmax(0,.84fr)
+      minmax(0,.88fr)
+      minmax(0,.68fr)!important;
+    gap:10px 7px!important;
+    align-items:end!important;
+  }
+  html body #entryForm>.grid>.field,
+  html body #entryForm>.grid>.operator-code-field,
+  html body #entryForm>.grid>.station-field,
+  html body #entryForm>.grid>.machine-field,
+  html body #entryForm>.grid>.part-field,
+  html body #entryForm>.grid>.product-field{
+    grid-column:span 1!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+  }
+  html body #entryForm #personCode,
+  html body #entryForm #personName,
+  html body #entryForm #station,
+  html body #entryForm #machine,
+  html body #entryForm #part,
+  html body #entryForm #product,
+  html body #entryForm #quantity{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;height:46px!important;min-height:46px!important;
+  }
+  html body #entryForm #personCode{padding-left:3px!important;padding-right:3px!important;text-align:center!important}
+  html body #entryForm #personName{font-size:14px!important}
+  html body #entryForm #station,
+  html body #entryForm #part,
+  html body #entryForm #product{padding-left:5px!important;padding-right:5px!important;font-size:13px!important}
+}
+</style>
 </body></html>
