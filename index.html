@@ -3931,12 +3931,12 @@ html body #recordsTable td:nth-child(8){min-width:95px!important}
 
 
 <style id="waste-global-calibri-bold-numeric-arial-narrow">
-/* Applied at the end of the document so later page-specific rules cannot override the requested typography. */
+/* Global application typography, including login and all views. */
 html body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon):not(ellipse):not(g):not(.material-icons):not(.material-symbols-outlined):not([class*="icon-font"]) {
   font-family: Calibri, Arial, sans-serif !important;
   font-weight: 700 !important;
 }
-/* Numeric values: Arial Narrow, bold, 14px. Preserve the oversized entry total display. */
+/* Numeric values only: retain the existing dimensions of text cells and the entry-total display. */
 html body input[type="number"],
 html body input[inputmode="numeric"],
 html body input[inputmode="decimal"],
@@ -3945,17 +3945,24 @@ html body .cause-numeric-cell,
 html body .chart-numeric,
 html body .operator-suggestion-code,
 html body .operator-code-field input,
-html body #entryRecordsTable td,
-html body #recordsTable td,
-html body #entryRecordsTable th,
-html body #recordsTable th {
+html body #entryRecordsTable td.numeric-cell,
+html body #recordsTable td.numeric-cell,
+html body #entryRecordsTable th.numeric-cell,
+html body #recordsTable th.numeric-cell,
+html body #entryRecordsTable td.total,
+html body #recordsTable td.total,
+html body #entryRecordsTable td:nth-child(1),
+html body #recordsTable td:nth-child(1),
+html body #entryRecordsTable td:nth-child(2),
+html body #recordsTable td:nth-child(2),
+html body #entryRecordsTable td:nth-child(3),
+html body #recordsTable td:nth-child(3),
+html body #entryRecordsTable td:nth-child(6),
+html body #recordsTable td:nth-child(6),
+html body #entryRecordsTable td:nth-child(9),
+html body #recordsTable td:nth-child(9) {
   font-family: "Arial Narrow", Arial, sans-serif !important;
   font-size: 14px !important;
-  font-weight: 700 !important;
-}
-html body #entryRecordsTable td:not(:has(.text-cell)),
-html body #recordsTable td:not(:has(.text-cell)) {
-  font-family: "Arial Narrow", Arial, sans-serif !important;
   font-weight: 700 !important;
 }
 </style>
