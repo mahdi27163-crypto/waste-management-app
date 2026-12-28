@@ -7254,353 +7254,67 @@ html body #editWorkflowContent .actions{white-space:nowrap!important}
 }
 </style>
 
-<style id="waste-v128-entry-field-proportions">
-/* Entry form: compact operator code, more room for station/part/product labels and values. */
+<!-- waste-v137-balanced-form-widths -->
+<style id="waste-entry-fields-final-v139">
+/* One authoritative desktop layout for the nine entry fields. */
 @media screen and (min-width:901px){
-  html body #entryForm>.grid{
-    display:grid!important;
-    grid-template-columns:repeat(8,minmax(0,1fr))!important;
-    gap:14px 12px!important;
-    align-items:end!important;
+  html body #mainApp #entry .card #entryForm{
+    display:block!important;width:100%!important;max-width:100%!important;
   }
-  html body #entryForm>.grid>.field:nth-child(1){grid-column:span 2!important}
-  html body #entryForm>.grid>.field:nth-child(2){grid-column:span 2!important}
-  html body #entryForm>.grid>.operator-code-field{grid-column:span 1!important;max-width:118px!important}
-  html body #entryForm>.grid>.field:nth-child(4){grid-column:span 3!important}
-  html body #entryForm>.grid>.station-field{grid-column:span 2!important}
-  html body #entryForm>.grid>.machine-field{grid-column:span 1!important}
-  html body #entryForm>.grid>.part-field{grid-column:span 2!important}
-  html body #entryForm>.grid>.product-field{grid-column:span 2!important}
-  html body #entryForm>.grid>.field:nth-child(9){grid-column:span 1!important}
-  html body #entryForm .operator-code-field input{width:100%!important;min-width:0!important;padding-left:7px!important;padding-right:7px!important;text-align:center!important}
-  html body #entryForm .station-field select,
-  html body #entryForm .part-field select,
-  html body #entryForm .product-field select{
-    width:100%!important;min-width:0!important;min-height:54px!important;
-    padding-left:13px!important;padding-right:13px!important;font-size:15px!important;
-  }
-}
-@media screen and (min-width:601px) and (max-width:900px){
-  html body #entryForm>.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  html body #entryForm>.grid>.operator-code-field{max-width:125px!important}
-  html body #entryForm>.grid>.station-field,
-  html body #entryForm>.grid>.part-field,
-  html body #entryForm>.grid>.product-field{min-width:0!important}
-}
-@media screen and (max-width:600px){
-  html body #entryForm>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  html body #entryForm>.grid>.operator-code-field{max-width:128px!important}
-  html body #entryForm>.grid>.station-field,
-  html body #entryForm>.grid>.part-field,
-  html body #entryForm>.grid>.product-field{grid-column:span 2!important}
-  html body #entryForm .station-field select,
-  html body #entryForm .part-field select,
-  html body #entryForm .product-field select{min-height:52px!important;font-size:14px!important}
-}
-</style>
-
-<style id="waste-v129-balanced-entry-grid">
-/* Restore balanced form proportions: no oversized name/select fields or squeezed operator code. */
-@media screen and (min-width:901px){
-  html body #entryForm>.grid{
-    display:grid!important;
-    grid-template-columns:repeat(5,minmax(0,1fr))!important;
-    gap:14px 12px!important;
-    align-items:end!important;
-  }
-  html body #entryForm>.grid>.field,
-  html body #entryForm>.grid>.operator-code-field,
-  html body #entryForm>.grid>.station-field,
-  html body #entryForm>.grid>.machine-field,
-  html body #entryForm>.grid>.part-field,
-  html body #entryForm>.grid>.product-field{
-    grid-column:span 1!important;
-    width:100%!important;max-width:none!important;min-width:0!important;
-  }
-  html body #entryForm .operator-code-field input,
-  html body #entryForm #personName,
-  html body #entryForm .station-field select,
-  html body #entryForm .machine-field input,
-  html body #entryForm .part-field select,
-  html body #entryForm .product-field select{
-    width:100%!important;max-width:none!important;min-width:0!important;
-    min-height:48px!important;height:48px!important;
-    box-sizing:border-box!important;font-size:14px!important;
-  }
-  html body #entryForm .operator-code-field input{padding-left:10px!important;padding-right:10px!important;text-align:center!important}
-  html body #entryForm .station-field select,
-  html body #entryForm .part-field select,
-  html body #entryForm .product-field select{padding-left:9px!important;padding-right:9px!important}
-}
-@media screen and (min-width:601px) and (max-width:900px){
-  html body #entryForm>.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  html body #entryForm>.grid>.field,
-  html body #entryForm>.grid>.operator-code-field,
-  html body #entryForm>.grid>.station-field,
-  html body #entryForm>.grid>.machine-field,
-  html body #entryForm>.grid>.part-field,
-  html body #entryForm>.grid>.product-field{grid-column:span 1!important;max-width:none!important}
-}
-@media screen and (max-width:600px){
-  html body #entryForm>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  html body #entryForm>.grid>.operator-code-field{max-width:none!important}
-  html body #entryForm>.grid>.station-field,
-  html body #entryForm>.grid>.part-field,
-  html body #entryForm>.grid>.product-field{grid-column:span 1!important}
-}
-</style>
-
-<style id="waste-v130-correct-entry-field-ratios">
-/* Higher-specificity overrides neutralize the earlier v128 span rules. */
-@media screen and (min-width:901px){
-  html body #entryForm>.grid{
-    display:grid!important;
-    grid-template-columns:repeat(14,minmax(0,1fr))!important;
-    gap:14px 10px!important;
-    align-items:end!important;
-  }
-  html body #entryForm>.grid>.field:nth-child(1){grid-column:span 2!important}
-  html body #entryForm>.grid>.field:nth-child(2){grid-column:span 2!important}
-  html body #entryForm>.grid>.operator-code-field:nth-child(3){grid-column:span 1!important;max-width:none!important}
-  html body #entryForm>.grid>.field:nth-child(4){grid-column:span 1!important;max-width:none!important}
-  html body #entryForm>.grid>.station-field:nth-child(5){grid-column:span 2!important}
-  html body #entryForm>.grid>.machine-field:nth-child(6){grid-column:span 1!important}
-  html body #entryForm>.grid>.part-field:nth-child(7){grid-column:span 2!important}
-  html body #entryForm>.grid>.product-field:nth-child(8){grid-column:span 2!important}
-  html body #entryForm>.grid>.field:nth-child(9){grid-column:span 1!important}
-  html body #entryForm>.grid>.field{min-width:0!important;max-width:none!important}
-  html body #entryForm #personCode,
-  html body #entryForm #personName,
-  html body #entryForm #station,
-  html body #entryForm #machine,
-  html body #entryForm #part,
-  html body #entryForm #product{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    height:48px!important;min-height:48px!important;
-    box-sizing:border-box!important;font-size:14px!important;
-  }
-}
-</style>
-
-<style id="waste-v132-content-fit-field-proportions">
-/* Allocate width by the real information each field must display. */
-@media screen and (min-width:1201px){
-  html body #entryForm>.grid{
-    display:grid!important;
-    grid-template-columns:
-      minmax(135px,1.35fr)
-      minmax(105px,1.05fr)
-      minmax(66px,.62fr)
-      minmax(125px,1.30fr)
-      minmax(112px,1.10fr)
-      minmax(78px,.75fr)
-      minmax(112px,1.05fr)
-      minmax(118px,1.10fr)
-      minmax(82px,.78fr)!important;
-    gap:14px 10px!important;
-    align-items:end!important;
-  }
-}
-@media screen and (min-width:901px) and (max-width:1200px){
-  html body #entryForm>.grid{
-    display:grid!important;
-    grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    gap:14px 12px!important;
-  }
-  html body #entryForm>.grid>.field,
-  html body #entryForm>.grid>.operator-code-field,
-  html body #entryForm>.grid>.station-field,
-  html body #entryForm>.grid>.machine-field,
-  html body #entryForm>.grid>.part-field,
-  html body #entryForm>.grid>.product-field{
-    grid-column:span 1!important;width:100%!important;
-    min-width:0!important;max-width:none!important;
-  }
-  html body #entryForm>.grid>.operator-code-field{max-width:170px!important}
-  html body #entryForm>.grid>.field:nth-child(4){min-width:170px!important}
-}
-@media screen and (min-width:901px){
-  html body #entryForm>.grid>.field{
-    min-width:0!important;max-width:none!important;
-  }
-  html body #entryForm #personCode{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    box-sizing:border-box!important;text-align:center!important;
-  }
-  html body #entryForm #personName{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    box-sizing:border-box!important;
-  }
-  html body #entryForm #station,
-  html body #entryForm #part,
-  html body #entryForm #product{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    box-sizing:border-box!important;
-    padding-left:8px!important;padding-right:8px!important;
-    font-size:14px!important;text-overflow:ellipsis!important;
-  }
-  html body #entryForm #machine,
-  html body #entryForm #quantity{
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    box-sizing:border-box!important;text-align:center!important;
-  }
-}
-</style>
-<style id="waste-v133-explicit-field-span-sizing">
-/* Explicitly size each form field by its expected content; avoid fractional tracks. */
-@media screen and (min-width:901px){
-  html body #entryForm>.grid{
-    display:grid!important;
-    grid-template-columns:repeat(26,minmax(0,1fr))!important;
-    gap:14px 6px!important;
-    align-items:end!important;
-  }
-  html body #entryForm>.grid>.field:nth-child(1){grid-column:span 4!important}
-  html body #entryForm>.grid>.field:nth-child(2){grid-column:span 3!important}
-  html body #entryForm>.grid>.operator-code-field:nth-child(3){grid-column:span 2!important}
-  html body #entryForm>.grid>.field:nth-child(4){grid-column:span 4!important}
-  html body #entryForm>.grid>.station-field:nth-child(5){grid-column:span 3!important}
-  html body #entryForm>.grid>.machine-field:nth-child(6){grid-column:span 2!important}
-  html body #entryForm>.grid>.part-field:nth-child(7){grid-column:span 3!important}
-  html body #entryForm>.grid>.product-field:nth-child(8){grid-column:span 3!important}
-  html body #entryForm>.grid>.field:nth-child(9){grid-column:span 2!important}
-  html body #entryForm>.grid>.field{
-    min-width:0!important;max-width:none!important;width:100%!important;
-  }
-  html body #entryForm #personCode,
-  html body #entryForm #personName,
-  html body #entryForm #station,
-  html body #entryForm #machine,
-  html body #entryForm #part,
-  html body #entryForm #product,
-  html body #entryForm #quantity{
-    display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
-    box-sizing:border-box!important;
-  }
-  html body #entryForm #personCode{text-align:center!important;padding-left:4px!important;padding-right:4px!important}
-  html body #entryForm #personName{font-size:14px!important}
-  html body #entryForm #station,
-  html body #entryForm #part,
-  html body #entryForm #product{
-    padding-left:6px!important;padding-right:6px!important;
-    font-size:13px!important;text-overflow:ellipsis!important;
-  }
-}
-</style>
-
-<style id="waste-v135-fixed-compact-field-widths">
-/* Compact desktop fields: fixed content-sized columns prevent stretching across the full page. */
-@media screen and (min-width:901px){
-  html body #entryForm>.grid{
-    display:grid!important;
-    grid-template-columns:108px 82px 64px 112px 92px 72px 100px 105px 78px!important;
-    grid-auto-flow:row!important;
-    justify-content:start!important;
-    align-items:end!important;
-    gap:8px 7px!important;
-  }
-  html body #entryForm>.grid>.field,
-  html body #entryForm>.grid>.operator-code-field,
-  html body #entryForm>.grid>.station-field,
-  html body #entryForm>.grid>.machine-field,
-  html body #entryForm>.grid>.part-field,
-  html body #entryForm>.grid>.product-field{
-    grid-column:auto!important;
-    width:100%!important;min-width:0!important;max-width:100%!important;
-  }
-  html body #entryForm #personCode,
-  html body #entryForm #personName,
-  html body #entryForm #station,
-  html body #entryForm #machine,
-  html body #entryForm #part,
-  html body #entryForm #product,
-  html body #entryForm #quantity{
-    display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
-    box-sizing:border-box!important;height:44px!important;min-height:44px!important;
-  }
-  html body #entryForm #personCode{padding-left:3px!important;padding-right:3px!important;text-align:center!important}
-  html body #entryForm #personName{font-size:14px!important}
-  html body #entryForm #station,
-  html body #entryForm #part,
-  html body #entryForm #product{padding-left:4px!important;padding-right:4px!important;font-size:12px!important}
-}
-</style>
-
-<style id="waste-v136-override-specificity-fix">
-/* The main v120 layout selector overrode the earlier field sizing rules. */
-@media screen and (min-width:901px){
-  html body #mainApp #entry #entryForm>.grid{
-    display:grid!important;
-    grid-template-columns:108px 82px 64px 112px 92px 72px 100px 105px 78px!important;
-    grid-auto-flow:row!important;
-    justify-content:start!important;
-    align-items:end!important;
-    gap:8px 7px!important;
-  }
-  html body #mainApp #entry #entryForm>.grid>.field{
-    grid-column:auto!important;width:100%!important;min-width:0!important;
-    max-width:100%!important;margin:0!important;
-  }
-  html body #mainApp #entry #entryForm #personCode,
-  html body #mainApp #entry #entryForm #personName,
-  html body #mainApp #entry #entryForm #station,
-  html body #mainApp #entry #entryForm #machine,
-  html body #mainApp #entry #entryForm #part,
-  html body #mainApp #entry #entryForm #product,
-  html body #mainApp #entry #entryForm #quantity{
-    display:block!important;width:100%!important;min-width:0!important;
-    max-width:100%!important;box-sizing:border-box!important;
-    height:44px!important;min-height:44px!important;
-  }
-  html body #mainApp #entry #entryForm #personCode{
-    padding-left:3px!important;padding-right:3px!important;text-align:center!important;
-  }
-  html body #mainApp #entry #entryForm #personName{font-size:14px!important}
-  html body #mainApp #entry #entryForm #station,
-  html body #mainApp #entry #entryForm #part,
-  html body #mainApp #entry #entryForm #product{
-    padding-left:4px!important;padding-right:4px!important;
-    font-size:12px!important;text-overflow:ellipsis!important;
-  }
-}
-</style>
-
-
-<style id="waste-v137-balanced-form-widths">
-/* Restore the form to the full available width; only tune the requested fields. */
-@media screen and (min-width:901px){
-  html body #mainApp #entry #entryForm{width:100%!important;max-width:100%!important}
-  html body #mainApp #entry #entryForm>.grid{
+  html body #mainApp #entry .card #entryForm>.grid{
     display:grid!important;
     width:100%!important;
+    max-width:100%!important;
     grid-template-columns:
-      minmax(0,1.22fr) minmax(0,1.02fr) minmax(0,.78fr)
-      minmax(0,1.16fr) minmax(0,1.00fr) minmax(0,.82fr)
-      minmax(0,1.02fr) minmax(0,1.06fr) minmax(0,.86fr)!important;
-    gap:12px 9px!important;
+      minmax(0,1.20fr)
+      minmax(0,1.00fr)
+      minmax(0,.62fr)
+      minmax(0,1.15fr)
+      minmax(0,.95fr)
+      minmax(0,.72fr)
+      minmax(0,.98fr)
+      minmax(0,1.02fr)
+      minmax(0,.82fr)!important;
+    grid-auto-flow:row!important;
     justify-content:stretch!important;
+    align-items:end!important;
+    gap:12px 9px!important;
   }
-  html body #mainApp #entry #entryForm>.grid>.field{
+  html body #mainApp #entry .card #entryForm>.grid>.field{
+    display:flex!important;
+    flex-direction:column!important;
     grid-column:auto!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
   }
-  html body #mainApp #entry #entryForm>.grid>.field input,
-  html body #mainApp #entry #entryForm>.grid>.field select,
-  html body #mainApp #entry #entryForm>.grid>.field textarea,
-  html body #mainApp #entry #entryForm #personCode,
-  html body #mainApp #entry #entryForm #personName,
-  html body #mainApp #entry #entryForm #station,
-  html body #mainApp #entry #entryForm #machine,
-  html body #mainApp #entry #entryForm #part,
-  html body #mainApp #entry #entryForm #product,
-  html body #mainApp #entry #entryForm #quantity{
-    box-sizing:border-box!important;width:100%!important;
-    min-width:0!important;max-width:100%!important;
-    min-height:48px!important;height:auto!important;
-    padding:11px 10px!important;font-size:14px!important;
+  html body #mainApp #entry .card #entryForm>.grid>.field>input,
+  html body #mainApp #entry .card #entryForm>.grid>.field>select,
+  html body #mainApp #entry .card #entryForm>.grid>.field>.jalali-picker,
+  html body #mainApp #entry .card #entryForm>.grid>.field>.jalali-picker>.date-display{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    min-height:48px!important;
+    height:48px!important;
   }
-  html body #mainApp #entry #entryForm #personCode{padding-left:5px!important;padding-right:5px!important}
-  html body #mainApp #entry #entryForm #personName{font-size:14px!important}
+  html body #mainApp #entry .card #entryForm #personCode{
+    padding-left:5px!important;padding-right:5px!important;
+    text-align:center!important;
+  }
+  html body #mainApp #entry .card #entryForm #personName{
+    font-size:14px!important;
+  }
+  html body #mainApp #entry .card #entryForm #station,
+  html body #mainApp #entry .card #entryForm #part,
+  html body #mainApp #entry .card #entryForm #product{
+    padding-left:7px!important;padding-right:7px!important;
+    font-size:13px!important;
+    text-overflow:ellipsis!important;
+  }
 }
 </style>
-<!-- waste-v137-balanced-form-widths --></body></html>
+<!-- waste-entry-fields-final-v139 --></body></html>
