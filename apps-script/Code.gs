@@ -122,8 +122,8 @@
       if(sh.getLastColumn()<8) sh.getRange(1,8).setValue('authVersion');
       const v=sh.getDataRange().getValues();
       return v.slice(1).filter(r=>r[0]).map((r,i)=>{
-        let permissions=['entry'];
-        try { if(r[6]) permissions=JSON.parse(String(r[6])); } catch(e) {}
+        let permissions=[];
+        try { if(r[6]!=='' && r[6]!==null && r[6]!==undefined) { const parsed=JSON.parse(String(r[6])); permissions=Array.isArray(parsed)?parsed.filter(p=>['entry','records','reports','master'].indexOf(p)>=0):[]; } } catch(e) { permissions=[]; }
         if(String(r[3])==='admin') permissions=['entry','records','reports','master'];
         return {row:i+2,username:String(r[0]),salt:String(r[1]),hash:String(r[2]),role:String(r[3]),active:r[4]===true || String(r[4])==='TRUE',permissions:permissions,authVersion:Math.max(1,Number(r[7])||1)};
       });
@@ -1878,7 +1878,7 @@
       if(role==='admin' ? password.length<8 : !/^\d{4}$/.test(password)) throw new Error(role==='admin'?'رمز مدير بايد حداقل 8 نويسه باشد.':'رمز کاربر بايد دقيقاً 4 رقم باشد.');
       if(userRows_().some(u=>u.username.toLowerCase()===username.toLowerCase())) throw new Error('اين نام کاربري قبلاً ثبت شده است.');
       const salt=Utilities.getUuid();
-      users_().appendRow([username,salt,passwordHash_(password,salt),role,true,new Date(),JSON.stringify(role==='admin'?['entry','records','reports','master']:['entry']),1]);
+      users_().appendRow([username,salt,passwordHash_(password,salt),role,true,new Date(),JSON.stringify(role==='admin'?['entry','records','reports','master']:[]),1]);
       return {created:true,storage:'admin'};
     }
 
@@ -1895,7 +1895,7 @@
       if(oldUsername===session.username && role!=='admin') throw new Error('امکان تغيير نقش حساب مديرِ واردشده به کاربر وجود ندارد.');
       if(oldUsername===session.username && newUsername!==oldUsername) throw new Error('براي جلوگيري از قطع نشست مدير، نام کاربري حسابي که اکنون با آن وارد شده‌ايد قابل تغيير نيست.');
       const permissions=role==='admin'?['entry','records','reports','master']:(Array.isArray(b.permissions)?Array.from(new Set(b.permissions.filter(x=>['entry','records','reports','master'].includes(x)))):u.permissions);
-      if(role==='user' && !permissions.length) throw new Error('حداقل يک دسترسي بايد انتخاب شود.');
+      // Empty permissions are valid: a regular user may remain without any page until the administrator grants access.
       const ss=ss_();
       if(newUsername!==oldUsername){
         const central=ss.getSheetByName('admin');
@@ -1929,7 +1929,7 @@
       if(u.role==='admin') throw new Error('مدير هميشه دسترسي کامل دارد.');
       const allowed=['entry','records','reports','master'];
       const permissions=Array.isArray(b.permissions)?Array.from(new Set(b.permissions.filter(x=>allowed.indexOf(x)>=0))):[];
-      if(!permissions.length) throw new Error('حداقل يک صفحه بايد انتخاب شود.');
+      // An empty array intentionally revokes every page permission.
       users_().getRange(u.row,7).setValue(JSON.stringify(permissions));
       bumpUserAuthVersion_(u.row);
       return {updated:true,permissions:permissions};
