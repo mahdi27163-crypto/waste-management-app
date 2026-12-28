@@ -7349,4 +7349,35 @@ html body #editWorkflowContent .actions{white-space:nowrap!important}
   html body #entryForm>.grid>.product-field{grid-column:span 1!important}
 }
 </style>
+
+<style id="waste-v130-correct-entry-field-ratios">
+/* Higher-specificity overrides neutralize the earlier v128 span rules. */
+@media screen and (min-width:901px){
+  html body #entryForm>.grid{
+    display:grid!important;
+    grid-template-columns:repeat(14,minmax(0,1fr))!important;
+    gap:14px 10px!important;
+    align-items:end!important;
+  }
+  html body #entryForm>.grid>.field:nth-child(1){grid-column:span 2!important}
+  html body #entryForm>.grid>.field:nth-child(2){grid-column:span 2!important}
+  html body #entryForm>.grid>.operator-code-field:nth-child(3){grid-column:span 1!important;max-width:none!important}
+  html body #entryForm>.grid>.field:nth-child(4){grid-column:span 1!important;max-width:none!important}
+  html body #entryForm>.grid>.station-field:nth-child(5){grid-column:span 2!important}
+  html body #entryForm>.grid>.machine-field:nth-child(6){grid-column:span 1!important}
+  html body #entryForm>.grid>.part-field:nth-child(7){grid-column:span 2!important}
+  html body #entryForm>.grid>.product-field:nth-child(8){grid-column:span 2!important}
+  html body #entryForm>.grid>.field:nth-child(9){grid-column:span 1!important}
+  html body #entryForm>.grid>.field{min-width:0!important;max-width:none!important}
+  html body #entryForm #personCode,
+  html body #entryForm #personName,
+  html body #entryForm #station,
+  html body #entryForm #machine,
+  html body #entryForm #part,
+  html body #entryForm #product{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    height:48px!important;min-height:48px!important;
+    box-sizing:border-box!important;font-size:14px!important;
+  }
+}
 </body></html>
