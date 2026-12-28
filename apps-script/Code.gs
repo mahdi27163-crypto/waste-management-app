@@ -78,12 +78,13 @@
           const session = requireSession_(body.token);
           switch (action) {
             case 'sync': requirePage_(session,'entry'); data = sync_(session, body.operations || []); break;
-            case 'listEditWorkflow': data = listWasteEditWorkflow_(session); break;
+            case 'listEditWorkflow': requireAnyPage_(session,['entry','records']); data = listWasteEditWorkflow_(session); break;
             case 'requestRecordEdit': requirePage_(session,'entry'); data = requestWasteRecordEdit_(session,body.id,body.reason); break;
             case 'reviewRecordEdit': requireAdmin_(session); data = reviewWasteRecordEdit_(session,body.requestId,body.decision,body.note); break;
             case 'listRecords': requirePage_(session,'records'); data = listRecords_(session); break; // سوابق عادي: کاربر فقط رکوردهاي خودش، مدير همه
-            case 'listDashboardRecords': requirePage_(session,'reports'); data = listDashboardRecords_(session); break; // داشبورد فقط‌خواندني مشترک براي همه کاربران واردشده
-            case 'getMasterData': requireAnyPage_(session,['entry','reports']); data = getMasterData_(); break;
+            case 'listDashboardRecords': requirePage_(session,'reports'); data = listDashboardRecords_(session); break;
+            case 'listSharedRecords': requirePage_(session,'records'); data = listDashboardRecords_(session); break; // داشبورد فقط‌خواندني مشترک براي همه کاربران واردشده
+            case 'getMasterData': requireAnyPage_(session,['entry','reports','master']); data = getMasterData_(); break;
             case 'saveMasterData': requireAdmin_(session); data = saveMasterData_(body.master); break;
             case 'listDeletedRecords': requireAdmin_(session); data = listDeletedRecords_(); break;
             case 'restoreDeletedRecord': requireAdmin_(session); data = restoreDeletedRecord_(body); appendWasteEditAudit_({recordId:body.id,username:session.username,role:session.role,type:'بازیابی رکورد',description:'رکورد از بایگانی بازیابی شد.'}); break;
