@@ -2603,10 +2603,11 @@ function renderCustomReportSection_(rows,dim,selected,prefix,sectionLabel,causes
   causes.forEach(function(c){totalCells.push('<td class="total numeric-cell">'+fmt(totalCauseWeights[causeKey(c)]||0)+'</td>');});
   totalCells.push('<td class="total numeric-cell">'+fmt(totalWeight)+'</td>');
   if(body)body.innerHTML=entries.length?detailRows+'<tr class="grand-total-row">'+totalCells.join('')+'</tr>':'<tr><td colspan="'+headers.length+'" style="text-align:center">برای این شیفت و فیلترها داده‌ای وجود ندارد.</td></tr>';
-  var quantity=rows.reduce(function(a,r){return a+num(r.quantity);},0);
-  var weight=rows.reduce(function(a,r){return a+total(r);},0);
+  var quantity=entries.reduce(function(a,g){return a+(Number(g.quantity)||0);},0);
+  var weight=entries.reduce(function(a,g){return a+(Number(g.total)||0);},0);
+  var recordCount=entries.reduce(function(a,g){return a+(Number(g.records)||0);},0);
   var summary=document.getElementById(prefix+'Summary');
-  if(summary)summary.innerHTML='<div class="custom-report-stat"><span>تعداد رکوردها</span><b>'+fmt(rows.length)+'</b></div><div class="custom-report-stat"><span>تعداد ضایعات</span><b>'+fmt(quantity)+'</b></div><div class="custom-report-stat"><span>جمع وزن ضایعات (گرم)</span><b>'+fmt(weight)+'</b></div>';
+  if(summary)summary.innerHTML='<div class="custom-report-stat"><span>تعداد رکوردها</span><b>'+fmt(recordCount)+'</b></div><div class="custom-report-stat"><span>تعداد ضایعات</span><b>'+fmt(quantity)+'</b></div><div class="custom-report-stat"><span>جمع وزن ضایعات (گرم)</span><b>'+fmt(weight)+'</b></div>';
   if(prefix==='customReport'){
     var chartTitle=document.getElementById('customReportChartTitle');
     if(chartTitle)chartTitle.textContent='مقایسه وزن ضایعات به تفکیک '+reportDimensionLabel(dim);
