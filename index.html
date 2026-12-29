@@ -8410,4 +8410,9 @@ html body #reportBuilder .dashboard-custom-report-card table#customReportTable>t
   setInterval(updateWasteHeaderClock,1000);
 })();
 </script>
+
+<style id="waste-v87-permission-menu-visibility">
+/* Keep permission-hidden navigation items hidden despite legacy display:flex!important rules. */
+html body #mainApp>nav.tabs>.tab[style*="display: none"]{display:none!important}
+</style>
 </body></html>
