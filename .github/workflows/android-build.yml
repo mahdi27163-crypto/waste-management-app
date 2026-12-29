@@ -10,7 +10,7 @@ on:
       - '.github/workflows/android-build.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -247,3 +247,110 @@ jobs:
             AndroidApp/app/build/outputs/apk/debug/app-debug.apk.sha256
           if-no-files-found: error
           retention-days: 30
+
+  windows:
+    name: Build Windows Installer
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Create native Windows desktop package
+        shell: pwsh
+        run: |
+          @'
+          {
+            "name": "waste-control-desktop",
+            "version": "1.0.0",
+            "description": "سامانه ثبت و کنترل ضایعات",
+            "main": "main.cjs",
+            "build": {
+              "appId": "ir.parssahand.wastecontrol",
+              "productName": "سامانه ثبت ضایعات",
+              "directories": { "output": "dist" },
+              "files": ["main.cjs"],
+              "win": {
+                "target": [{ "target": "nsis", "arch": ["x64"] }],
+                "artifactName": "WasteControl-Setup-1.0.0.${ext}"
+              },
+              "nsis": {
+                "oneClick": false,
+                "allowToChangeInstallationDirectory": true,
+                "createDesktopShortcut": true,
+                "createStartMenuShortcut": true,
+                "shortcutName": "سامانه ثبت ضایعات"
+              }
+            },
+            "devDependencies": {
+              "electron": "^39.0.0",
+              "electron-builder": "^26.0.12"
+            }
+          }
+          '@ | Set-Content -Encoding utf8 package.json
+          @'
+          const { app, BrowserWindow, shell } = require('electron');
+          const APP_URL = 'https://mahdi27163-crypto.github.io/waste-management-app/';
+          function createWindow() {
+            const win = new BrowserWindow({
+              width: 1440, height: 940, minWidth: 980, minHeight: 680,
+              title: 'سامانه ثبت و کنترل ضایعات',
+              backgroundColor: '#edf3f8',
+              autoHideMenuBar: true,
+              webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
+            });
+            win.webContents.setWindowOpenHandler(({ url }) => {
+              if (url.startsWith('https://') && !url.startsWith(APP_URL)) shell.openExternal(url);
+              return { action: 'deny' };
+            });
+            win.loadURL(APP_URL);
+          }
+          app.whenReady().then(() => {
+            createWindow();
+            app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+          });
+          app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+          '@ | Set-Content -Encoding utf8 main.cjs
+          npm install
+          npx electron-builder --win nsis --x64
+      - name: Verify Windows installer
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem dist -Filter 'WasteControl-Setup-1.0.0.exe' | Select-Object -First 1
+          if (-not $installer -or $installer.Length -lt 10000000) { throw 'Windows installer missing or unexpectedly small.' }
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WasteControl-Windows-Installer
+          path: dist/WasteControl-Setup-1.0.0.exe
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-installers:
+    name: Publish Android and Windows installers
+    runs-on: ubuntu-latest
+    needs: [build, windows]
+    steps:
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: WasteControl-Android-APK-Updated
+          path: release-files/android
+      - name: Download Windows EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: WasteControl-Windows-Installer
+          path: release-files/windows
+      - name: Publish stable installer downloads
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: waste-native-installers-latest
+          name: Waste Control Native Installers
+          prerelease: true
+          overwrite_files: true
+          files: |
+            release-files/android/app-debug.apk
+            release-files/android/app-debug.apk.sha256
+            release-files/windows/WasteControl-Setup-1.0.0.exe
