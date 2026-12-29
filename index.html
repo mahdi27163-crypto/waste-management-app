@@ -8419,4 +8419,113 @@ html body #reportBuilder .dashboard-custom-report-card table#customReportTable>t
 /* Keep permission-hidden navigation items hidden despite legacy display:flex!important rules. */
 html body #mainApp>nav.tabs>.tab[style*="display: none"]{display:none!important}
 </style>
-\n<style id="waste-v88-admin-tab-hard-guard">\n/* The management page is reserved exclusively for system administrators. */\nhtml body #mainApp>nav.tabs>.tab#adminTab,\nhtml body #mainApp>nav.tabs>.tab#adminTab[hidden],\nhtml body #mainApp>nav.tabs>.tab#adminTab[aria-hidden="true"]{display:none!important;visibility:hidden!important;pointer-events:none!important}\nhtml body #mainApp>nav.tabs>.tab#adminTab:not([hidden])[aria-hidden="false"]{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important}\n</style>\n</body></html>
+\n<style id="waste-v88-admin-tab-hard-guard">\n/* The management page is reserved exclusively for system administrators. */\nhtml body #mainApp>nav.tabs>.tab#adminTab,\nhtml body #mainApp>nav.tabs>.tab#adminTab[hidden],\nhtml body #mainApp>nav.tabs>.tab#adminTab[aria-hidden="true"]{display:none!important;visibility:hidden!important;pointer-events:none!important}\nhtml body #mainApp>nav.tabs>.tab#adminTab:not([hidden])[aria-hidden="false"]{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important}\n</style>\n
+<style id="waste-v89-master-admin-table-unification">
+/* Information-base and administration tables: match entry-history typography and grid alignment. */
+html body #mainApp #master .master-table-wrap,
+html body #mainApp #admin .table-wrap{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  border:1px solid #8da3b8!important;
+  border-radius:9px!important;
+  box-sizing:border-box!important;
+  isolation:isolate;
+  scrollbar-width:thin;
+}
+html body #mainApp #master .master-table-wrap table,
+html body #mainApp #admin .table-wrap table{
+  width:max-content!important;
+  min-width:100%!important;
+  max-width:none!important;
+  table-layout:auto!important;
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+  margin:0!important;
+  background:#fff!important;
+}
+html body #mainApp #master .master-table-wrap th,
+html body #mainApp #master .master-table-wrap td,
+html body #mainApp #admin .table-wrap th,
+html body #mainApp #admin .table-wrap td{
+  text-align:center!important;
+  vertical-align:middle!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  box-sizing:border-box!important;
+  padding:9px 10px!important;
+  line-height:1.55!important;
+  border:1px solid #8da3b8!important;
+}
+html body #mainApp #master .master-table-wrap thead th,
+html body #mainApp #admin .table-wrap thead th{
+  background:#e8f0f7!important;
+  color:#183b59!important;
+  font-family:Calibri,Arial,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  border-color:#647f99!important;
+  border-bottom:2px solid #486783!important;
+}
+html body #mainApp #master .master-table-wrap tbody td,
+html body #mainApp #admin .table-wrap tbody td{
+  color:#24384b!important;
+  font-family:Calibri,Arial,sans-serif!important;
+  font-size:13px!important;
+  font-weight:600!important;
+}
+html body #mainApp #master .master-table-wrap tbody tr:nth-child(even),
+html body #mainApp #admin .table-wrap tbody tr:nth-child(even){background:#f2f6fa!important}
+html body #mainApp #master .master-table-wrap tbody tr:nth-child(odd),
+html body #mainApp #admin .table-wrap tbody tr:nth-child(odd){background:#fff!important}
+html body #mainApp #master .master-table-wrap tbody tr:hover,
+html body #mainApp #admin .table-wrap tbody tr:hover{background:#e8f4fb!important}
+html body #mainApp #master .master-table-wrap td:first-child,
+html body #mainApp #admin .table-wrap td:first-child,
+html body #mainApp #admin #deletedRecordsTable td:nth-child(2){
+  font-family:"Arial Narrow",Arial,sans-serif!important;
+  font-size:15px!important;
+  font-weight:700!important;
+  font-variant-numeric:tabular-nums!important;
+}
+/* Keep administration cards and their tables in separate, non-overlapping layout boxes. */
+html body #mainApp #admin .card{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  margin-bottom:18px!important;
+}
+html body #mainApp #admin .card .table-wrap{
+  position:relative!important;
+  clear:both!important;
+  margin-top:14px!important;
+}
+html body #mainApp #admin #userAdminTable{min-width:760px!important}
+html body #mainApp #admin #deletedRecordsTable{min-width:950px!important}
+html body #mainApp #master .master-list-card{min-width:0!important;overflow:hidden!important}
+html body #mainApp #master .master-list-card .master-table-wrap{margin-top:8px!important}
+html body #mainApp #master .master-table-wrap input{
+  text-align:center!important;
+  font-family:Calibri,Arial,sans-serif!important;
+  font-size:13px!important;
+  font-weight:700!important;
+}
+html body #mainApp #master .master-table-wrap button,
+html body #mainApp #admin .table-wrap button{
+  font-family:Calibri,Arial,sans-serif!important;
+  font-size:13px!important;
+  font-weight:700!important;
+}
+@media(max-width:700px){
+  html body #mainApp #admin .card{overflow:hidden!important}
+  html body #mainApp #admin .table-wrap,
+  html body #mainApp #master .master-table-wrap{max-width:100%!important}
+}
+</style>
+
+</body></html>
