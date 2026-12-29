@@ -1260,6 +1260,47 @@ html body>.wrap#mainApp{
 }
 </style>
 
+
+<style id="waste-v94-animated-white-header-text">
+@keyframes wasteHeaderTitleGlow{
+  0%,100%{text-shadow:0 0 5px rgba(255,255,255,.25),0 0 14px rgba(125,211,252,.12);transform:translateY(0)}
+  50%{text-shadow:0 0 9px rgba(255,255,255,.75),0 0 24px rgba(125,211,252,.55);transform:translateY(-1px)}
+}
+@keyframes wasteHeaderClockGlow{
+  0%,100%{text-shadow:0 0 4px rgba(255,255,255,.18)}
+  50%{text-shadow:0 0 11px rgba(186,230,253,.8),0 0 18px rgba(56,189,248,.35)}
+}
+/* White animated typography is intentionally limited to the fixed top header. */
+html body>header.waste-app-header,
+html body>header.waste-app-header *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body>header.waste-app-header h1{
+  animation:wasteHeaderTitleGlow 3.2s ease-in-out infinite!important;
+  will-change:transform,text-shadow;
+}
+html body>header.waste-app-header .waste-header-clock-box span,
+html body>header.waste-app-header .waste-header-clock-box strong,
+html body>header.waste-app-header .waste-header-clock-box time{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  animation:wasteHeaderClockGlow 3.8s ease-in-out infinite!important;
+}
+html body>header.waste-app-header .waste-header-clock-box span{
+  animation-delay:.35s!important;
+}
+html body>header.waste-app-header .waste-header-clock-box time{
+  animation-delay:.7s!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body>header.waste-app-header h1,
+  html body>header.waste-app-header .waste-header-clock-box span,
+  html body>header.waste-app-header .waste-header-clock-box strong,
+  html body>header.waste-app-header .waste-header-clock-box time{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 
