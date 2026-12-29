@@ -9990,3 +9990,11 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
 
 
 
+
+<style id="waste-v134-hide-app-before-login">
+/* The initial HTML uses display:none without a space; logout may serialize it with a space. */
+html body #mainApp[style*="display:none"],
+html body #mainApp[style*="display: none"]{
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+</style>
