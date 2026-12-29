@@ -9284,4 +9284,59 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
  html body #mainApp>nav.tabs>.tab:before,html body #mainApp>nav.tabs>.tab.active:before{animation:none!important}
 }
 </style>
+
+<style id="waste-v130-responsive-readable-page-headings">
+/* Readable, fluid heading scale across the application */
+#mainApp .mobile-page-toolbar #mobilePageTitle{
+ color:#fff!important;
+ font-size:clamp(17px,2.1vw,23px)!important;
+ font-weight:950!important;
+ line-height:1.35!important;
+ letter-spacing:0!important;
+ text-shadow:0 2px 8px rgba(0,20,40,.42)!important;
+}
+#mainApp h1,#mainApp h2,#mainApp h3,
+#mainApp .section-title,#mainApp .card-title{
+ font-size:clamp(15px,1.7vw,21px)!important;
+ line-height:1.45!important;
+ font-weight:900!important;
+}
+@media screen and (max-width:900px),(pointer:coarse){
+ html body #mainApp>.mobile-page-toolbar #mobilePageTitle{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  padding:4px 10px 6px!important;box-sizing:border-box!important;
+  color:#f5fdff!important;
+  background:linear-gradient(90deg,rgba(31,157,174,.14),rgba(112,201,218,.22),rgba(31,157,174,.14))!important;
+  border-bottom:2px solid rgba(115,231,224,.78)!important;
+  border-radius:9px!important;
+  font-size:clamp(17px,4.6vw,22px)!important;
+  font-weight:950!important;line-height:1.4!important;
+  text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  text-shadow:0 2px 7px rgba(0,20,40,.48)!important;
+ }
+ html body #mainApp.mobile-page-open>.panel h1,
+ html body #mainApp.mobile-page-open>.panel h2,
+ html body #mainApp.mobile-page-open>.panel h3,
+ html body #mainApp.mobile-menu-open>.panel h1,
+ html body #mainApp.mobile-menu-open>.panel h2,
+ html body #mainApp.mobile-menu-open>.panel h3,
+ html body #mainApp.mobile-page-open>.panel .section-title,
+ html body #mainApp.mobile-menu-open>.panel .section-title{
+  font-size:clamp(15px,4vw,19px)!important;
+  line-height:1.45!important;font-weight:950!important;
+  color:#12496b!important;text-wrap:pretty!important;
+ }
+ html body #mainApp.mobile-page-open>.panel .card,
+ html body #mainApp.mobile-menu-open>.panel .card{
+  min-width:0!important;
+ }
+}
+@media screen and (max-width:360px){
+ html body #mainApp>.mobile-page-toolbar #mobilePageTitle{font-size:clamp(16px,4.8vw,18px)!important}
+}
+@media (prefers-reduced-motion:no-preference){
+ html body #mainApp>.mobile-page-toolbar #mobilePageTitle{animation:wasteHeadingAppear .42s ease-out both}
+ @keyframes wasteHeadingAppear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
 </body></html>
