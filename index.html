@@ -3068,7 +3068,11 @@ function showApp(){
   document.getElementById('authGate').style.display='none';
   document.getElementById('mainApp').style.display='block';
   document.getElementById('whoAmI').textContent='کاربر: '+auth.username;
-  document.getElementById('adminTab').style.display=auth.role==='admin'?'':'none';
+  var adminTab=document.getElementById('adminTab');
+  var isSystemAdmin=auth.role==='admin';
+  adminTab.hidden=!isSystemAdmin;
+  adminTab.style.setProperty('display',isSystemAdmin?'inline-flex':'none','important');
+  adminTab.setAttribute('aria-hidden',isSystemAdmin?'false':'true');
   // Permissions are authoritative: never add pages that the administrator did not grant.
   var permissions=Array.isArray(auth.permissions)?auth.permissions:[];
   var allowed=auth.role==='admin'?['entry','records','reports','dashboardManagement','reportBuilder','master']:permissions.slice();
@@ -8415,4 +8419,4 @@ html body #reportBuilder .dashboard-custom-report-card table#customReportTable>t
 /* Keep permission-hidden navigation items hidden despite legacy display:flex!important rules. */
 html body #mainApp>nav.tabs>.tab[style*="display: none"]{display:none!important}
 </style>
-</body></html>
+\n<style id="waste-v88-admin-tab-hard-guard">\n/* The management page is reserved exclusively for system administrators. */\nhtml body #mainApp>nav.tabs>.tab#adminTab,\nhtml body #mainApp>nav.tabs>.tab#adminTab[hidden],\nhtml body #mainApp>nav.tabs>.tab#adminTab[aria-hidden="true"]{display:none!important;visibility:hidden!important;pointer-events:none!important}\nhtml body #mainApp>nav.tabs>.tab#adminTab:not([hidden])[aria-hidden="false"]{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important}\n</style>\n</body></html>
