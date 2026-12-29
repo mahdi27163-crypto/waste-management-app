@@ -1452,9 +1452,10 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
       <time id="wasteHeaderTime" dir="ltr">--:--:--</time>
     </div>
   </div>
-  <div class="waste-header-user-card" aria-label="کاربر واردشده"><span class="waste-header-user-icon" aria-hidden="true">●</span><strong id="whoAmI">کاربر:</strong></div>
+  
   <div class="waste-header-actions" aria-label="وضعیت اتصال و عملیات حساب">
     <span id="syncState" class="waste-header-sync-state">آفلاین · ۰ تغییر در انتظار</span>
+    <div class="waste-header-user-card" aria-label="کاربر واردشده"><span class="waste-header-user-icon" aria-hidden="true">●</span><strong id="whoAmI">کاربر:</strong></div>
     <button class="waste-header-action-btn waste-header-sync-btn" id="syncNow" type="button">⟳ همگام‌سازی</button>
     <button class="waste-header-action-btn waste-header-logout-btn" id="logoutBtn" type="button">خروج</button>
     <button class="waste-header-action-btn waste-header-install-btn waste-header-android-btn" id="androidInstallBtn" type="button">⬇ نصب اندروید</button>
@@ -3193,7 +3194,41 @@ function exportExcel() {
     var sumQty=records.reduce(function(a,r){return a+num(r.quantity);},0);
     var causeSums=causes.map(function(c){var v=records.reduce(function(a,r){return a+exportCauseValue(r,c);},0);return '<td style="'+cellStyle+'font-weight:bold;background:#C6EFCE;">'+(v?fmt(v):'')+'</td>';}).join('');
     var footer='<tr><td colspan="8" style="'+cellStyle+'font-weight:bold;background:#D9E1F2;">جمع کل</td><td style="'+cellStyle+'font-weight:bold;">'+fmt(sumQty)+'</td>'+causeSums+'<td style="'+cellStyle+'font-weight:bold;background:#E2EFDA;">'+fmt(sumTotal)+'</td><td style="'+cellStyle+'"></td></tr>';
-    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\\\@";}</style></head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table></body></html>';
+    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\\\@";}</style></head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table>
+<style id="waste-v111-user-card-below-online-status">
+/* The signed-in identity is its own card directly below the connection/actions panel. */
+html body>header.waste-app-header .waste-header-actions .waste-header-user-card{
+  grid-column:1 / -1!important;grid-row:3!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:10px!important;width:100%!important;min-height:44px!important;
+  margin:2px 0 0!important;padding:8px 17px!important;
+  border:1px solid rgba(186,230,253,.55)!important;border-radius:12px!important;
+  background:linear-gradient(135deg,rgba(14,116,144,.48),rgba(30,64,110,.62))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 15px rgba(0,0,0,.16)!important;
+  color:#fff!important;white-space:nowrap!important;box-sizing:border-box!important;
+}
+html body>header.waste-app-header .waste-header-actions .waste-header-user-card:before{
+  content:"کاربر فعال";font-size:11px!important;font-weight:700!important;color:#bae6fd!important;
+}
+html body>header.waste-app-header .waste-header-actions .waste-header-user-card #whoAmI{
+  display:inline!important;font-size:14px!important;font-weight:900!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
+  width:9px!important;height:9px!important;flex:0 0 9px!important;
+  border-radius:50%!important;background:#34d399!important;font-size:0!important;
+  box-shadow:0 0 0 4px rgba(52,211,153,.16),0 0 12px rgba(52,211,153,.7)!important;
+  animation:wasteUserOnlinePulse 1.8s ease-in-out infinite!important;
+}
+@media(max-width:700px){
+ html body>header.waste-app-header .waste-header-actions .waste-header-user-card{
+   grid-column:1 / -1!important;grid-row:4!important;min-height:38px!important;
+   margin-top:2px!important;padding:6px 12px!important;gap:7px!important;
+ }
+ html body>header.waste-app-header .waste-header-actions .waste-header-user-card #whoAmI{font-size:12px!important}
+}
+</style>
+</body></html>';
     downloadBlob('\ufeff'+html,'application/vnd.ms-excel;charset=utf-8','گزارش-ضایعات.xls');
   } catch(e) { alert('تهیه فایل اکسل ناموفق بود: ' + (e.message || e)); }
 }
