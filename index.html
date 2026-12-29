@@ -1475,10 +1475,11 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
   <button class="tab" data-tab="admin" id="adminTab" style="display:none">مدیریت</button>
 </nav>
 <div id="mobilePageToolbar" class="mobile-page-toolbar" aria-label="نوار صفحه">
+  <div class="mobile-brand-mark" aria-label="لوگوی سامانه">PS</div>
+  <strong id="mobilePageTitle">منوی اصلی</strong>
   <button type="button" id="mobileHomeButton" class="mobile-home-button" aria-label="بازگشت به منوی صفحات" title="منوی صفحات">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9a1.2 1.2 0 0 1-1.2 1.2h-5.1v-6.2H9.3V21H4.2A1.2 1.2 0 0 1 3 19.8z"/></svg>
   </button>
-  <strong id="mobilePageTitle">منوی اصلی</strong>
 </div>
 
 <section id="entry" class="panel active">
@@ -9339,71 +9340,66 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
  @keyframes wasteHeadingAppear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 }
 </style>
-</body></html>
 
-
-<style id="waste-v131-exact-circular-brand-and-title-order">
-/* Mobile masthead: circular brand mark first, active page title directly below it. */
+<style id="waste-v132-real-circular-brand-and-clean-title-layout">
 @media screen and (max-width:900px),(pointer:coarse){
  html body #mainApp>.mobile-page-toolbar,
  html body #mainApp.mobile-menu-open>.mobile-page-toolbar,
  html body #mainApp.mobile-page-open>.mobile-page-toolbar{
-  display:flex!important;visibility:visible!important;opacity:1!important;
-  flex-direction:column!important;flex-wrap:nowrap!important;
-  align-items:center!important;justify-content:center!important;
-  gap:6px!important;min-height:0!important;height:auto!important;
-  padding:12px 10px 11px!important;
+  display:flex!important;position:relative!important;order:0!important;flex:0 0 auto!important;
+  flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:12px 10px 11px!important;box-sizing:border-box!important;overflow:visible!important;
+  text-align:center!important;border:1px solid rgba(204,236,255,.28)!important;border-radius:18px!important;
+  background:linear-gradient(135deg,rgba(8,38,67,.96),rgba(12,82,111,.92) 58%,rgba(8,111,105,.93))!important;
+  box-shadow:0 10px 26px rgba(0,12,30,.24),inset 0 1px 0 rgba(255,255,255,.12)!important;
  }
- html body #mainApp>.mobile-page-toolbar:before{
-  content:"PS"!important;order:0!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:clamp(54px,15vw,66px)!important;height:clamp(54px,15vw,66px)!important;
-  min-width:clamp(54px,15vw,66px)!important;min-height:clamp(54px,15vw,66px)!important;
-  flex:0 0 auto!important;box-sizing:border-box!important;
-  border:3px solid #d9fbff!important;border-radius:50%!important;
-  background:radial-gradient(circle at 30% 25%,#ffffff,#bceafa 48%,#62b6d2 100%)!important;
-  color:#07517a!important;font:1000 clamp(20px,5.5vw,25px)/1 Arial,sans-serif!important;
-  letter-spacing:-1px!important;
+ html body #mainApp>.mobile-page-toolbar:before{content:none!important;display:none!important}
+ html body #mainApp>.mobile-page-toolbar .mobile-brand-mark{
+  order:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;width:clamp(58px,16vw,70px)!important;height:clamp(58px,16vw,70px)!important;
+  min-width:clamp(58px,16vw,70px)!important;min-height:clamp(58px,16vw,70px)!important;
+  box-sizing:border-box!important;border:3px solid #e3fbff!important;border-radius:50%!important;
+  background:radial-gradient(circle at 30% 24%,#fff 0%,#c9f1fb 45%,#69bdd8 100%)!important;
+  color:#07517a!important;font:1000 clamp(21px,6vw,27px)/1 Arial,sans-serif!important;letter-spacing:-1px!important;
   box-shadow:0 0 0 4px rgba(100,220,232,.16),0 7px 18px rgba(0,0,0,.28),inset 0 2px 6px rgba(255,255,255,.9)!important;
+  animation:wasteBrandMarkFloat 3.6s ease-in-out infinite!important;
  }
  html body #mainApp>.mobile-page-toolbar #mobilePageTitle{
-  display:block!important;order:1!important;flex:0 0 auto!important;
-  width:100%!important;max-width:100%!important;min-width:0!important;
-  margin:0!important;padding:2px 6px!important;box-sizing:border-box!important;
-  color:#fff!important;text-align:center!important;
-  font-size:clamp(17px,4.8vw,22px)!important;font-weight:950!important;
-  line-height:1.4!important;white-space:normal!important;overflow:visible!important;
-  text-overflow:clip!important;text-wrap:balance!important;
-  text-shadow:0 2px 8px rgba(0,15,30,.55)!important;
-  background:transparent!important;border:0!important;border-radius:0!important;
+  display:block!important;order:1!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:2px 8px 5px!important;box-sizing:border-box!important;
+  color:#fff!important;text-align:center!important;font-size:clamp(17px,4.8vw,22px)!important;
+  font-weight:950!important;line-height:1.4!important;white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;text-wrap:balance!important;text-shadow:0 2px 8px rgba(0,15,30,.55)!important;
+  background:transparent!important;border:0!important;border-bottom:2px solid rgba(115,231,224,.78)!important;border-radius:0!important;
  }
  html body #mainApp>.mobile-page-toolbar:after{
-  display:block!important;order:2!important;flex:0 0 auto!important;
-  width:100%!important;text-align:center!important;
-  color:#c8e7f2!important;font-size:clamp(10px,2.9vw,12px)!important;
-  font-weight:800!important;line-height:1.45!important;
+  content:"شرکت پارس سهند رادیاتور  •  سامانه ثبت و کنترل ضایعات"!important;
+  display:block!important;order:2!important;flex:0 0 auto!important;width:100%!important;
+  color:#c8e7f2!important;font-size:clamp(10px,2.9vw,12px)!important;font-weight:800!important;
+  line-height:1.45!important;text-align:center!important;
  }
- html body #mainApp>nav.tabs{
-  position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  align-items:stretch!important;justify-content:flex-start!important;
-  padding-bottom:calc(7px + env(safe-area-inset-bottom))!important;
-  z-index:3100!important;
- }
+ html body #mainApp>.mobile-page-toolbar .mobile-home-button{display:none!important}
  html body #mainApp>nav.tabs>.tab{
-  display:flex!important;flex:1 0 clamp(66px,18vw,84px)!important;
   flex-direction:column!important;align-items:center!important;justify-content:center!important;
-  gap:5px!important;min-width:clamp(66px,18vw,84px)!important;
-  white-space:normal!important;text-align:center!important;
+  gap:5px!important;text-align:center!important;white-space:normal!important;
  }
  html body #mainApp>nav.tabs>.tab:before{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:clamp(40px,11vw,48px)!important;height:clamp(40px,11vw,48px)!important;
-  min-width:clamp(40px,11vw,48px)!important;min-height:clamp(40px,11vw,48px)!important;
-  flex:0 0 auto!important;border-radius:50%!important;
-  border:1.5px solid rgba(188,226,245,.72)!important;
-  background:linear-gradient(145deg,#244f70,#102f50)!important;
+  content:""!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 clamp(40px,11vw,48px)!important;width:clamp(40px,11vw,48px)!important;
+  height:clamp(40px,11vw,48px)!important;min-width:clamp(40px,11vw,48px)!important;
+  min-height:clamp(40px,11vw,48px)!important;box-sizing:border-box!important;border-radius:50%!important;
+  border:1.5px solid rgba(188,226,245,.72)!important;background:linear-gradient(145deg,#244f70,#102f50)!important;
   color:#e5f7ff!important;overflow:visible!important;
  }
+ html body #mainApp>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
 }
+@keyframes wasteBrandMarkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){html body #mainApp>.mobile-page-toolbar .mobile-brand-mark{animation:none!important}}
 </style>
+</body></html>
