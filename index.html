@@ -2976,107 +2976,7 @@ function exportExcel() {
     var sumQty=records.reduce(function(a,r){return a+num(r.quantity);},0);
     var causeSums=causes.map(function(c){var v=records.reduce(function(a,r){return a+exportCauseValue(r,c);},0);return '<td style="'+cellStyle+'font-weight:bold;background:#C6EFCE;">'+(v?fmt(v):'')+'</td>';}).join('');
     var footer='<tr><td colspan="8" style="'+cellStyle+'font-weight:bold;background:#D9E1F2;">جمع کل</td><td style="'+cellStyle+'font-weight:bold;">'+fmt(sumQty)+'</td>'+causeSums+'<td style="'+cellStyle+'font-weight:bold;background:#E2EFDA;">'+fmt(sumTotal)+'</td><td style="'+cellStyle+'"></td></tr>';
-    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\@";}</style>\n\n</head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table>\n\n
-<style id="waste-v90-force-visible-master-admin-grid">
-/* Force visible vertical and horizontal grid lines on every master/admin table cell. */
-html body #mainApp #master .master-table-wrap,
-html body #mainApp #admin .table-wrap{
-  border:2px solid #17365d!important;
-  outline:1px solid #17365d!important;
-  outline-offset:-1px!important;
-  box-shadow:inset 0 0 0 1px #17365d!important;
-  background:#fff!important;
-}
-html body #mainApp #master .master-table-wrap table,
-html body #mainApp #admin .table-wrap table{
-  border:1.5px solid #17365d!important;
-  border-collapse:collapse!important;
-  border-spacing:0!important;
-  empty-cells:show!important;
-}
-html body #mainApp #master .master-table-wrap table th,
-html body #mainApp #master .master-table-wrap table td,
-html body #mainApp #admin .table-wrap table th,
-html body #mainApp #admin .table-wrap table td{
-  border:1.5px solid #486783!important;
-  border-left:1.5px solid #486783!important;
-  border-right:1.5px solid #486783!important;
-  border-top:1.5px solid #486783!important;
-  border-bottom:1.5px solid #486783!important;
-  box-shadow:inset 0 0 0 0.5px #486783!important;
-  background-clip:padding-box!important;
-}
-html body #mainApp #master .master-table-wrap table thead th,
-html body #mainApp #admin .table-wrap table thead th{
-  border-color:#17365d!important;
-  border-width:1.5px!important;
-}
-html body #mainApp #master .master-table-wrap table tbody tr,
-html body #mainApp #admin .table-wrap table tbody tr{
-  border:1.5px solid #486783!important;
-}
-html body #mainApp #master .master-table-wrap table tbody td,
-html body #mainApp #admin .table-wrap table tbody td{
-  border-inline:1.5px solid #486783!important;
-}
-</style>
-
-
-<script id="waste-v91-login-users-independent-guard">
-/* Independent login-list recovery: this runs even if an earlier app initializer throws. */
-(function(){
-  var API='https://script.google.com/macros/s/AKfycbzwWkr84HPTcXMP9b7pPuArU5ND_fZncRJwwtBfLAvBLsrj7JRAAwInH90lr22BoDsK/exec';
-  var KEY='wasteAppLoginUsersCache_v1';
-  var label='در حال دریافت فهرست کاربران...';
-  function stillLoading(){
-    var s=document.getElementById('loginUser');
-    return !!(s && s.options.length && s.options[0].textContent.trim()===label);
-  }
-  function showUsers(users){
-    var s=document.getElementById('loginUser'); if(!s)return;
-    var old=s.value, seen={}, list=[];
-    (users||[]).forEach(function(u){
-      var name=String(typeof u==='string'?u:(u&&u.username)||'').trim();
-      if(name&&!seen[name]){seen[name]=1;list.push(name);}
-    });
-    try{
-      var saved=JSON.parse(localStorage.getItem('wasteAppAuth_v1')||'null');
-      if(saved&&saved.username&&!seen[saved.username])list.unshift(saved.username);
-    }catch(e){}
-    s.innerHTML='';
-    var first=document.createElement('option');
-    first.value='';first.textContent=list.length?'— انتخاب نام کاربری —':'فهرست کاربران دریافت نشد';
-    s.appendChild(first);
-    list.forEach(function(name){var o=document.createElement('option');o.value=name;o.textContent=name;s.appendChild(o);});
-    if(old&&seen[old])s.value=old;
-    var retry=document.getElementById('retryLoginUsers');
-    if(retry)retry.style.display=list.length?'none':'inline-block';
-  }
-  function recover(){
-    if(!stillLoading())return;
-    var cached=[];
-    try{cached=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(cached))cached=[];}catch(e){}
-    if(cached.length)showUsers(cached);
-    fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'loginUsers'})})
-      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-      .then(function(j){
-        if(!j||!j.ok||!j.data||!Array.isArray(j.data.users))throw new Error('Invalid login-users response');
-        try{localStorage.setItem(KEY,JSON.stringify(j.data.users));}catch(e){}
-        showUsers(j.data.users);
-        var status=document.getElementById('authStatus');if(status)status.textContent='';
-      })
-      .catch(function(){
-        if(stillLoading())showUsers(cached);
-        var status=document.getElementById('authStatus');
-        if(status)status.textContent='فهرست کاربران دریافت نشد؛ اتصال سرویس را بررسی و دوباره تلاش کنید.';
-        var retry=document.getElementById('retryLoginUsers');
-        if(retry)retry.style.display='inline-block';
-      });
-  }
-  window.setTimeout(recover,5000);
-})();
-</script>
-</body></html>';
+    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\@";}</style>\n\n</head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table>\n\n</body></html>';
     downloadBlob('\ufeff'+html,'application/vnd.ms-excel;charset=utf-8','گزارش-ضایعات.xls');
   } catch(e) { alert('تهیه فایل اکسل ناموفق بود: ' + (e.message || e)); }
 }
@@ -3784,6 +3684,68 @@ try {
 }
 // Always require the user's password; offline entry validates the locally stored PBKDF2 verifier.
 </script>
+
+<style id="waste-v90-force-visible-master-admin-grid">
+/* Force visible vertical and horizontal grid lines on every master/admin table cell. */
+html body #mainApp #master .master-table-wrap,
+html body #mainApp #admin .table-wrap{
+  border:2px solid #17365d!important;outline:1px solid #17365d!important;outline-offset:-1px!important;
+  box-shadow:inset 0 0 0 1px #17365d!important;background:#fff!important;
+}
+html body #mainApp #master .master-table-wrap table,
+html body #mainApp #admin .table-wrap table{
+  border:1.5px solid #17365d!important;border-collapse:collapse!important;border-spacing:0!important;empty-cells:show!important;
+}
+html body #mainApp #master .master-table-wrap table th,
+html body #mainApp #master .master-table-wrap table td,
+html body #mainApp #admin .table-wrap table th,
+html body #mainApp #admin .table-wrap table td{
+  border:1.5px solid #486783!important;border-left:1.5px solid #486783!important;border-right:1.5px solid #486783!important;
+  border-top:1.5px solid #486783!important;border-bottom:1.5px solid #486783!important;
+  box-shadow:inset 0 0 0 0.5px #486783!important;background-clip:padding-box!important;
+}
+html body #mainApp #master .master-table-wrap table thead th,
+html body #mainApp #admin .table-wrap table thead th{border-color:#17365d!important;border-width:1.5px!important}
+html body #mainApp #master .master-table-wrap table tbody tr,
+html body #mainApp #admin .table-wrap table tbody tr{border:1.5px solid #486783!important}
+html body #mainApp #master .master-table-wrap table tbody td,
+html body #mainApp #admin .table-wrap table tbody td{border-inline:1.5px solid #486783!important}
+</style>
+
+<script id="waste-v91-login-users-independent-guard">
+/* Independent login-list recovery. */
+(function(){
+ var API='https://script.google.com/macros/s/AKfycbzwWkr84HPTcXMP9b7pPuArU5ND_fZncRJwwtBfLAvBLsrj7JRAAwInH90lr22BoDsK/exec';
+ var KEY='wasteAppLoginUsersCache_v1',label='در حال دریافت فهرست کاربران...';
+ function stillLoading(){var s=document.getElementById('loginUser');return !!(s&&s.options.length&&s.options[0].textContent.trim()===label);}
+ function showUsers(users){
+  var s=document.getElementById('loginUser');if(!s)return;
+  var old=s.value,seen={},list=[];
+  (users||[]).forEach(function(u){var name=String(typeof u==='string'?u:(u&&u.username)||'').trim();if(name&&!seen[name]){seen[name]=1;list.push(name);}});
+  try{var saved=JSON.parse(localStorage.getItem('wasteAppAuth_v1')||'null');if(saved&&saved.username&&!seen[saved.username])list.unshift(saved.username);}catch(e){}
+  s.innerHTML='';var first=document.createElement('option');first.value='';first.textContent=list.length?'— انتخاب نام کاربری —':'فهرست کاربران دریافت نشد';s.appendChild(first);
+  list.forEach(function(name){var o=document.createElement('option');o.value=name;o.textContent=name;s.appendChild(o);});
+  if(old&&seen[old])s.value=old;var retry=document.getElementById('retryLoginUsers');if(retry)retry.style.display=list.length?'none':'inline-block';
+ }
+ function recover(){
+  if(!stillLoading())return;
+  var cached=[];try{cached=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(cached))cached=[];}catch(e){}
+  if(cached.length)showUsers(cached);
+  fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'loginUsers'})})
+   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+   .then(function(j){if(!j||!j.ok||!j.data||!Array.isArray(j.data.users))throw new Error('Invalid login-users response');
+    try{localStorage.setItem(KEY,JSON.stringify(j.data.users));}catch(e){}showUsers(j.data.users);
+    var status=document.getElementById('authStatus');if(status)status.textContent='';
+   })
+   .catch(function(){if(stillLoading())showUsers(cached);var status=document.getElementById('authStatus');
+    if(status)status.textContent='فهرست کاربران دریافت نشد؛ اتصال سرویس را بررسی و دوباره تلاش کنید.';
+    var retry=document.getElementById('retryLoginUsers');if(retry)retry.style.display='inline-block';
+   });
+ }
+ window.setTimeout(recover,5000);
+})();
+</script>
+
 
 <style id="v33-pdf-table-cell-text-fix">
 @media print{
