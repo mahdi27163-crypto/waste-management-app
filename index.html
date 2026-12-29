@@ -9244,4 +9244,44 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
 }
 }
 </style>
+
+<style id="waste-v129-circular-animated-bottom-icons">
+@keyframes wasteNavIconFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.035)}}
+@keyframes wasteNavIconPulse{0%{box-shadow:0 0 0 0 rgba(68,218,222,.38)}70%{box-shadow:0 0 0 8px rgba(68,218,222,0)}100%{box-shadow:0 0 0 0 rgba(68,218,222,0)}}
+@keyframes wasteNavActiveGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(67,224,220,0))}50%{filter:drop-shadow(0 0 7px rgba(67,224,220,.65))}}
+@media screen and (max-width:900px),(pointer:coarse){
+ html body #mainApp>nav.tabs>.tab{
+  flex:1 0 clamp(66px,18vw,84px)!important;min-width:clamp(66px,18vw,84px)!important;
+  gap:5px!important;padding:5px 3px!important;font-size:clamp(9px,2.7vw,11px)!important;
+  overflow:visible!important;
+ }
+ html body #mainApp>nav.tabs>.tab:before{
+  content:""!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 clamp(39px,10.5vw,47px)!important;width:clamp(39px,10.5vw,47px)!important;
+  height:clamp(39px,10.5vw,47px)!important;box-sizing:border-box!important;
+  border:1.5px solid rgba(188,226,245,.56)!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#244f70,#102f50)!important;color:#e5f7ff!important;
+  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;font-size:clamp(18px,5vw,23px)!important;
+  line-height:1!important;box-shadow:inset 0 2px 5px rgba(255,255,255,.13),0 4px 10px rgba(0,0,0,.24)!important;
+  animation:wasteNavIconFloat 3.8s ease-in-out infinite!important;
+ }
+ html body #mainApp>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}
+ html body #mainApp>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
+ html body #mainApp>nav.tabs>.tab.active:before{
+  border:2px solid #a8ffff!important;background:linear-gradient(145deg,#38cfc4,#167bb7)!important;
+  color:#fff!important;transform:translateY(-5px) scale(1.08)!important;
+  box-shadow:0 0 0 4px rgba(65,207,207,.14),0 5px 15px rgba(0,0,0,.28),inset 0 1px 5px rgba(255,255,255,.34)!important;
+  animation:wasteNavIconPulse 2.2s ease-out infinite,wasteNavActiveGlow 2.8s ease-in-out infinite!important;
+ }
+ html body #mainApp>nav.tabs>.tab.active{color:#fff!important;font-weight:950!important}
+ html body #mainApp>nav.tabs>.tab:active:before{transform:scale(.92)!important}
+}
+@media (prefers-reduced-motion:reduce){
+ html body #mainApp>nav.tabs>.tab:before,html body #mainApp>nav.tabs>.tab.active:before{animation:none!important}
+}
+</style>
 </body></html>
