@@ -1452,6 +1452,7 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
       <time id="wasteHeaderTime" dir="ltr">--:--:--</time>
     </div>
   </div>
+  <div class="waste-header-user-card" aria-label="کاربر واردشده"><span class="waste-header-user-icon" aria-hidden="true">●</span><strong id="whoAmI">کاربر:</strong></div>
   <div class="waste-header-actions" aria-label="وضعیت اتصال و عملیات حساب">
     <span id="syncState" class="waste-header-sync-state">آفلاین · ۰ تغییر در انتظار</span>
     <button class="waste-header-action-btn waste-header-sync-btn" id="syncNow" type="button">⟳ همگام‌سازی</button>
@@ -1462,7 +1463,7 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
 </header>
 
 <div class="wrap" id="mainApp" style="display:none">
-<div class="notice" style="background:#e0f2fe;border-color:#7dd3fc;color:#0369a1"><strong id="whoAmI">کاربر:</strong></div>
+<div class="notice" id="appNotice" style="display:none;background:#e0f2fe;border-color:#7dd3fc;color:#0369a1"></div>
 
 <nav class="tabs">
   <button class="tab active" data-tab="entry">ثبت ضایعات</button>
@@ -8982,5 +8983,37 @@ html body #mainApp>.notice #windowsInstallBtn{
  html body>header.waste-app-header .waste-header-actions #logoutBtn{grid-row:1!important}
  html body>header.waste-app-header .waste-header-actions #windowsInstallBtn{grid-row:2!important}
 }
+
+<style id="waste-v110-visible-current-user-header-card">
+/* Keep the signed-in user's identity visible in the fixed top header. */
+html body>header.waste-app-header .waste-header-user-card{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:10px!important;min-height:44px!important;max-width:100%!important;
+  padding:8px 17px!important;margin:3px auto!important;
+  border:1px solid rgba(186,230,253,.55)!important;border-radius:12px!important;
+  background:linear-gradient(135deg,rgba(14,116,144,.48),rgba(30,64,110,.62))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 15px rgba(0,0,0,.16)!important;
+  color:#fff!important;white-space:nowrap!important;
+}
+html body>header.waste-app-header .waste-header-user-card:before{
+  content:"کاربر فعال";font-size:11px!important;font-weight:700!important;color:#bae6fd!important;
+}
+html body>header.waste-app-header .waste-header-user-card #whoAmI{
+  display:inline!important;font-size:14px!important;font-weight:900!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body>header.waste-app-header .waste-header-user-icon{
+  width:9px!important;height:9px!important;flex:0 0 9px!important;
+  border-radius:50%!important;background:#34d399!important;font-size:0!important;
+  box-shadow:0 0 0 4px rgba(52,211,153,.16),0 0 12px rgba(52,211,153,.7)!important;
+  animation:wasteUserOnlinePulse 1.8s ease-in-out infinite!important;
+}
+@keyframes wasteUserOnlinePulse{0%,100%{box-shadow:0 0 0 4px rgba(52,211,153,.16),0 0 8px rgba(52,211,153,.45)}50%{box-shadow:0 0 0 7px rgba(52,211,153,.08),0 0 15px rgba(52,211,153,.8)}}
+@media(max-width:700px){
+ html body>header.waste-app-header .waste-header-user-card{min-height:36px;padding:6px 12px!important;gap:7px!important;margin:2px auto!important}
+ html body>header.waste-app-header .waste-header-user-card #whoAmI{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){html body>header.waste-app-header .waste-header-user-icon{animation:none!important}}
+</style>
 </style>
 </body></html>
