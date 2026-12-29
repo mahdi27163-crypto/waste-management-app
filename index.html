@@ -8944,4 +8944,19 @@ html body #mainApp>.notice #windowsInstallBtn{
   if(windows) windows.addEventListener('click',function(){window.location.href=exe;});
 })();
 </script>
+
+<style id="waste-v107-android-button-aligned-under-sync">
+/* Place Android installation directly below Sync and match Sync button width. */
+@media screen and (min-width:701px){
+ html body>header.waste-app-header .waste-header-actions #androidInstallBtn{
+   grid-column:2!important;
+   grid-row:2!important;
+   width:100%!important;
+   min-width:0!important;
+   max-width:100%!important;
+   justify-self:stretch!important;
+   box-sizing:border-box!important;
+ }
+}
+</style>
 </body></html>
