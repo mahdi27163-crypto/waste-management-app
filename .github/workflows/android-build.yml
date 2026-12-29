@@ -261,7 +261,7 @@ jobs:
       - name: Create native Windows desktop package
         shell: pwsh
         run: |
-          @'
+          $package = @'
           {
             "name": "waste-control-desktop",
             "version": "1.0.0",
@@ -289,8 +289,9 @@ jobs:
               "electron-builder": "^26.0.12"
             }
           }
-          '@ | Set-Content -Encoding utf8 package.json
-          @'
+          '@
+          Set-Content -Path package.json -Value $package -Encoding utf8
+          $mainSource = @'
           const { app, BrowserWindow, shell } = require('electron');
           const APP_URL = 'https://mahdi27163-crypto.github.io/waste-management-app/';
           function createWindow() {
@@ -312,7 +313,8 @@ jobs:
             app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
           });
           app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
-          '@ | Set-Content -Encoding utf8 main.cjs
+          '@
+          Set-Content -Path main.cjs -Value $mainSource -Encoding utf8
           npm install
           npx electron-builder --win nsis --x64
       - name: Verify Windows installer
