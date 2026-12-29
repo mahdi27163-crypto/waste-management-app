@@ -3185,72 +3185,7 @@ function exportExcel() {
     var sumQty=records.reduce(function(a,r){return a+num(r.quantity);},0);
     var causeSums=causes.map(function(c){var v=records.reduce(function(a,r){return a+exportCauseValue(r,c);},0);return '<td style="'+cellStyle+'font-weight:bold;background:#C6EFCE;">'+(v?fmt(v):'')+'</td>';}).join('');
     var footer='<tr><td colspan="8" style="'+cellStyle+'font-weight:bold;background:#D9E1F2;">جمع کل</td><td style="'+cellStyle+'font-weight:bold;">'+fmt(sumQty)+'</td>'+causeSums+'<td style="'+cellStyle+'font-weight:bold;background:#E2EFDA;">'+fmt(sumTotal)+'</td><td style="'+cellStyle+'"></td></tr>';
-    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\@";}</style>\n\n</head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table>\n\n
-<style id="waste-v126-fixed-desktop-navigation">
-/* Desktop: pin the page navigation to the viewport, independent of document scrolling. */
-@media screen and (min-width:901px) and (pointer:fine){
-  html body #mainApp.wrap>nav.tabs{
-    position:fixed!important;
-    /* Keep the fixed sidebar entirely below the sticky page header. */
-    top:100px!important;
-    right:6px!important;
-    left:auto!important;
-    z-index:3000!important;
-    height:calc(100vh - 114px)!important;
-    max-height:calc(100vh - 114px)!important;
-    overflow-y:auto!important;
-    overscroll-behavior:contain!important;
-    align-self:auto!important;
-    margin:0!important;
-    animation:wasteNavDockIn .55s cubic-bezier(.2,.8,.2,1) both!important;
-    box-shadow:0 10px 28px rgba(5,35,65,.28),0 0 0 1px rgba(255,255,255,.12) inset!important;
-  }
-  html body #mainApp.wrap>nav.tabs>.tab{
-    transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease!important;
-  }
-  html body #mainApp.wrap>nav.tabs>.tab:hover{
-    transform:translateX(-4px) scale(1.015)!important;
-    box-shadow:0 7px 17px rgba(4,42,76,.22)!important;
-  }
-  html body #mainApp.wrap>nav.tabs>.tab.active{
-    position:relative!important;
-    overflow:hidden!important;
-    box-shadow:0 0 0 2px rgba(50,185,195,.24),0 7px 18px rgba(4,42,76,.2)!important;
-    animation:wasteNavActivePulse 2.8s ease-in-out infinite!important;
-  }
-  html body #mainApp.wrap>nav.tabs>.tab.active:after{
-    content:""!important;position:absolute!important;inset:5px!important;
-    border:1px solid rgba(8,104,144,.28)!important;border-radius:9px!important;
-    pointer-events:none!important;
-  }
-}
-@keyframes wasteNavDockIn{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes wasteNavActivePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.08)}}
-@media(prefers-reduced-motion:reduce){
-  html body #mainApp.wrap>nav.tabs,html body #mainApp.wrap>nav.tabs>.tab{animation:none!important;transition:none!important}
-}
-</style>
-
-
-<style id="waste-v98-login-click-and-status-fix">
-/* Keep the login card interactive above decorative pseudo-elements. */
-html body #authGate:before,
-html body #authGate:after{pointer-events:none!important}
-html body #authGate .auth-card{z-index:5!important}
-html body #authGate .auth-card button,
-html body #authGate .auth-card select,
-html body #authGate .auth-card input{position:relative;z-index:6;pointer-events:auto!important}
-html body #authGate #loginBtn{cursor:pointer!important;touch-action:manipulation!important;position:relative!important;z-index:10!important}
-html body #authGate #authStatus{
- display:block!important;position:relative!important;z-index:7!important;
- min-height:38px!important;padding:10px 12px!important;margin-top:12px!important;
- border:1px solid #c5d5e5!important;border-radius:9px!important;
- background:#eef5fb!important;color:#102b45!important;
- font-size:13px!important;font-weight:800!important;line-height:1.7!important;
- text-align:center!important;visibility:visible!important;opacity:1!important;
-}
-</style>
-</body></html>';
+    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\\\@";}</style></head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table></body></html>';
     downloadBlob('\ufeff'+html,'application/vnd.ms-excel;charset=utf-8','گزارش-ضایعات.xls');
   } catch(e) { alert('تهیه فایل اکسل ناموفق بود: ' + (e.message || e)); }
 }
@@ -8865,4 +8800,30 @@ html body #mainApp #admin .table-wrap button{
 }
 </style>
 
+<style id="waste-v126-fixed-desktop-navigation">
+/* Desktop: pin the page navigation to the viewport, independent of document scrolling. */
+@media screen and (min-width:901px) and (pointer:fine){
+  html body #mainApp.wrap>nav.tabs{
+    position:fixed!important;top:100px!important;right:6px!important;left:auto!important;z-index:3000!important;
+    height:calc(100vh - 114px)!important;max-height:calc(100vh - 114px)!important;overflow-y:auto!important;
+    overscroll-behavior:contain!important;align-self:auto!important;margin:0!important;
+    animation:wasteNavDockIn .55s cubic-bezier(.2,.8,.2,1) both!important;
+    box-shadow:0 10px 28px rgba(5,35,65,.28),0 0 0 1px rgba(255,255,255,.12) inset!important;
+  }
+  html body #mainApp.wrap>nav.tabs>.tab{transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease!important}
+  html body #mainApp.wrap>nav.tabs>.tab:hover{transform:translateX(-4px) scale(1.015)!important;box-shadow:0 7px 17px rgba(4,42,76,.22)!important}
+  html body #mainApp.wrap>nav.tabs>.tab.active{position:relative!important;overflow:hidden!important;box-shadow:0 0 0 2px rgba(50,185,195,.24),0 7px 18px rgba(4,42,76,.2)!important;animation:wasteNavActivePulse 2.8s ease-in-out infinite!important}
+  html body #mainApp.wrap>nav.tabs>.tab.active:after{content:""!important;position:absolute!important;inset:5px!important;border:1px solid rgba(8,104,144,.28)!important;border-radius:9px!important;pointer-events:none!important}
+}
+@keyframes wasteNavDockIn{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wasteNavActivePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){html body #mainApp.wrap>nav.tabs,html body #mainApp.wrap>nav.tabs>.tab{animation:none!important;transition:none!important}}
+</style>
+<style id="waste-v98-login-click-and-status-fix">
+html body #authGate:before,html body #authGate:after{pointer-events:none!important}
+html body #authGate .auth-card{z-index:5!important}
+html body #authGate .auth-card button,html body #authGate .auth-card select,html body #authGate .auth-card input{position:relative;z-index:6;pointer-events:auto!important}
+html body #authGate #loginBtn{cursor:pointer!important;touch-action:manipulation!important;position:relative!important;z-index:10!important}
+html body #authGate #authStatus{display:block!important;position:relative!important;z-index:7!important;min-height:38px!important;padding:10px 12px!important;margin-top:12px!important;border:1px solid #c5d5e5!important;border-radius:9px!important;background:#eef5fb!important;color:#102b45!important;font-size:13px!important;font-weight:800!important;line-height:1.7!important;text-align:center!important;visibility:visible!important;opacity:1!important}
+</style>
 </body></html>
