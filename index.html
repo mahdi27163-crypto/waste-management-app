@@ -1301,6 +1301,127 @@ html body>header.waste-app-header .waste-header-clock-box time{
 }
 </style>
 
+
+<style id="waste-v95-sticky-animated-page-menu">
+/* Keep the page navigation docked directly below the live header. */
+html body #mainApp>nav.tabs{
+  position:sticky!important;
+  top:var(--waste-sticky-header-height,0px)!important;
+  z-index:950!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  flex-wrap:wrap!important;
+  margin:0 0 22px!important;
+  padding:9px!important;
+  border:1px solid rgba(100,135,170,.42)!important;
+  border-radius:15px!important;
+  background:rgba(239,246,252,.96)!important;
+  box-shadow:0 8px 22px rgba(15,35,60,.13)!important;
+  backdrop-filter:blur(12px)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+  isolation:isolate!important;
+}
+@keyframes wasteMenuActiveGlow{
+  0%,100%{box-shadow:0 3px 10px rgba(14,116,190,.16),inset 0 0 0 1px rgba(255,255,255,.55)}
+  50%{box-shadow:0 5px 17px rgba(14,116,190,.30),inset 0 0 0 1px rgba(255,255,255,.85)}
+}
+@keyframes wasteMenuSheen{
+  0%{transform:translateX(140%)}
+  100%{transform:translateX(-140%)}
+}
+html body #mainApp>nav.tabs>.tab{
+  position:relative!important;
+  overflow:hidden!important;
+  flex:0 0 auto!important;
+  min-height:43px!important;
+  padding:10px 19px!important;
+  border:1px solid #c5d5e5!important;
+  border-radius:11px!important;
+  background:linear-gradient(180deg,#fff 0%,#edf4fa 100%)!important;
+  color:#142f4b!important;
+  font-weight:800!important;
+  box-shadow:0 2px 5px rgba(15,35,60,.07)!important;
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease,background .24s ease!important;
+}
+html body #mainApp>nav.tabs>.tab:hover{
+  transform:translateY(-2px)!important;
+  border-color:#4c91c5!important;
+  box-shadow:0 6px 14px rgba(15,65,105,.15)!important;
+}
+html body #mainApp>nav.tabs>.tab.active{
+  background:linear-gradient(135deg,#d9efff 0%,#b9dcf5 100%)!important;
+  border:1px solid #3684bd!important;
+  color:#102f4c!important;
+  animation:wasteMenuActiveGlow 3s ease-in-out infinite!important;
+}
+html body #mainApp>nav.tabs>.tab.active:after{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  bottom:0!important;
+  left:0!important;
+  width:38%!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)!important;
+  animation:wasteMenuSheen 4.2s ease-in-out infinite!important;
+}
+html body #mainApp>nav.tabs>.tab:focus-visible{
+  outline:3px solid rgba(14,116,190,.42)!important;
+  outline-offset:2px!important;
+}
+@media(max-width:768px){
+  html body #mainApp>nav.tabs{
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    overscroll-behavior-x:contain!important;
+    scrollbar-width:thin!important;
+    margin-bottom:16px!important;
+    padding:7px!important;
+    gap:7px!important;
+  }
+  html body #mainApp>nav.tabs>.tab{
+    width:auto!important;
+    min-width:max-content!important;
+    padding:9px 14px!important;
+    font-size:12px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #mainApp>nav.tabs>.tab,
+  html body #mainApp>nav.tabs>.tab.active,
+  html body #mainApp>nav.tabs>.tab.active:after{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+<script id="waste-v95-header-height-for-sticky-menu">
+(function(){
+  function syncStickyMenuOffset(){
+    var header=document.querySelector('body>header.waste-app-header');
+    if(!header)return;
+    var height=Math.ceil(header.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--waste-sticky-header-height',height+'px');
+  }
+  function init(){
+    syncStickyMenuOffset();
+    var header=document.querySelector('body>header.waste-app-header');
+    if(header&&'ResizeObserver' in window){
+      new ResizeObserver(syncStickyMenuOffset).observe(header);
+    }
+    window.addEventListener('resize',syncStickyMenuOffset,{passive:true});
+    setTimeout(syncStickyMenuOffset,250);
+    setTimeout(syncStickyMenuOffset,1000);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
+
 </head>
 <body>
 
