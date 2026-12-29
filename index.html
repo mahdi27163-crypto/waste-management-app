@@ -1237,6 +1237,29 @@ html body svg tspan {
   fill:#000000 !important;
 }
 </style>
+
+<style id="waste-v93-sticky-app-header">
+/* Keep the application title, Jalali date and live clock visible while scrolling. */
+html body>header.waste-app-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:1000!important;
+  width:100%!important;
+  isolation:isolate!important;
+  box-shadow:0 5px 16px rgba(8,25,48,.22)!important;
+}
+html body>.wrap#mainApp{
+  position:relative!important;
+  z-index:2!important;
+}
+@media(max-width:700px){
+  html body>header.waste-app-header{
+    padding-top:12px!important;
+    padding-bottom:12px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 
