@@ -3191,12 +3191,13 @@ function exportExcel() {
 @media screen and (min-width:901px) and (pointer:fine){
   html body #mainApp.wrap>nav.tabs{
     position:fixed!important;
-    top:14px!important;
+    /* Keep the fixed sidebar entirely below the sticky page header. */
+    top:100px!important;
     right:6px!important;
     left:auto!important;
     z-index:3000!important;
-    height:calc(100vh - 28px)!important;
-    max-height:calc(100vh - 28px)!important;
+    height:calc(100vh - 114px)!important;
+    max-height:calc(100vh - 114px)!important;
     overflow-y:auto!important;
     overscroll-behavior:contain!important;
     align-self:auto!important;
