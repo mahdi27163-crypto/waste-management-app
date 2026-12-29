@@ -8965,4 +8965,22 @@ html body #mainApp>.notice #windowsInstallBtn{
  html body>header.waste-app-header .waste-header-actions #androidInstallBtn{grid-row:2!important}
 }
 </style>
+
+<style id="waste-v109-windows-button-under-logout">
+/* Windows installer sits below Logout and matches its width. */
+@media screen and (min-width:701px){
+ html body>header.waste-app-header .waste-header-actions{
+   grid-template-columns:minmax(0,1fr) 138px 108px!important;
+   grid-auto-rows:minmax(38px,auto)!important;
+ }
+ html body>header.waste-app-header .waste-header-actions #logoutBtn,
+ html body>header.waste-app-header .waste-header-actions #windowsInstallBtn{
+   grid-column:3!important;
+   width:108px!important;min-width:108px!important;max-width:108px!important;
+   box-sizing:border-box!important;justify-self:stretch!important;
+ }
+ html body>header.waste-app-header .waste-header-actions #logoutBtn{grid-row:1!important}
+ html body>header.waste-app-header .waste-header-actions #windowsInstallBtn{grid-row:2!important}
+}
+</style>
 </body></html>
