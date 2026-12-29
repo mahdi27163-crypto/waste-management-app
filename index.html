@@ -3021,6 +3021,61 @@ html body #mainApp #admin .table-wrap table tbody td{
 }
 </style>
 
+
+<script id="waste-v91-login-users-independent-guard">
+/* Independent login-list recovery: this runs even if an earlier app initializer throws. */
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbzwWkr84HPTcXMP9b7pPuArU5ND_fZncRJwwtBfLAvBLsrj7JRAAwInH90lr22BoDsK/exec';
+  var KEY='wasteAppLoginUsersCache_v1';
+  var label='در حال دریافت فهرست کاربران...';
+  function stillLoading(){
+    var s=document.getElementById('loginUser');
+    return !!(s && s.options.length && s.options[0].textContent.trim()===label);
+  }
+  function showUsers(users){
+    var s=document.getElementById('loginUser'); if(!s)return;
+    var old=s.value, seen={}, list=[];
+    (users||[]).forEach(function(u){
+      var name=String(typeof u==='string'?u:(u&&u.username)||'').trim();
+      if(name&&!seen[name]){seen[name]=1;list.push(name);}
+    });
+    try{
+      var saved=JSON.parse(localStorage.getItem('wasteAppAuth_v1')||'null');
+      if(saved&&saved.username&&!seen[saved.username])list.unshift(saved.username);
+    }catch(e){}
+    s.innerHTML='';
+    var first=document.createElement('option');
+    first.value='';first.textContent=list.length?'— انتخاب نام کاربری —':'فهرست کاربران دریافت نشد';
+    s.appendChild(first);
+    list.forEach(function(name){var o=document.createElement('option');o.value=name;o.textContent=name;s.appendChild(o);});
+    if(old&&seen[old])s.value=old;
+    var retry=document.getElementById('retryLoginUsers');
+    if(retry)retry.style.display=list.length?'none':'inline-block';
+  }
+  function recover(){
+    if(!stillLoading())return;
+    var cached=[];
+    try{cached=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(cached))cached=[];}catch(e){}
+    if(cached.length)showUsers(cached);
+    fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'loginUsers'})})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(j){
+        if(!j||!j.ok||!j.data||!Array.isArray(j.data.users))throw new Error('Invalid login-users response');
+        try{localStorage.setItem(KEY,JSON.stringify(j.data.users));}catch(e){}
+        showUsers(j.data.users);
+        var status=document.getElementById('authStatus');if(status)status.textContent='';
+      })
+      .catch(function(){
+        if(stillLoading())showUsers(cached);
+        var status=document.getElementById('authStatus');
+        if(status)status.textContent='فهرست کاربران دریافت نشد؛ اتصال سرویس را بررسی و دوباره تلاش کنید.';
+        var retry=document.getElementById('retryLoginUsers');
+        if(retry)retry.style.display='inline-block';
+      });
+  }
+  window.setTimeout(recover,5000);
+})();
+</script>
 </body></html>';
     downloadBlob('\ufeff'+html,'application/vnd.ms-excel;charset=utf-8','گزارش-ضایعات.xls');
   } catch(e) { alert('تهیه فایل اکسل ناموفق بود: ' + (e.message || e)); }
