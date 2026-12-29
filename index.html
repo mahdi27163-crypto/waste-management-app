@@ -9614,3 +9614,156 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
 
 </body>
 </html>
+
+
+
+<style id="waste-v133-unified-mobile-shell-final">
+/* One consistent phone layout before and after authentication. */
+@media screen and (max-width:900px),(pointer:coarse){
+ html,body{
+  width:100%!important;min-width:0!important;height:100%!important;min-height:100%!important;
+  margin:0!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#071c34 0%,#10496b 48%,#087e7a 100%)!important;
+ }
+ #authGate{
+  position:fixed!important;inset:0!important;z-index:5000!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;box-sizing:border-box!important;overflow-y:auto!important;
+  padding:max(18px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom))!important;
+  background:radial-gradient(ellipse at 12% 12%,rgba(74,203,202,.22),transparent 36%),
+   radial-gradient(ellipse at 92% 38%,rgba(80,157,215,.18),transparent 40%),
+   linear-gradient(150deg,#0b2038 0%,#123e5b 54%,#0a6266 100%)!important;
+  background-image:radial-gradient(ellipse at 12% 12%,rgba(74,203,202,.22),transparent 36%),
+   radial-gradient(ellipse at 92% 38%,rgba(80,157,215,.18),transparent 40%),
+   linear-gradient(150deg,#0b2038 0%,#123e5b 54%,#0a6266 100%)!important;
+ }
+ #authGate .auth-card{
+  width:min(440px,100%)!important;max-width:100%!important;
+  max-height:calc(100dvh - 36px)!important;overflow-y:auto!important;
+  margin:auto!important;padding:clamp(20px,5vw,28px)!important;
+  border:1px solid rgba(219,242,255,.55)!important;border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(250,253,255,.98),rgba(226,242,250,.97))!important;
+  box-shadow:0 24px 64px rgba(0,12,30,.38)!important;
+ }
+ #mainApp.wrap,#mainApp.wrap.mobile-menu-open,#mainApp.wrap.mobile-page-open{
+  position:fixed!important;inset:0!important;z-index:3000!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:8px!important;
+  width:100%!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-height:none!important;max-width:none!important;
+  margin:0!important;padding:calc(env(safe-area-inset-top) + 9px) 10px 0!important;
+  box-sizing:border-box!important;overflow:hidden!important;direction:rtl!important;
+  background:radial-gradient(ellipse at 10% 12%,rgba(74,203,202,.22),transparent 36%),
+   radial-gradient(ellipse at 92% 38%,rgba(80,157,215,.18),transparent 40%),
+   linear-gradient(150deg,#0b2038 0%,#123e5b 54%,#0a6266 100%)!important;
+ }
+ #mainApp.mobile-menu-open{justify-content:flex-start!important}
+ #mainApp.mobile-page-open{justify-content:flex-start!important}
+ #mainApp>.mobile-page-toolbar,
+ #mainApp.mobile-menu-open>.mobile-page-toolbar,
+ #mainApp.mobile-page-open>.mobile-page-toolbar{
+  display:flex!important;position:relative!important;inset:auto!important;z-index:3005!important;
+  order:0!important;flex:0 0 auto!important;flex-direction:column!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;gap:6px!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:9px 10px 8px!important;box-sizing:border-box!important;
+  border:1px solid rgba(204,236,255,.25)!important;border-radius:17px!important;
+  background:linear-gradient(135deg,rgba(8,38,67,.96),rgba(12,82,111,.92) 58%,rgba(8,111,105,.93))!important;
+  box-shadow:0 10px 26px rgba(0,12,30,.24),inset 0 1px 0 rgba(255,255,255,.12)!important;
+ }
+ #mainApp>.mobile-page-toolbar .mobile-brand-mark,
+ #mainApp.mobile-menu-open>.mobile-page-toolbar .mobile-brand-mark,
+ #mainApp.mobile-page-open>.mobile-page-toolbar .mobile-brand-mark{
+  display:flex!important;visibility:visible!important;opacity:1!important;order:0!important;
+  align-items:center!important;justify-content:center!important;flex:0 0 58px!important;
+  width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
+  margin:0!important;padding:0!important;border:3px solid #e3fbff!important;border-radius:50%!important;
+  box-sizing:border-box!important;background:radial-gradient(circle at 30% 24%,#fff 0%,#c9f1fb 45%,#69bdd8 100%)!important;
+  color:#07517a!important;font:1000 23px/1 Arial,sans-serif!important;letter-spacing:-1px!important;
+  box-shadow:0 0 0 4px rgba(100,220,232,.16),0 7px 18px rgba(0,0,0,.28),inset 0 2px 6px rgba(255,255,255,.9)!important;
+  animation:wasteBrandMarkFloat 3.6s ease-in-out infinite!important;
+ }
+ #mainApp>.mobile-page-toolbar #mobilePageTitle,
+ #mainApp.mobile-menu-open>.mobile-page-toolbar #mobilePageTitle,
+ #mainApp.mobile-page-open>.mobile-page-toolbar #mobilePageTitle{
+  display:block!important;visibility:visible!important;opacity:1!important;order:1!important;
+  flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:2px 8px 5px!important;box-sizing:border-box!important;
+  color:#fff!important;text-align:center!important;font-size:clamp(17px,4.7vw,22px)!important;
+  font-weight:950!important;line-height:1.4!important;white-space:normal!important;
+  overflow:visible!important;text-overflow:clip!important;text-wrap:balance!important;
+  text-shadow:0 2px 8px rgba(0,15,30,.55)!important;border:0!important;
+  border-bottom:2px solid rgba(115,231,224,.78)!important;background:transparent!important;
+ }
+ #mainApp>.mobile-page-toolbar:after{order:2!important;display:block!important;flex:0 0 auto!important;
+  width:100%!important;margin:0!important;color:#c8e7f2!important;text-align:center!important;
+  font-size:clamp(10px,2.8vw,12px)!important;font-weight:800!important;line-height:1.4!important}
+ #mainApp>.mobile-page-toolbar #mobileHomeButton,
+ #mainApp.mobile-menu-open>.mobile-page-toolbar #mobileHomeButton,
+ #mainApp.mobile-page-open>.mobile-page-toolbar #mobileHomeButton{display:none!important}
+ #mainApp.mobile-page-open>nav.tabs,
+ #mainApp.mobile-menu-open>nav.tabs,
+ #mainApp>nav.tabs{
+  position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;
+  z-index:3200!important;order:3!important;display:flex!important;flex:0 0 auto!important;
+  flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;
+  justify-content:space-around!important;gap:2px!important;width:100%!important;min-width:0!important;
+  margin:0!important;padding:6px 5px calc(7px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;overflow-x:auto!important;overflow-y:hidden!important;
+  border-top:1px solid rgba(190,225,245,.35)!important;border-radius:15px 15px 0 0!important;
+  background:linear-gradient(180deg,rgba(7,35,61,.98),rgba(4,22,42,1))!important;
+  box-shadow:0 -8px 25px rgba(0,10,25,.24)!important;
+ }
+ #mainApp>nav.tabs:before{display:none!important;content:none!important}
+ #mainApp>nav.tabs>.tab{
+  display:flex!important;flex:1 0 0!important;min-width:0!important;max-width:none!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;margin:0!important;padding:4px 1px!important;
+  border:0!important;border-radius:10px!important;background:transparent!important;
+  color:#e4f4ff!important;text-align:center!important;white-space:normal!important;
+  font-size:clamp(8px,2.45vw,10px)!important;font-weight:800!important;line-height:1.2!important;
+ }
+ #mainApp>nav.tabs>.tab:before{
+  content:""!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 39px!important;width:39px!important;height:39px!important;min-width:39px!important;min-height:39px!important;
+  box-sizing:border-box!important;border:1.5px solid rgba(188,226,245,.72)!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#244f70,#102f50)!important;color:#e5f7ff!important;
+  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;font-size:20px!important;line-height:1!important;
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.13),0 4px 10px rgba(0,0,0,.24)!important;
+  animation:wasteNavIconFloat 3.8s ease-in-out infinite!important;
+ }
+ #mainApp>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}
+ #mainApp>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
+ #mainApp>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}
+ #mainApp>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
+ #mainApp>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}
+ #mainApp>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
+ #mainApp>nav.tabs>.tab.active{color:#fff!important;background:rgba(50,173,190,.16)!important}
+ #mainApp>nav.tabs>.tab.active:before{
+  border:2px solid #a8ffff!important;background:linear-gradient(145deg,#38cfc4,#167bb7)!important;
+  color:#fff!important;transform:translateY(-3px) scale(1.05)!important;
+  box-shadow:0 0 0 4px rgba(65,207,207,.14),0 5px 15px rgba(0,0,0,.28)!important;
+  animation:wasteNavIconPulse 2.2s ease-out infinite,wasteNavActiveGlow 2.8s ease-in-out infinite!important;
+ }
+ #mainApp.mobile-page-open>nav.tabs{display:flex!important}
+ #mainApp.mobile-page-open>.notice,#mainApp.mobile-menu-open>.notice{display:none!important}
+ #mainApp.mobile-page-open>nav.tabs~.panel{order:2!important}
+ #mainApp.mobile-page-open>.panel{
+  display:none!important;order:2!important;flex:1 1 auto!important;min-height:0!important;
+  width:100%!important;max-width:100%!important;margin:0!important;padding:10px!important;
+  box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;border-radius:16px!important;
+ }
+ #mainApp.mobile-page-open>.panel.active{display:block!important}
+ #mainApp.mobile-menu-open>.panel{display:none!important}
+}
+@media screen and (max-width:380px){
+ #mainApp>nav.tabs>.tab:before{flex-basis:35px!important;width:35px!important;height:35px!important;min-width:35px!important;min-height:35px!important}
+ #mainApp>nav.tabs>.tab{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #mainApp>.mobile-page-toolbar .mobile-brand-mark,#mainApp>nav.tabs>.tab:before,
+ #mainApp>nav.tabs>.tab.active:before{animation:none!important}
+}
+</style>
