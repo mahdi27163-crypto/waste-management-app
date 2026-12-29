@@ -3195,7 +3195,124 @@ function exportExcel() {
     var sumQty=records.reduce(function(a,r){return a+num(r.quantity);},0);
     var causeSums=causes.map(function(c){var v=records.reduce(function(a,r){return a+exportCauseValue(r,c);},0);return '<td style="'+cellStyle+'font-weight:bold;background:#C6EFCE;">'+(v?fmt(v):'')+'</td>';}).join('');
     var footer='<tr><td colspan="8" style="'+cellStyle+'font-weight:bold;background:#D9E1F2;">جمع کل</td><td style="'+cellStyle+'font-weight:bold;">'+fmt(sumQty)+'</td>'+causeSums+'<td style="'+cellStyle+'font-weight:bold;background:#E2EFDA;">'+fmt(sumTotal)+'</td><td style="'+cellStyle+'"></td></tr>';
-    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\\\@";}</style></head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table></body></html>';
+    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{direction:rtl;font-family:Tahoma}table{border-collapse:collapse;direction:rtl;width:100%}td,th{mso-number-format:"\\\\@";}</style></head><body dir="rtl"><table border="1" dir="rtl"><thead>'+headerRow1+headerRow2+'</thead><tbody>'+bodyRows+'</tbody><tfoot>'+footer+'</tfoot></table>
+<style id="waste-v133-mobile-login-isolation-and-real-bottom-navigation">
+/* Keep the authenticated workspace out of the login screen and normalize both mobile states. */
+@media screen and (max-width:900px),(pointer:coarse){
+ html body #mainApp:not(.mobile-menu-open):not(.mobile-page-open){
+  display:none!important;
+ }
+ html body #authGate:not([style*="display: none"]){
+  position:fixed!important;inset:0!important;z-index:99999!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-height:100dvh!important;overflow-y:auto!important;isolation:isolate!important;
+  background:linear-gradient(145deg,#071c34 0%,#10496b 52%,#087e7a 100%)!important;
+  opacity:1!important;visibility:visible!important;
+ }
+ html body #authGate:not([style*="display: none"]) .auth-card{
+  position:relative!important;z-index:1!important;max-height:calc(100dvh - 28px)!important;
+  overflow-y:auto!important;width:min(420px,100%)!important;
+ }
+ /* One actual circular emblem only; the title sits immediately below it. */
+ html body #mainApp>.mobile-page-toolbar .mobile-brand-mark{display:none!important}
+ html body #mainApp>.mobile-page-toolbar #mobileHomeButton{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  order:0!important;flex:0 0 62px!important;width:62px!important;height:62px!important;
+  min-width:62px!important;min-height:62px!important;margin:0 auto!important;padding:0!important;
+  align-items:center!important;justify-content:center!important;border-radius:50%!important;
+  border:3px solid #e3fbff!important;
+  background:radial-gradient(circle at 30% 25%,#fff 0%,#c9f1fb 48%,#69bdd8 100%)!important;
+  color:#07517a!important;box-shadow:0 0 0 4px rgba(100,220,232,.16),0 7px 18px rgba(0,0,0,.28),inset 0 2px 6px rgba(255,255,255,.9)!important;
+ }
+ html body #mainApp>.mobile-page-toolbar #mobileHomeButton:before{
+  content:"PS"!important;display:block!important;color:#07517a!important;
+  font:1000 25px/1 Arial,sans-serif!important;letter-spacing:-1px!important;
+ }
+ html body #mainApp>.mobile-page-toolbar #mobilePageTitle{
+  order:1!important;display:block!important;width:100%!important;
+  margin:0!important;padding:2px 6px 5px!important;text-align:center!important;
+ }
+ /* The menu and every page share the same fixed bottom navigation geometry. */
+ html body #mainApp.mobile-menu-open>nav.tabs,
+ html body #mainApp.mobile-page-open>nav.tabs{
+  position:fixed!important;inset:auto 0 0 0!important;top:auto!important;
+  z-index:3200!important;display:flex!important;flex-direction:row!important;
+  flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:auto!important;min-height:78px!important;max-height:calc(92px + env(safe-area-inset-bottom))!important;
+  margin:0!important;padding:7px 6px calc(7px + env(safe-area-inset-bottom))!important;
+  gap:4px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  border:0!important;border-top:1px solid rgba(202,232,250,.24)!important;
+  border-radius:17px 17px 0 0!important;
+  background:linear-gradient(180deg,rgba(7,35,61,.98),rgba(4,22,42,1))!important;
+  box-shadow:0 -8px 28px rgba(0,10,25,.32)!important;
+  backdrop-filter:blur(18px)!important;scrollbar-width:none!important;
+ }
+ html body #mainApp.mobile-menu-open>nav.tabs::-webkit-scrollbar,
+ html body #mainApp.mobile-page-open>nav.tabs::-webkit-scrollbar{display:none!important}
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab{
+  display:flex!important;position:relative!important;flex:1 0 clamp(66px,17vw,82px)!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;width:auto!important;min-width:clamp(66px,17vw,82px)!important;
+  max-width:110px!important;min-height:64px!important;height:auto!important;
+  margin:0!important;padding:5px 3px!important;box-sizing:border-box!important;
+  border:1px solid transparent!important;border-radius:12px!important;
+  background:transparent!important;color:#d8eaf5!important;
+  text-align:center!important;font-family:inherit!important;
+  font-size:clamp(9px,2.7vw,11px)!important;font-weight:850!important;
+  line-height:1.25!important;white-space:normal!important;box-shadow:none!important;
+ }
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab:before,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab:before{
+  content:""!important;display:flex!important;flex:0 0 clamp(40px,10.8vw,47px)!important;
+  align-items:center!important;justify-content:center!important;
+  width:clamp(40px,10.8vw,47px)!important;height:clamp(40px,10.8vw,47px)!important;
+  min-width:clamp(40px,10.8vw,47px)!important;min-height:clamp(40px,10.8vw,47px)!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+  border:1.5px solid rgba(188,226,245,.72)!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#244f70,#102f50)!important;color:#e5f7ff!important;
+  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;
+  font-size:clamp(18px,5vw,23px)!important;line-height:1!important;
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.13),0 4px 10px rgba(0,0,0,.24)!important;
+  animation:wasteNavIconFloat 3.8s ease-in-out infinite!important;
+ }
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab:nth-child(1):before,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab:nth-child(2):before,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab:nth-child(3):before,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab:nth-child(4):before,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab:nth-child(5):before,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab:nth-child(6):before,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab.active,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab.active{
+  color:#fff!important;font-weight:950!important;
+  background:linear-gradient(145deg,rgba(41,174,184,.24),rgba(54,130,185,.2))!important;
+  border-color:rgba(102,222,221,.35)!important;
+ }
+ html body #mainApp.mobile-menu-open>nav.tabs>.tab.active:before,
+ html body #mainApp.mobile-page-open>nav.tabs>.tab.active:before{
+  border:2px solid #a8ffff!important;background:linear-gradient(145deg,#38cfc4,#167bb7)!important;
+  color:#fff!important;box-shadow:0 0 0 4px rgba(65,207,207,.14),0 5px 15px rgba(0,0,0,.28)!important;
+  animation:wasteNavIconPulse 2.2s ease-out infinite,wasteNavActiveGlow 2.8s ease-in-out infinite!important;
+ }
+ /* Keep the scrollable page area above the bottom menu on both menu and page states. */
+ html body #mainApp.mobile-menu-open,
+ html body #mainApp.mobile-page-open{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body #mainApp>.mobile-page-toolbar #mobileHomeButton,
+ html body #mainApp>nav.tabs>.tab:before{animation:none!important}
+}
+</style>
+
+</body></html>';
     downloadBlob('\ufeff'+html,'application/vnd.ms-excel;charset=utf-8','گزارش-ضایعات.xls');
   } catch(e) { alert('تهیه فایل اکسل ناموفق بود: ' + (e.message || e)); }
 }
