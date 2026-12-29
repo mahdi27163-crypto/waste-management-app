@@ -1478,7 +1478,7 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
   <button type="button" id="mobileHomeButton" class="mobile-home-button" aria-label="بازگشت به منوی صفحات" title="منوی صفحات">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9a1.2 1.2 0 0 1-1.2 1.2h-5.1v-6.2H9.3V21H4.2A1.2 1.2 0 0 1 3 19.8z"/></svg>
   </button>
-  <strong id="mobilePageTitle">صفحه انتخاب‌شده</strong>
+  <strong id="mobilePageTitle">منوی اصلی</strong>
 </div>
 
 <section id="entry" class="panel active">
@@ -5217,6 +5217,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   }
   arrangeToolbarActions();
   function showMenu() {
+    title.textContent = 'منوی اصلی';
     app.classList.remove('mobile-page-open');
     app.classList.add('mobile-menu-open');
     arrangeToolbarActions();
