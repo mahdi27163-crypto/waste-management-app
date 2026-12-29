@@ -1452,10 +1452,15 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
       <time id="wasteHeaderTime" dir="ltr">--:--:--</time>
     </div>
   </div>
+  <div class="waste-header-actions" aria-label="وضعیت اتصال و عملیات حساب">
+    <span id="syncState" class="waste-header-sync-state">آفلاین · ۰ تغییر در انتظار</span>
+    <button class="waste-header-action-btn waste-header-sync-btn" id="syncNow" type="button">⟳ همگام‌سازی</button>
+    <button class="waste-header-action-btn waste-header-logout-btn" id="logoutBtn" type="button">خروج</button>
+  </div>
 </header>
 
 <div class="wrap" id="mainApp" style="display:none">
-<div class="notice" style="background:#e0f2fe;border-color:#7dd3fc;color:#0369a1"><strong id="whoAmI">کاربر:</strong> <span id="syncState">آفلاین</span> <button class="secondary" id="syncNow" type="button" style="padding:6px 12px;font-size:12px;margin-right:auto">همگام‌سازی</button><button class="secondary" id="logoutBtn" type="button" style="padding:6px 12px;font-size:12px">خروج</button></div>
+<div class="notice" style="background:#e0f2fe;border-color:#7dd3fc;color:#0369a1"><strong id="whoAmI">کاربر:</strong></div>
 
 <nav class="tabs">
   <button class="tab active" data-tab="entry">ثبت ضایعات</button>
@@ -5184,36 +5189,20 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'') || !!(window.matchMedia && (window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches));
   }
   function arrangeToolbarActions() {
-    /* Menu: keep both actions visible in the navy notice bar.
-       Inner pages: move them to the persistent page toolbar. */
-    var mobile = isMobile();
-    var menuOpen = app.classList.contains('mobile-menu-open');
-    var target = (mobile && !menuOpen) ? toolbar : notice;
-    if (syncButton && syncButton.parentNode !== target) target.appendChild(syncButton);
-    if (logoutButton && logoutButton.parentNode !== target) target.appendChild(logoutButton);
-    if (menuOpen) {
-      notice.style.setProperty('display','flex','important');
-      notice.style.setProperty('visibility','visible','important');
-      [syncButton,logoutButton].forEach(function(btn){
-        if(!btn)return;
+    /* Keep connection status and account actions permanently in the top header. */
+    var headerActions = document.querySelector('.waste-header-actions');
+    [syncButton,logoutButton].forEach(function(btn){
+      if(btn && headerActions && btn.parentNode !== headerActions) headerActions.appendChild(btn);
+      if(btn){
         btn.style.setProperty('display','inline-flex','important');
         btn.style.setProperty('visibility','visible','important');
         btn.style.setProperty('opacity','1','important');
-        btn.style.setProperty('position','static','important');
+        btn.style.setProperty('position','relative','important');
         btn.style.setProperty('flex','0 0 auto','important');
-      });
-    } else {
-      notice.style.removeProperty('display');
-      notice.style.removeProperty('visibility');
-      [syncButton,logoutButton].forEach(function(btn){
-        if(!btn)return;
-        btn.style.removeProperty('display');
-        btn.style.removeProperty('visibility');
-        btn.style.removeProperty('opacity');
-        btn.style.removeProperty('position');
-        btn.style.removeProperty('flex');
-      });
-    }
+      }
+    });
+    var syncState=document.getElementById('syncState');
+    if(syncState && headerActions && syncState.parentNode!==headerActions) headerActions.insertBefore(syncState,headerActions.firstChild);
   }
   arrangeToolbarActions();
   function showMenu() {
@@ -8844,5 +8833,66 @@ html body #authGate .auth-card .password-toggle .eye-open{display:none}
 html body #authGate .auth-card .password-toggle .eye-closed{display:block}
 html body #authGate .auth-card .password-toggle.is-visible .eye-open{display:block}
 html body #authGate .auth-card .password-toggle.is-visible .eye-closed{display:none}
+</style>
+
+<style id="waste-v103-header-sync-and-logout-actions">
+/* Connection status and account actions are part of the fixed navy application header. */
+html body>header.waste-app-header{
+  row-gap:14px!important;
+}
+html body>header.waste-app-header .waste-header-actions{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-wrap:wrap!important;gap:9px!important;width:100%!important;max-width:100%!important;
+  margin:2px auto 0!important;padding:10px 12px!important;
+  border:1px solid rgba(191,219,254,.28)!important;border-radius:13px!important;
+  background:rgba(2,18,42,.30)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 16px rgba(0,0,0,.12)!important;
+}
+html body>header.waste-app-header .waste-header-sync-state{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:38px!important;padding:7px 13px!important;border-radius:9px!important;
+  background:rgba(16,185,129,.15)!important;border:1px solid rgba(110,231,183,.42)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:12px!important;
+  font-weight:800!important;white-space:nowrap!important;direction:rtl!important;
+}
+html body>header.waste-app-header .waste-header-action-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:104px!important;min-height:38px!important;
+  margin:0!important;padding:7px 15px!important;border-radius:9px!important;
+  border:1px solid rgba(255,255,255,.48)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-family:inherit!important;font-size:12px!important;font-weight:800!important;
+  white-space:nowrap!important;cursor:pointer!important;touch-action:manipulation!important;
+  box-shadow:0 3px 9px rgba(0,0,0,.15)!important;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease!important;
+}
+html body>header.waste-app-header .waste-header-sync-btn{
+  background:linear-gradient(135deg,#0d9488,#047857)!important;
+  border-color:rgba(167,243,208,.65)!important;
+}
+html body>header.waste-app-header .waste-header-logout-btn{
+  background:linear-gradient(135deg,#dc5b55,#b91c1c)!important;
+  border-color:rgba(254,202,202,.65)!important;
+}
+html body>header.waste-app-header .waste-header-action-btn:hover{
+  filter:brightness(1.12)!important;transform:translateY(-2px)!important;
+  box-shadow:0 6px 14px rgba(0,0,0,.22)!important;
+}
+@media(max-width:700px){
+  html body>header.waste-app-header{gap:10px!important;padding:14px 10px!important}
+  html body>header.waste-app-header .waste-header-actions{
+    gap:6px!important;padding:8px 6px!important;margin-top:3px!important;
+  }
+  html body>header.waste-app-header .waste-header-sync-state{
+    flex:1 1 100%!important;min-height:34px!important;font-size:11px!important;
+  }
+  html body>header.waste-app-header .waste-header-action-btn{
+    flex:1 1 0!important;min-width:0!important;min-height:36px!important;
+    padding:6px 8px!important;font-size:11px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body>header.waste-app-header .waste-header-action-btn{transition:none!important}
+}
 </style>
 </body></html>
