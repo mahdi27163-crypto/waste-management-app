@@ -316,7 +316,7 @@ jobs:
           '@
           Set-Content -Path main.cjs -Value $mainSource -Encoding utf8
           npm install
-          npx electron-builder --win nsis --x64
+          npx electron-builder --win nsis --x64 --publish never
       - name: Verify Windows installer
         shell: pwsh
         run: |
