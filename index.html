@@ -3903,39 +3903,43 @@ function exportDashboardTablePdf(button){
   });
 })();
 
-/* Bind login inside the same JavaScript scope as doLogin(). */
-document.getElementById('loginBtn').addEventListener('click',doLogin);
-document.getElementById('retryLoginUsers').addEventListener('click',function(){this.style.display='none';loadLoginUsers(true);});
-document.getElementById('showLoginPass').addEventListener('click',function(){var pass=document.getElementById('loginPass');var visible=pass.type==='password';pass.type=visible?'text':'password';this.classList.toggle('is-visible',visible);this.setAttribute('aria-pressed',String(visible));this.setAttribute('aria-label',visible?'مخفی کردن رمز عبور':'نمایش رمز عبور');this.title=visible?'مخفی کردن رمز عبور':'نمایش رمز عبور';});
-refreshBiometricButton();
-document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
-document.getElementById('syncNow').addEventListener('click',function(){syncNow(false);});
-document.getElementById('logoutBtn').addEventListener('click',logout);
-document.getElementById('newLoginRole').addEventListener('change',function(){var p=document.getElementById('newLoginPass');p.placeholder=this.value==='admin'?'حداقل ۸ کاراکتر':'دقیقاً ۴ رقم';p.inputMode=this.value==='admin'?'text':'numeric';p.maxLength=this.value==='admin'?64:4;});
-document.getElementById('createLoginUser').addEventListener('click',createUser);
-document.getElementById('refreshUsers').addEventListener('click',refreshUsers);
-document.getElementById('resetAllRecordsBtn').addEventListener('click',resetAllWasteRecords);
-document.getElementById('refreshDeletedRecords').addEventListener('click',loadDeletedRecords);
-document.getElementById('clearCacheBtn').addEventListener('click', function() {
-  if(!auth || auth.role !== 'admin') { alert('این عملیات فقط برای مدیر سامانه مجاز است.'); return; }
-  var phrase = prompt('هشدار: این عملیات ممکن است سوابق محلیِ همگام‌نشده و صف همگام‌سازی را حذف کند و باعث خروج از حساب شود. برای ادامه عبارت «پاک‌سازی» را وارد کنید.');
-  if(phrase !== 'پاک‌سازی') return;
-  if(!confirm('تأیید نهایی: از اطلاعات مهم پشتیبان گرفته‌اید و از حذف داده‌های محلی و صف همگام‌سازی آگاه هستید؟')) return;
-  localStorage.removeItem(DB_KEY); localStorage.removeItem(AUTH_KEY); localStorage.removeItem(QUEUE_KEY); location.reload();
-});
-window.addEventListener('online',function(){updateSyncStatus();if(auth)syncNow(true).catch(function(e){console.warn('Online sync:',e);});});
-window.addEventListener('offline',updateSyncStatus);
-
-// Start login-user retrieval before rendering other application views.
-// A rendering error must never leave the login selector stuck on its initial loading message.
-loadLoginUsers();
-// Keep the entry date empty until the user explicitly selects a date.
-try {
-  renderAll();
-} catch (renderError) {
-  console.error('Initial application rendering failed:', renderError);
+/* Initialize DOM-dependent controls only after the document has been parsed. */
+function initializeWasteApplicationUi(){
+  document.getElementById('loginBtn').addEventListener('click',doLogin);
+  document.getElementById('retryLoginUsers').addEventListener('click',function(){this.style.display='none';loadLoginUsers(true);});
+  document.getElementById('showLoginPass').addEventListener('click',function(){var pass=document.getElementById('loginPass');var visible=pass.type==='password';pass.type=visible?'text':'password';this.classList.toggle('is-visible',visible);this.setAttribute('aria-pressed',String(visible));this.setAttribute('aria-label',visible?'مخفی کردن رمز عبور':'نمایش رمز عبور');this.title=visible?'مخفی کردن رمز عبور':'نمایش رمز عبور';});
+  refreshBiometricButton();
+  document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+  document.getElementById('syncNow').addEventListener('click',function(){syncNow(false);});
+  document.getElementById('logoutBtn').addEventListener('click',logout);
+  document.getElementById('newLoginRole').addEventListener('change',function(){var p=document.getElementById('newLoginPass');p.placeholder=this.value==='admin'?'حداقل ۸ کاراکتر':'دقیقاً ۴ رقم';p.inputMode=this.value==='admin'?'text':'numeric';p.maxLength=this.value==='admin'?64:4;});
+  document.getElementById('createLoginUser').addEventListener('click',createUser);
+  document.getElementById('refreshUsers').addEventListener('click',refreshUsers);
+  document.getElementById('resetAllRecordsBtn').addEventListener('click',resetAllWasteRecords);
+  document.getElementById('refreshDeletedRecords').addEventListener('click',loadDeletedRecords);
+  document.getElementById('clearCacheBtn').addEventListener('click', function() {
+    if(!auth || auth.role !== 'admin') { alert('این عملیات فقط برای مدیر سامانه مجاز است.'); return; }
+    var phrase = prompt('هشدار: این عملیات ممکن است سوابق محلیِ همگام‌نشده و صف همگام‌سازی را حذف کند و باعث خروج از حساب شود. برای ادامه عبارت «پاک‌سازی» را وارد کنید.');
+    if(phrase !== 'پاک‌سازی') return;
+    if(!confirm('تأیید نهایی: از اطلاعات مهم پشتیبان گرفته‌اید و از حذف داده‌های محلی و صف همگام‌سازی آگاه هستید؟')) return;
+    localStorage.removeItem(DB_KEY); localStorage.removeItem(AUTH_KEY); localStorage.removeItem(QUEUE_KEY); location.reload();
+  });
+  window.addEventListener('online',function(){updateSyncStatus();if(auth)syncNow(true).catch(function(e){console.warn('Online sync:',e);});});
+  window.addEventListener('offline',updateSyncStatus);
+  
+  // Start login-user retrieval before rendering other application views.
+  // A rendering error must never leave the login selector stuck on its initial loading message.
+  loadLoginUsers();
+  // Keep the entry date empty until the user explicitly selects a date.
+  try {
+    renderAll();
+  } catch (renderError) {
+    console.error('Initial application rendering failed:', renderError);
+  }
+  // Always require the user's password; offline entry validates the locally stored PBKDF2 verifier.
 }
-// Always require the user's password; offline entry validates the locally stored PBKDF2 verifier.
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeWasteApplicationUi,{once:true});
+else initializeWasteApplicationUi();
 </script>
 
 <style id="waste-v90-force-visible-master-admin-grid">
