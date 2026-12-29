@@ -3709,7 +3709,11 @@ function logout(){
   // Return to the login screen without deleting the saved offline session,
   // password verifier, biometric enrollment, local records or sync queue.
   auth = null;
-  document.getElementById('mainApp').style.display = 'none';
+  var mainApp = document.getElementById('mainApp');
+  if (mainApp) {
+    mainApp.classList.remove('mobile-menu-open','mobile-page-open');
+    mainApp.style.display = 'none';
+  }
   document.getElementById('authGate').style.display = 'flex';
   var pass = document.getElementById('loginPass');
   if (pass) pass.value = '';
