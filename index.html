@@ -9426,5 +9426,65 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
  html body #mainApp>.mobile-page-toolbar #mobilePageTitle{animation:wasteHeadingAppear .42s ease-out both}
  @keyframes wasteHeadingAppear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 }
+
+<style id="waste-v135-auth-visibility-and-login-brand">
+/* Keep the application completely isolated from the login screen. */
+html body:not(.waste-authenticated) #mainApp,
+html body:not(.waste-authenticated)>.waste-app-header{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html body.waste-authenticated #authGate{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html body:not(.waste-authenticated) #authGate{
+  display:flex!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483647!important;
+}
+/* Login identity: circular emblem first, company name directly underneath. */
+#authGate .auth-company-name{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:100%!important;
+  margin:0 0 18px!important;
+  color:#075985!important;
+  text-align:center!important;
+  font-size:17px!important;
+  line-height:1.5!important;
+  font-weight:950!important;
+}
+#authGate .auth-company-name:before{
+  content:"PS"!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:68px!important;
+  height:68px!important;
+  flex:0 0 68px!important;
+  box-sizing:border-box!important;
+  border:3px solid #e0f7ff!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 30% 22%,#fff 0%,#d7f3fb 48%,#73c5df 100%)!important;
+  color:#07517a!important;
+  font-family:Arial,sans-serif!important;
+  font-size:25px!important;
+  font-weight:1000!important;
+  letter-spacing:-1px!important;
+  box-shadow:0 0 0 5px rgba(14,165,233,.10),0 8px 20px rgba(7,48,78,.20),inset 0 2px 6px rgba(255,255,255,.9)!important;
+}
+@media(prefers-reduced-motion:no-preference){
+ #authGate .auth-company-name:before{animation:wasteBrandMarkFloat 3.6s ease-in-out infinite}
+}
+</style>
 </style>
 </body></html>
