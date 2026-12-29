@@ -1456,6 +1456,8 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
     <span id="syncState" class="waste-header-sync-state">آفلاین · ۰ تغییر در انتظار</span>
     <button class="waste-header-action-btn waste-header-sync-btn" id="syncNow" type="button">⟳ همگام‌سازی</button>
     <button class="waste-header-action-btn waste-header-logout-btn" id="logoutBtn" type="button">خروج</button>
+    <button class="waste-header-action-btn waste-header-install-btn waste-header-android-btn" id="androidInstallBtn" type="button">⬇ نصب اندروید</button>
+    <button class="waste-header-action-btn waste-header-install-btn waste-header-windows-btn" id="windowsInstallBtn" type="button">⬇ نصب ویندوز</button>
   </div>
 </header>
 
@@ -5182,6 +5184,8 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   var notice = app.querySelector('.notice');
   var syncButton = document.getElementById('syncNow');
   var logoutButton = document.getElementById('logoutBtn');
+  var androidInstallButton = document.getElementById('androidInstallBtn');
+  var windowsInstallButton = document.getElementById('windowsInstallBtn');
   if (!nav || !home || !title || !toolbar || !notice) return;
   app.dataset.mobileNavUnified = '1';
 
@@ -5189,10 +5193,11 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'') || !!(window.matchMedia && (window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches));
   }
   function arrangeToolbarActions() {
-    /* Keep connection status and account actions permanently in the top header. */
+    /* Desktop: keep all actions in the application header. Mobile: move them to the visible top notice bar. */
     var headerActions = document.querySelector('.waste-header-actions');
-    [syncButton,logoutButton].forEach(function(btn){
-      if(btn && headerActions && btn.parentNode !== headerActions) headerActions.appendChild(btn);
+    var actionTarget = isMobile() ? notice : headerActions;
+    [syncButton,logoutButton,androidInstallButton,windowsInstallButton].forEach(function(btn){
+      if(btn && actionTarget && btn.parentNode !== actionTarget) actionTarget.appendChild(btn);
       if(btn){
         btn.style.setProperty('display','inline-flex','important');
         btn.style.setProperty('visibility','visible','important');
@@ -5202,7 +5207,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
       }
     });
     var syncState=document.getElementById('syncState');
-    if(syncState && headerActions && syncState.parentNode!==headerActions) headerActions.insertBefore(syncState,headerActions.firstChild);
+    if(syncState && actionTarget && syncState.parentNode!==actionTarget) actionTarget.insertBefore(syncState,actionTarget.firstChild);
   }
   arrangeToolbarActions();
   function showMenu() {
@@ -8896,4 +8901,47 @@ html body>header.waste-app-header .waste-header-action-btn:hover{
   html body>header.waste-app-header .waste-header-action-btn{transition:none!important}
 }
 </style>
+
+<style id="waste-v105-native-installer-buttons">
+html body>header.waste-app-header .waste-header-install-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:126px!important;background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;
+  border:1px solid rgba(191,219,254,.8)!important;color:#fff!important;
+}
+html body>header.waste-app-header .waste-header-windows-btn{
+  background:linear-gradient(135deg,#475569,#1e293b)!important;border-color:rgba(203,213,225,.8)!important;
+}
+html body #mainApp>.notice #androidInstallBtn,
+html body #mainApp>.notice #windowsInstallBtn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;min-width:105px!important;min-height:36px!important;width:auto!important;
+  margin:0!important;padding:7px 9px!important;border:1px solid #bfdbfe!important;
+  border-radius:9px!important;background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;
+  color:#fff!important;font:800 11px/1.3 Calibri,Arial,sans-serif!important;
+  white-space:nowrap!important;box-shadow:0 2px 7px rgba(15,55,95,.16)!important;
+}
+html body #mainApp>.notice #windowsInstallBtn{
+  background:linear-gradient(135deg,#475569,#1e293b)!important;border-color:#cbd5e1!important;
+}
+@media(max-width:900px),(pointer:coarse){
+ html body #mainApp.mobile-menu-open>.notice,
+ html body #mainApp.mobile-page-open>.notice{
+   display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+   justify-content:center!important;gap:6px!important;
+ }
+ html body #mainApp>.notice #syncState{flex:1 0 100%!important;text-align:center!important}
+ html body #mainApp>.notice #androidInstallBtn,
+ html body #mainApp>.notice #windowsInstallBtn{flex:1 1 calc(50% - 8px)!important;min-width:0!important}
+}
+</style>
+<script id="waste-v105-native-installer-actions">
+(function(){
+  var apk='https://github.com/mahdi27163-crypto/waste-management-app/releases/download/waste-native-installers-latest/WasteControl-Android.apk';
+  var exe='https://github.com/mahdi27163-crypto/waste-management-app/releases/download/waste-native-installers-latest/WasteControl-Setup-1.0.0.exe';
+  var android=document.getElementById('androidInstallBtn');
+  var windows=document.getElementById('windowsInstallBtn');
+  if(android) android.addEventListener('click',function(){window.location.href=apk;});
+  if(windows) windows.addEventListener('click',function(){window.location.href=exe;});
+})();
+</script>
 </body></html>
