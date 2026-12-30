@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'waste-management-pwa-v116';
+const CACHE_NAME = 'waste-management-pwa-v118';
 const APP_SHELL = [
   './',
   './index.html',
