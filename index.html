@@ -1669,6 +1669,16 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
 #appShell #mainApp.mobile-menu-open>.panel,#appShell #mainApp.mobile-page-open>.panel{display:none!important}#appShell #mainApp.mobile-page-open>.panel.active{display:block!important}}
 @media(max-width:420px){#appShell .sidebar>nav.tabs>.tab .ico{width:40px!important;height:40px!important;flex-basis:40px!important}#appShell .sidebar>nav.tabs>.tab .nav-text{font-size:8px!important}}
 </style>
+<style id="waste-reference-shell-final-icons">
+#appShell .sidebar>nav.tabs>.tab:before{content:none!important;display:none!important}
+#appShell .sidebar>nav.tabs>.tab .ico{position:relative!important;z-index:1!important}
+@media(max-width:900px),(pointer:coarse){
+ #appShell .sidebar>nav.tabs>.tab{overflow:visible!important}
+ #appShell .sidebar>nav.tabs>.tab:after{content:none!important;display:none!important}
+ #appShell .main>header.waste-app-header .waste-header-actions{align-items:stretch!important}
+ #appShell .main>header.waste-app-header .waste-header-action-btn{min-height:38px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+}
+</style>
 </head>
 <body>
 
