@@ -1513,6 +1513,141 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
 </style>
 
 
+<style id="waste-mobile-shell-reference-aligned-v1">
+@media screen and (max-width:900px),(pointer:coarse){
+ html,body{width:100%!important;min-width:0!important;height:100%!important;min-height:100%!important;margin:0!important;overflow:hidden!important}
+ body.waste-authenticated{overflow:hidden!important}
+ html body:not(.waste-authenticated)>header.waste-app-header,html body:not(.waste-authenticated) #mainApp{display:none!important;visibility:hidden!important;pointer-events:none!important}
+ html body.waste-authenticated>header.waste-app-header{
+  display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:fixed!important;
+  top:env(safe-area-inset-top,0px)!important;right:0!important;left:0!important;z-index:5000!important;
+  width:100%!important;height:116px!important;min-height:116px!important;margin:0!important;padding:7px 9px 8px!important;
+  box-sizing:border-box!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:52px 14px 39px!important;
+  grid-template-areas:"user user date time" "status status status status" "android windows sync logout"!important;
+  align-items:center!important;justify-items:stretch!important;gap:3px 6px!important;
+  border:0!important;border-bottom:2px solid #39b9c5!important;border-radius:0 0 15px 15px!important;
+  background:linear-gradient(125deg,#0b2038 0%,#123e5b 58%,#087e7a 100%)!important;
+  box-shadow:0 7px 22px rgba(0,15,32,.24)!important;text-align:initial!important;overflow:hidden!important
+ }
+ html body.waste-authenticated>header.waste-app-header>h1{display:none!important}
+ html body.waste-authenticated>header.waste-app-header .waste-header-clock,
+ html body.waste-authenticated>header.waste-app-header .waste-header-actions{display:contents!important}
+ html body.waste-authenticated>header.waste-app-header .waste-header-user-card{
+  grid-area:user!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  min-width:0!important;width:100%!important;height:46px!important;margin:0!important;padding:4px 7px!important;
+  box-sizing:border-box!important;border:1px solid rgba(220,245,255,.25)!important;border-radius:12px!important;
+  background:rgba(255,255,255,.10)!important;color:#fff!important;overflow:hidden!important
+ }
+ html body.waste-authenticated>header.waste-app-header .waste-header-user-icon{
+  display:flex!important;flex:0 0 32px!important;width:32px!important;height:32px!important;align-items:center!important;
+  justify-content:center!important;margin-left:6px!important;border:2px solid rgba(255,255,255,.7)!important;
+  border-radius:50%!important;background:linear-gradient(145deg,#38bdf8,#0f766e)!important;color:#fff!important;font-size:15px!important
+ }
+ html body.waste-authenticated>header.waste-app-header #whoAmI{
+  display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  white-space:nowrap!important;color:#fff!important;font-size:11px!important;font-weight:900!important
+ }
+ html body.waste-authenticated>header.waste-app-header .waste-date-box,
+ html body.waste-authenticated>header.waste-app-header .waste-time-box{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;height:44px!important;padding:3px!important;border:1px solid rgba(195,230,248,.35)!important;
+  border-radius:10px!important;background:rgba(255,255,255,.10)!important;color:#fff!important
+ }
+ html body.waste-authenticated>header.waste-app-header .waste-date-box{grid-area:date!important}
+ html body.waste-authenticated>header.waste-app-header .waste-time-box{grid-area:time!important;background:rgba(7,119,124,.28)!important;border-color:rgba(125,231,220,.45)!important}
+ html body.waste-authenticated>header.waste-app-header .waste-header-clock-box span{
+  display:block!important;color:#d7edf7!important;font-size:8px!important;line-height:1.2!important;font-weight:800!important;white-space:nowrap!important
+ }
+ html body.waste-authenticated>header.waste-app-header #wasteHeaderDate,
+ html body.waste-authenticated>header.waste-app-header #wasteHeaderTime{
+  display:block!important;color:#fff!important;font-size:12px!important;line-height:1.35!important;font-weight:950!important;
+  white-space:nowrap!important;font-variant-numeric:tabular-nums!important
+ }
+ html body.waste-authenticated>header.waste-app-header #wasteHeaderTime{direction:ltr!important}
+ html body.waste-authenticated>header.waste-app-header #syncState{
+  grid-area:status!important;display:block!important;align-self:center!important;justify-self:center!important;max-width:100%!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;padding:0 8px!important;
+  color:#d8f4f3!important;font-size:9px!important;line-height:14px!important;font-weight:800!important;text-align:center!important
+ }
+ html body.waste-authenticated>header.waste-app-header #androidInstallBtn{grid-area:android!important}
+ html body.waste-authenticated>header.waste-app-header #windowsInstallBtn{grid-area:windows!important}
+ html body.waste-authenticated>header.waste-app-header #syncNow{grid-area:sync!important}
+ html body.waste-authenticated>header.waste-app-header #logoutBtn{grid-area:logout!important}
+ html body.waste-authenticated>header.waste-app-header .waste-header-action-btn{
+  display:flex!important;visibility:visible!important;opacity:1!important;position:static!important;width:100%!important;
+  min-width:0!important;max-width:none!important;height:36px!important;min-height:36px!important;margin:0!important;
+  padding:4px 2px!important;box-sizing:border-box!important;justify-content:center!important;
+  border:1px solid rgba(220,245,255,.3)!important;border-radius:9px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.08))!important;
+  color:#fff!important;font-size:clamp(8px,2.55vw,10px)!important;font-weight:900!important;line-height:1.2!important;
+  white-space:nowrap!important;overflow:hidden!important
+ }
+ html body.waste-authenticated #mainApp.wrap,html body.waste-authenticated #mainApp.wrap.mobile-menu-open,
+ html body.waste-authenticated #mainApp.wrap.mobile-page-open{
+  display:flex!important;position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 116px)!important;
+  right:0!important;bottom:0!important;left:0!important;z-index:3000!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;max-width:none!important;margin:0!important;
+  padding:8px 9px max(8px,env(safe-area-inset-bottom))!important;box-sizing:border-box!important;overflow:hidden!important;
+  direction:rtl!important;background:linear-gradient(150deg,#edf5fb 0%,#e5f1f5 52%,#e4f4f1 100%)!important
+ }
+ html body.waste-authenticated #mainApp>nav.tabs{
+  display:flex!important;position:relative!important;inset:auto!important;order:0!important;flex:0 0 auto!important;
+  flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
+  gap:5px!important;width:100%!important;min-width:0!important;height:55px!important;min-height:55px!important;max-height:55px!important;
+  margin:0!important;padding:5px!important;box-sizing:border-box!important;overflow-x:auto!important;overflow-y:hidden!important;
+  overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;
+  border:1px solid #d5e4ed!important;border-radius:13px!important;background:linear-gradient(135deg,#fff,#edf5fb)!important;
+  box-shadow:0 3px 10px rgba(20,54,82,.08)!important
+ }
+ html body.waste-authenticated #mainApp>nav.tabs::-webkit-scrollbar{display:none!important}
+ html body.waste-authenticated #mainApp>nav.tabs>.tab{
+  display:flex!important;position:relative!important;flex:1 0 auto!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:5px!important;width:auto!important;min-width:max-content!important;max-width:none!important;
+  height:43px!important;min-height:43px!important;margin:0!important;padding:6px 11px!important;
+  border:1px solid #dce8f1!important;border-radius:10px!important;background:#f6f9fc!important;color:#365675!important;
+  font-size:11px!important;font-weight:850!important;line-height:1.3!important;white-space:nowrap!important;box-shadow:none!important
+ }
+ html body.waste-authenticated #mainApp>nav.tabs>.tab:before{display:none!important;content:none!important}
+ html body.waste-authenticated #mainApp>nav.tabs>.tab.active{
+  border-color:#8bcbd2!important;background:linear-gradient(135deg,#dff7f5,#e4f0ff)!important;
+  color:#075985!important;box-shadow:inset 0 -2px #0e9ca4!important
+ }
+ html body.waste-authenticated #mainApp>.mobile-page-toolbar{display:none!important}
+ html body.waste-authenticated #mainApp>.notice{
+  display:flex!important;order:1!important;flex:0 0 auto!important;width:100%!important;max-height:58px!important;
+  margin:0!important;padding:7px 10px!important;box-sizing:border-box!important;overflow:auto!important;font-size:11px!important;border-radius:10px!important
+ }
+ html body.waste-authenticated #mainApp>.panel{
+  display:none!important;order:2!important;flex:1 1 auto!important;min-width:0!important;min-height:0!important;width:100%!important;
+  height:auto!important;max-height:none!important;margin:0!important;padding:0 0 8px!important;overflow-x:hidden!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important
+ }
+ html body.waste-authenticated #mainApp>.panel.active{display:block!important}
+ html body.waste-authenticated #mainApp>.panel .card{
+  width:100%!important;min-width:0!important;max-width:100%!important;margin:0 0 10px!important;padding:13px!important;
+  box-sizing:border-box!important;border-radius:13px!important
+ }
+ html body.waste-authenticated #mainApp>.panel .grid{grid-template-columns:minmax(0,1fr)!important}
+ html body.waste-authenticated #mainApp>.panel input:not([type=hidden]),
+ html body.waste-authenticated #mainApp>.panel select,html body.waste-authenticated #mainApp>.panel textarea{
+  min-width:0!important;max-width:100%!important;font-size:16px!important
+ }
+ html body.waste-authenticated #mainApp>.panel .table-wrap{
+  display:block!important;width:100%!important;max-width:100%!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important
+ }
+}
+@media screen and (max-width:380px){
+ html body.waste-authenticated>header.waste-app-header{padding-right:6px!important;padding-left:6px!important}
+ html body.waste-authenticated>header.waste-app-header .waste-header-action-btn{font-size:8px!important}
+ html body.waste-authenticated>header.waste-app-header .waste-header-user-card{padding:3px 4px!important}
+ html body.waste-authenticated>header.waste-app-header .waste-header-user-icon{flex-basis:27px!important;width:27px!important;height:27px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.waste-authenticated #mainApp>nav.tabs>.tab,html body.waste-authenticated>header.waste-app-header *{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -5243,27 +5378,12 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   }
 }
 </style>
-<script id="mobile-navigation-unified-v63-controller">
+<script>
 (function () {
   'use strict';
-  /* Identify the packaged Android WebView independently of its layout viewport. */
   var ua = navigator.userAgent || '';
+  if (/Android|iPhone|iPad|iPod/i.test(ua)) document.documentElement.classList.add('mobile-device');
   var isAndroidWebView = /Android/i.test(ua) && (/(;\s*wv\)|\bwv\b)/i.test(ua) || /WasteControl/i.test(ua));
-  if (/Android|iPhone|iPad|iPod/i.test(ua)) {
-    document.documentElement.classList.add('mobile-device');
-    var mobileNavCss = document.getElementById('mobile-navigation-unified-v63');
-    if (mobileNavCss) {
-      var cssText = (mobileNavCss.textContent || '').trim();
-      var openBrace = cssText.indexOf('{');
-      var closeBrace = cssText.lastIndexOf('}');
-      if (openBrace >= 0 && closeBrace > openBrace) {
-        var forcedMobileStyle = document.createElement('style');
-        forcedMobileStyle.id = 'mobile-navigation-device-override';
-        forcedMobileStyle.textContent = cssText.slice(openBrace + 1, closeBrace);
-        document.head.appendChild(forcedMobileStyle);
-      }
-    }
-  }
   if (isAndroidWebView) {
     document.documentElement.classList.add('android-webview');
     document.body.classList.add('android-webview');
@@ -5275,120 +5395,6 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     }
     viewport.content = 'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover';
   }
-  var app = document.getElementById('mainApp');
-  if (!app || app.dataset.mobileNavUnified === '1') return;
-  var nav = app.querySelector('nav.tabs');
-  var home = document.getElementById('mobileHomeButton');
-  var title = document.getElementById('mobilePageTitle');
-  var toolbar = document.getElementById('mobilePageToolbar');
-  var notice = app.querySelector('.notice');
-  var syncButton = document.getElementById('syncNow');
-  var logoutButton = document.getElementById('logoutBtn');
-  var androidInstallButton = document.getElementById('androidInstallBtn');
-  var windowsInstallButton = document.getElementById('windowsInstallBtn');
-  if (!nav || !home || !title || !toolbar || !notice) return;
-  app.dataset.mobileNavUnified = '1';
-
-  function isMobile() {
-    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'') || !!(window.matchMedia && (window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches));
-  }
-  function arrangeToolbarActions() {
-    /* Desktop: keep all actions in the application header. Mobile: move them to the visible top notice bar. */
-    var headerActions = document.querySelector('.waste-header-actions');
-    var actionTarget = headerActions;
-    if(isMobile()){
-      var mobileActionRow=toolbar.querySelector('.mobile-toolbar-actions');
-      if(!mobileActionRow){
-        mobileActionRow=document.createElement('div');
-        mobileActionRow.className='mobile-toolbar-actions';
-        mobileActionRow.setAttribute('aria-label','عملیات برنامه');
-        toolbar.appendChild(mobileActionRow);
-      }
-      actionTarget=mobileActionRow;
-    }
-    [syncButton,logoutButton,androidInstallButton,windowsInstallButton].forEach(function(btn){
-      if(btn && actionTarget && btn.parentNode !== actionTarget) actionTarget.appendChild(btn);
-      if(btn){
-        btn.style.setProperty('display','inline-flex','important');
-        btn.style.setProperty('visibility','visible','important');
-        btn.style.setProperty('opacity','1','important');
-        btn.style.setProperty('position','relative','important');
-        btn.style.setProperty('flex','0 0 auto','important');
-      }
-    });
-    var syncState=document.getElementById('syncState');
-    if(syncState && actionTarget && syncState.parentNode!==actionTarget) actionTarget.insertBefore(syncState,actionTarget.firstChild);
-  }
-  arrangeToolbarActions();
-  function showMenu() {
-    title.textContent = 'منوی اصلی';
-    app.classList.remove('mobile-page-open');
-    app.classList.add('mobile-menu-open');
-    arrangeToolbarActions();
-    /* Keep the current page visible beside the sidebar menu. */
-    var activeTab = nav.querySelector('.tab.active');
-    var activePanel = activeTab && document.getElementById(activeTab.getAttribute('data-tab'));
-    if (!activePanel) {
-      activeTab = nav.querySelector('.tab:not([style*="display: none"])');
-      activePanel = activeTab && document.getElementById(activeTab.getAttribute('data-tab'));
-    }
-    if (activeTab) activeTab.classList.add('active');
-    if (activePanel) activePanel.classList.add('active');
-    window.scrollTo(0, 0);
-    app.scrollTop = 0;
-  }
-  function showPage(tab) {
-    var panelId = tab.getAttribute('data-tab');
-    var panel = panelId && document.getElementById(panelId);
-    if (!panel) return;
-    title.textContent = tab.textContent.trim();
-    app.classList.remove('mobile-menu-open');
-    app.classList.add('mobile-page-open');
-    arrangeToolbarActions();
-    window.scrollTo(0, 0);
-    app.scrollTop = 0;
-  }
-
-  /* Capture only the mobile transition; the app's original click handler
-     continues to run and performs its normal panel rendering. */
-  nav.addEventListener('click', function (event) {
-    if (!isMobile()) return;
-    var tab = event.target.closest && event.target.closest('button.tab');
-    if (!tab || tab.style.display === 'none') return;
-    showPage(tab);
-  }, true);
-
-  home.addEventListener('click', function (event) {
-    if (!isMobile()) return;
-    event.preventDefault();
-    event.stopPropagation();
-    showMenu();
-  });
-
-  window.addEventListener('resize', function () {
-    arrangeToolbarActions();
-    if (!isMobile()) {
-      app.classList.remove('mobile-menu-open', 'mobile-page-open');
-    } else if (app.style.display !== 'none' &&
-      !app.classList.contains('mobile-menu-open') &&
-      !app.classList.contains('mobile-page-open')) {
-      showMenu();
-    }
-  });
-
-  var observer = new MutationObserver(function (mutations) {
-    if (!isMobile() || app.style.display === 'none') return;
-    /* Login changes the menu/page classes after this controller's first run.
-       Re-run the toolbar placement whenever those classes change. */
-    arrangeToolbarActions();
-    if (!app.classList.contains('mobile-menu-open') &&
-        !app.classList.contains('mobile-page-open')) {
-      showMenu();
-    }
-  });
-  observer.observe(app, { attributes: true, attributeFilter: ['style','class'] });
-
-  if (isMobile() && app.style.display !== 'none') showMenu();
 })();
 </script>
 
