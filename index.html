@@ -1026,19 +1026,19 @@ html body #recordsTable td:nth-child(8){min-width:92px!important}
 @media (max-width: 900px), (pointer: coarse) {
   body #mainApp.mobile-menu-open > .notice,
   body #mainApp.mobile-page-open > .notice { display:none!important; }
-  body #mainApp.mobile-menu-open > nav.tabs {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs {
     background:linear-gradient(145deg,#061a33 0%,#0b3158 58%,#104c79 100%)!important;
     border:2px solid #9fc5e4!important;
     box-shadow:0 20px 50px rgba(0,12,30,.48)!important;
   }
-  body #mainApp.mobile-menu-open > nav.tabs:before {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs:before {
     border:1px solid rgba(255,255,255,.55)!important;
     background:
       linear-gradient(180deg,rgba(3,22,47,.18),rgba(3,22,47,.88)),
       repeating-linear-gradient(90deg,#d5e7f5 0 3px,#173d60 3px 8px,#9fc2dc 8px 11px),
       linear-gradient(135deg,#0b5b95,#9cc9e8)!important;
   }
-  body #mainApp.mobile-menu-open > nav.tabs > .tab {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs > .tab {
     background:#f7fbff!important;border:1px solid #a9c5dc!important;color:#102f50!important;
   }
   body #mainApp.mobile-page-open > .mobile-page-toolbar {
@@ -1240,7 +1240,7 @@ html body svg tspan {
 
 <style id="waste-v93-sticky-app-header">
 /* Keep the application title, Jalali date and live clock visible while scrolling. */
-html body>header.waste-app-header{
+#appShell .main>header.waste-app-header{
   position:sticky!important;
   top:0!important;
   z-index:1000!important;
@@ -1248,12 +1248,12 @@ html body>header.waste-app-header{
   isolation:isolate!important;
   box-shadow:0 5px 16px rgba(8,25,48,.22)!important;
 }
-html body>.wrap#mainApp{
+#appShell .main>.wrap#mainApp{
   position:relative!important;
   z-index:2!important;
 }
 @media(max-width:700px){
-  html body>header.waste-app-header{
+  #appShell .main>header.waste-app-header{
     padding-top:12px!important;
     padding-bottom:12px!important;
   }
@@ -1271,40 +1271,40 @@ html body>.wrap#mainApp{
   50%{text-shadow:0 0 11px rgba(186,230,253,.8),0 0 18px rgba(56,189,248,.35)}
 }
 /* White animated typography is intentionally limited to the fixed top header. */
-html body>header.waste-app-header,
-html body>header.waste-app-header *{
+#appShell .main>header.waste-app-header,
+#appShell .main>header.waste-app-header *{
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
-html body>header.waste-app-header h1{
+#appShell .main>header.waste-app-header h1{
   animation:wasteHeaderTitleGlow 3.2s ease-in-out infinite!important;
   will-change:transform,text-shadow;
 }
-html body>header.waste-app-header .waste-header-clock-box span,
-html body>header.waste-app-header .waste-header-clock-box strong,
-html body>header.waste-app-header .waste-header-clock-box time{
+#appShell .main>header.waste-app-header .waste-header-clock-box span,
+#appShell .main>header.waste-app-header .waste-header-clock-box strong,
+#appShell .main>header.waste-app-header .waste-header-clock-box time{
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
   animation:wasteHeaderClockGlow 3.8s ease-in-out infinite!important;
 }
-html body>header.waste-app-header .waste-header-clock-box span{
+#appShell .main>header.waste-app-header .waste-header-clock-box span{
   animation-delay:.35s!important;
 }
-html body>header.waste-app-header .waste-header-clock-box time{
+#appShell .main>header.waste-app-header .waste-header-clock-box time{
   animation-delay:.7s!important;
 }
 @media(prefers-reduced-motion:reduce){
-  html body>header.waste-app-header h1,
-  html body>header.waste-app-header .waste-header-clock-box span,
-  html body>header.waste-app-header .waste-header-clock-box strong,
-  html body>header.waste-app-header .waste-header-clock-box time{animation:none!important}
+  #appShell .main>header.waste-app-header h1,
+  #appShell .main>header.waste-app-header .waste-header-clock-box span,
+  #appShell .main>header.waste-app-header .waste-header-clock-box strong,
+  #appShell .main>header.waste-app-header .waste-header-clock-box time{animation:none!important}
 }
 </style>
 
 
 <style id="waste-v95-sticky-animated-page-menu">
 /* Keep the page navigation docked directly below the live header. */
-html body #mainApp>nav.tabs{
+html body #appShell .sidebar>nav.tabs{
   position:sticky!important;
   top:var(--waste-sticky-header-height,0px)!important;
   z-index:950!important;
@@ -1330,7 +1330,7 @@ html body #mainApp>nav.tabs{
   0%{transform:translateX(140%)}
   100%{transform:translateX(-140%)}
 }
-html body #mainApp>nav.tabs>.tab{
+html body #appShell .sidebar>nav.tabs>.tab{
   position:relative!important;
   overflow:hidden!important;
   flex:0 0 auto!important;
@@ -1344,18 +1344,18 @@ html body #mainApp>nav.tabs>.tab{
   box-shadow:0 2px 5px rgba(15,35,60,.07)!important;
   transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease,background .24s ease!important;
 }
-html body #mainApp>nav.tabs>.tab:hover{
+html body #appShell .sidebar>nav.tabs>.tab:hover{
   transform:translateY(-2px)!important;
   border-color:#4c91c5!important;
   box-shadow:0 6px 14px rgba(15,65,105,.15)!important;
 }
-html body #mainApp>nav.tabs>.tab.active{
+html body #appShell .sidebar>nav.tabs>.tab.active{
   background:linear-gradient(135deg,#d9efff 0%,#b9dcf5 100%)!important;
   border:1px solid #3684bd!important;
   color:#102f4c!important;
   animation:wasteMenuActiveGlow 3s ease-in-out infinite!important;
 }
-html body #mainApp>nav.tabs>.tab.active:after{
+html body #appShell .sidebar>nav.tabs>.tab.active:after{
   content:""!important;
   position:absolute!important;
   top:0!important;
@@ -1366,12 +1366,12 @@ html body #mainApp>nav.tabs>.tab.active:after{
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)!important;
   animation:wasteMenuSheen 4.2s ease-in-out infinite!important;
 }
-html body #mainApp>nav.tabs>.tab:focus-visible{
+html body #appShell .sidebar>nav.tabs>.tab:focus-visible{
   outline:3px solid rgba(14,116,190,.42)!important;
   outline-offset:2px!important;
 }
 @media(max-width:768px){
-  html body #mainApp>nav.tabs{
+  html body #appShell .sidebar>nav.tabs{
     flex-direction:row!important;
     flex-wrap:nowrap!important;
     justify-content:flex-start!important;
@@ -1383,7 +1383,7 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
     padding:7px!important;
     gap:7px!important;
   }
-  html body #mainApp>nav.tabs>.tab{
+  html body #appShell .sidebar>nav.tabs>.tab{
     width:auto!important;
     min-width:max-content!important;
     padding:9px 14px!important;
@@ -1391,9 +1391,9 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
   }
 }
 @media(prefers-reduced-motion:reduce){
-  html body #mainApp>nav.tabs>.tab,
-  html body #mainApp>nav.tabs>.tab.active,
-  html body #mainApp>nav.tabs>.tab.active:after{
+  html body #appShell .sidebar>nav.tabs>.tab,
+  html body #appShell .sidebar>nav.tabs>.tab.active,
+  html body #appShell .sidebar>nav.tabs>.tab.active:after{
     animation:none!important;
     transition:none!important;
   }
@@ -1402,14 +1402,14 @@ html body #mainApp>nav.tabs>.tab:focus-visible{
 <script id="waste-v95-header-height-for-sticky-menu">
 (function(){
   function syncStickyMenuOffset(){
-    var header=document.querySelector('body>header.waste-app-header');
+    var header=document.querySelector('#appShell .main>header.waste-app-header');
     if(!header)return;
     var height=Math.ceil(header.getBoundingClientRect().height);
     document.documentElement.style.setProperty('--waste-sticky-header-height',height+'px');
   }
   function init(){
     syncStickyMenuOffset();
-    var header=document.querySelector('body>header.waste-app-header');
+    var header=document.querySelector('#appShell .main>header.waste-app-header');
     if(header&&'ResizeObserver' in window){
       new ResizeObserver(syncStickyMenuOffset).observe(header);
     }
@@ -1469,38 +1469,38 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
   width:auto!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:6px 9px!important;border:1px solid rgba(255,255,255,.45)!important;
   border-radius:9px!important;background:rgba(255,255,255,.13)!important;color:#fff!important;font-family:inherit!important;font-size:10px!important;white-space:nowrap!important}
  #mainApp>.mobile-page-toolbar #mobileHomeButton{display:none!important}
- #mainApp.mobile-page-open>nav.tabs{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;
+ #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;
   z-index:3200!important;order:3!important;display:flex!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;
   justify-content:space-around!important;gap:2px!important;width:100%!important;min-width:0!important;margin:0!important;padding:6px 5px calc(7px + env(safe-area-inset-bottom))!important;
   box-sizing:border-box!important;overflow-x:auto!important;overflow-y:hidden!important;border-top:1px solid rgba(190,225,245,.35)!important;border-radius:15px 15px 0 0!important;
   background:linear-gradient(180deg,rgba(7,35,61,.98),rgba(4,22,42,1))!important;box-shadow:0 -8px 25px rgba(0,10,25,.24)!important}
- #mainApp.mobile-menu-open>nav.tabs{position:relative!important;inset:auto!important;z-index:2!important;order:1!important;display:grid!important;
+ #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs{position:relative!important;inset:auto!important;z-index:2!important;order:1!important;display:grid!important;
   flex:1 1 auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(104px,1fr)!important;align-content:center!important;
   gap:12px!important;width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:14px 8px calc(18px + env(safe-area-inset-bottom))!important;
   box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;border:0!important;border-radius:16px!important;
   background:transparent!important;box-shadow:none!important}
- #mainApp>nav.tabs:before{display:none!important;content:none!important}
- #mainApp>nav.tabs>.tab{display:flex!important;flex:1 0 0!important;min-width:0!important;max-width:none!important;flex-direction:column!important;
+ #appShell .sidebar>nav.tabs:before{display:none!important;content:none!important}
+ #appShell .sidebar>nav.tabs>.tab{display:flex!important;flex:1 0 0!important;min-width:0!important;max-width:none!important;flex-direction:column!important;
   align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important;padding:4px 1px!important;border:0!important;border-radius:10px!important;
   background:transparent!important;color:#e4f4ff!important;text-align:center!important;white-space:normal!important;font-size:clamp(8px,2.45vw,10px)!important;font-weight:800!important;line-height:1.2!important}
- #mainApp.mobile-menu-open>nav.tabs>.tab{min-height:96px!important;padding:12px 8px!important;gap:9px!important;border:1px solid rgba(190,225,245,.42)!important;
+ #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs>.tab{min-height:96px!important;padding:12px 8px!important;gap:9px!important;border:1px solid rgba(190,225,245,.42)!important;
   border-radius:17px!important;background:linear-gradient(145deg,rgba(17,66,99,.94),rgba(7,34,64,.96))!important;
   color:#f2fbff!important;font-size:clamp(12px,3.2vw,15px)!important;box-shadow:0 8px 20px rgba(0,8,24,.24),inset 0 1px 0 rgba(255,255,255,.12)!important}
- #mainApp.mobile-menu-open>nav.tabs>.tab:before{flex-basis:54px!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;font-size:25px!important}
- #mainApp>nav.tabs>.tab[style*="display: none"]{display:none!important}
+ #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs>.tab:before{flex-basis:54px!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;font-size:25px!important}
+ #appShell .sidebar>nav.tabs>.tab[style*="display: none"]{display:none!important}
  #mainApp.mobile-page-open>.mobile-page-toolbar{position:sticky!important;top:0!important}
  #mainApp.mobile-page-open>.mobile-page-toolbar #mobileHomeButton{display:inline-flex!important;position:absolute!important;top:12px!important;right:12px!important;
   z-index:5!important;align-items:center!important;justify-content:center!important;width:38px!important;height:38px!important;min-width:38px!important;
   border:1px solid rgba(255,255,255,.5)!important;border-radius:12px!important;background:rgba(255,255,255,.14)!important;color:#fff!important}
- #mainApp>nav.tabs>.tab:before{content:""!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 39px!important;width:39px!important;height:39px!important;
+ #appShell .sidebar>nav.tabs>.tab:before{content:""!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 39px!important;width:39px!important;height:39px!important;
   min-width:39px!important;min-height:39px!important;box-sizing:border-box!important;border:1.5px solid rgba(188,226,245,.72)!important;border-radius:50%!important;
   background:linear-gradient(145deg,#244f70,#102f50)!important;color:#e5f7ff!important;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;font-size:20px!important;
   line-height:1!important;box-shadow:inset 0 2px 5px rgba(255,255,255,.13),0 4px 10px rgba(0,0,0,.24)!important;animation:wasteNavIconFloat 3.8s ease-in-out infinite!important}
- #mainApp>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}#mainApp>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
- #mainApp>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}#mainApp>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
- #mainApp>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}#mainApp>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
- #mainApp>nav.tabs>.tab.active{color:#fff!important;background:rgba(50,173,190,.16)!important}
- #mainApp>nav.tabs>.tab.active:before{border:2px solid #a8ffff!important;background:linear-gradient(145deg,#38cfc4,#167bb7)!important;color:#fff!important;
+ #appShell .sidebar>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}#appShell .sidebar>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
+ #appShell .sidebar>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}#appShell .sidebar>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
+ #appShell .sidebar>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}#appShell .sidebar>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
+ #appShell .sidebar>nav.tabs>.tab.active{color:#fff!important;background:rgba(50,173,190,.16)!important}
+ #appShell .sidebar>nav.tabs>.tab.active:before{border:2px solid #a8ffff!important;background:linear-gradient(145deg,#38cfc4,#167bb7)!important;color:#fff!important;
   transform:translateY(-3px) scale(1.05)!important;box-shadow:0 0 0 4px rgba(65,207,207,.14),0 5px 15px rgba(0,0,0,.28)!important;
   animation:wasteNavIconPulse 2.2s ease-out infinite,wasteNavActiveGlow 2.8s ease-in-out infinite!important}
  #mainApp.mobile-page-open>.notice,#mainApp.mobile-menu-open>.notice{display:none!important}#mainApp.mobile-menu-open>.panel{display:none!important}
@@ -1508,8 +1508,8 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
   margin:0!important;padding:10px!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;border-radius:16px!important}
  #mainApp.mobile-page-open>.panel.active{display:block!important}
 }
-@media screen and (max-width:380px){#mainApp>nav.tabs>.tab:before{flex-basis:35px!important;width:35px!important;height:35px!important;min-width:35px!important;min-height:35px!important}#mainApp>nav.tabs>.tab{font-size:8px!important}}
-@media(prefers-reduced-motion:reduce){#mainApp>.mobile-page-toolbar .mobile-brand-mark,#mainApp>nav.tabs>.tab:before,#mainApp>nav.tabs>.tab.active:before{animation:none!important}}
+@media screen and (max-width:380px){#appShell .sidebar>nav.tabs>.tab:before{flex-basis:35px!important;width:35px!important;height:35px!important;min-width:35px!important;min-height:35px!important}#appShell .sidebar>nav.tabs>.tab{font-size:8px!important}}
+@media(prefers-reduced-motion:reduce){#mainApp>.mobile-page-toolbar .mobile-brand-mark,#appShell .sidebar>nav.tabs>.tab:before,#appShell .sidebar>nav.tabs>.tab.active:before{animation:none!important}}
 </style>
 
 
@@ -1517,8 +1517,8 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
 @media screen and (max-width:900px),(pointer:coarse){
  html,body{width:100%!important;min-width:0!important;height:100%!important;min-height:100%!important;margin:0!important;overflow:hidden!important}
  body.waste-authenticated{overflow:hidden!important}
- html body:not(.waste-authenticated)>header.waste-app-header,html body:not(.waste-authenticated) #mainApp{display:none!important;visibility:hidden!important;pointer-events:none!important}
- html body.waste-authenticated>header.waste-app-header{
+ #appShell:not([style*="display: block"]) .main>header.waste-app-header,html body:not(.waste-authenticated) #mainApp{display:none!important;visibility:hidden!important;pointer-events:none!important}
+ #appShell .main>header.waste-app-header{
   display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:fixed!important;
   top:env(safe-area-inset-top,0px)!important;right:0!important;left:0!important;z-index:5000!important;
   width:100%!important;height:116px!important;min-height:116px!important;margin:0!important;padding:7px 9px 8px!important;
@@ -1530,51 +1530,51 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
   background:linear-gradient(125deg,#0b2038 0%,#123e5b 58%,#087e7a 100%)!important;
   box-shadow:0 7px 22px rgba(0,15,32,.24)!important;text-align:initial!important;overflow:hidden!important
  }
- html body.waste-authenticated>header.waste-app-header>h1{display:none!important}
- html body.waste-authenticated>header.waste-app-header .waste-header-clock,
- html body.waste-authenticated>header.waste-app-header .waste-header-actions{display:contents!important}
- html body.waste-authenticated>header.waste-app-header .waste-header-user-card{
+ #appShell .main>header.waste-app-header>h1{display:none!important}
+ #appShell .main>header.waste-app-header .waste-header-clock,
+ #appShell .main>header.waste-app-header .waste-header-actions{display:contents!important}
+ #appShell .main>header.waste-app-header .waste-header-user-card{
   grid-area:user!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
   min-width:0!important;width:100%!important;height:46px!important;margin:0!important;padding:4px 7px!important;
   box-sizing:border-box!important;border:1px solid rgba(220,245,255,.25)!important;border-radius:12px!important;
   background:rgba(255,255,255,.10)!important;color:#fff!important;overflow:hidden!important
  }
- html body.waste-authenticated>header.waste-app-header .waste-header-user-icon{
+ #appShell .main>header.waste-app-header .waste-header-user-icon{
   display:flex!important;flex:0 0 32px!important;width:32px!important;height:32px!important;align-items:center!important;
   justify-content:center!important;margin-left:6px!important;border:2px solid rgba(255,255,255,.7)!important;
   border-radius:50%!important;background:linear-gradient(145deg,#38bdf8,#0f766e)!important;color:#fff!important;font-size:15px!important
  }
- html body.waste-authenticated>header.waste-app-header #whoAmI{
+ #appShell .main>header.waste-app-header #whoAmI{
   display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
   white-space:nowrap!important;color:#fff!important;font-size:11px!important;font-weight:900!important
  }
- html body.waste-authenticated>header.waste-app-header .waste-date-box,
- html body.waste-authenticated>header.waste-app-header .waste-time-box{
+ #appShell .main>header.waste-app-header .waste-date-box,
+ #appShell .main>header.waste-app-header .waste-time-box{
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
   min-width:0!important;height:44px!important;padding:3px!important;border:1px solid rgba(195,230,248,.35)!important;
   border-radius:10px!important;background:rgba(255,255,255,.10)!important;color:#fff!important
  }
- html body.waste-authenticated>header.waste-app-header .waste-date-box{grid-area:date!important}
- html body.waste-authenticated>header.waste-app-header .waste-time-box{grid-area:time!important;background:rgba(7,119,124,.28)!important;border-color:rgba(125,231,220,.45)!important}
- html body.waste-authenticated>header.waste-app-header .waste-header-clock-box span{
+ #appShell .main>header.waste-app-header .waste-date-box{grid-area:date!important}
+ #appShell .main>header.waste-app-header .waste-time-box{grid-area:time!important;background:rgba(7,119,124,.28)!important;border-color:rgba(125,231,220,.45)!important}
+ #appShell .main>header.waste-app-header .waste-header-clock-box span{
   display:block!important;color:#d7edf7!important;font-size:8px!important;line-height:1.2!important;font-weight:800!important;white-space:nowrap!important
  }
- html body.waste-authenticated>header.waste-app-header #wasteHeaderDate,
- html body.waste-authenticated>header.waste-app-header #wasteHeaderTime{
+ #appShell .main>header.waste-app-header #wasteHeaderDate,
+ #appShell .main>header.waste-app-header #wasteHeaderTime{
   display:block!important;color:#fff!important;font-size:12px!important;line-height:1.35!important;font-weight:950!important;
   white-space:nowrap!important;font-variant-numeric:tabular-nums!important
  }
- html body.waste-authenticated>header.waste-app-header #wasteHeaderTime{direction:ltr!important}
- html body.waste-authenticated>header.waste-app-header #syncState{
+ #appShell .main>header.waste-app-header #wasteHeaderTime{direction:ltr!important}
+ #appShell .main>header.waste-app-header #syncState{
   grid-area:status!important;display:block!important;align-self:center!important;justify-self:center!important;max-width:100%!important;
   overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;padding:0 8px!important;
   color:#d8f4f3!important;font-size:9px!important;line-height:14px!important;font-weight:800!important;text-align:center!important
  }
- html body.waste-authenticated>header.waste-app-header #androidInstallBtn{grid-area:android!important}
- html body.waste-authenticated>header.waste-app-header #windowsInstallBtn{grid-area:windows!important}
- html body.waste-authenticated>header.waste-app-header #syncNow{grid-area:sync!important}
- html body.waste-authenticated>header.waste-app-header #logoutBtn{grid-area:logout!important}
- html body.waste-authenticated>header.waste-app-header .waste-header-action-btn{
+ #appShell .main>header.waste-app-header #androidInstallBtn{grid-area:android!important}
+ #appShell .main>header.waste-app-header #windowsInstallBtn{grid-area:windows!important}
+ #appShell .main>header.waste-app-header #syncNow{grid-area:sync!important}
+ #appShell .main>header.waste-app-header #logoutBtn{grid-area:logout!important}
+ #appShell .main>header.waste-app-header .waste-header-action-btn{
   display:flex!important;visibility:visible!important;opacity:1!important;position:static!important;width:100%!important;
   min-width:0!important;max-width:none!important;height:36px!important;min-height:36px!important;margin:0!important;
   padding:4px 2px!important;box-sizing:border-box!important;justify-content:center!important;
@@ -1592,7 +1592,7 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
   padding:8px 9px max(8px,env(safe-area-inset-bottom))!important;box-sizing:border-box!important;overflow:hidden!important;
   direction:rtl!important;background:linear-gradient(150deg,#edf5fb 0%,#e5f1f5 52%,#e4f4f1 100%)!important
  }
- html body.waste-authenticated #mainApp>nav.tabs{
+ html body.waste-authenticated #appShell .sidebar>nav.tabs{
   display:flex!important;position:relative!important;inset:auto!important;order:0!important;flex:0 0 auto!important;
   flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
   gap:5px!important;width:100%!important;min-width:0!important;height:55px!important;min-height:55px!important;max-height:55px!important;
@@ -1601,16 +1601,16 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
   border:1px solid #d5e4ed!important;border-radius:13px!important;background:linear-gradient(135deg,#fff,#edf5fb)!important;
   box-shadow:0 3px 10px rgba(20,54,82,.08)!important
  }
- html body.waste-authenticated #mainApp>nav.tabs::-webkit-scrollbar{display:none!important}
- html body.waste-authenticated #mainApp>nav.tabs>.tab{
+ html body.waste-authenticated #appShell .sidebar>nav.tabs::-webkit-scrollbar{display:none!important}
+ html body.waste-authenticated #appShell .sidebar>nav.tabs>.tab{
   display:flex!important;position:relative!important;flex:1 0 auto!important;flex-direction:row!important;align-items:center!important;
   justify-content:center!important;gap:5px!important;width:auto!important;min-width:max-content!important;max-width:none!important;
   height:43px!important;min-height:43px!important;margin:0!important;padding:6px 11px!important;
   border:1px solid #dce8f1!important;border-radius:10px!important;background:#f6f9fc!important;color:#365675!important;
   font-size:11px!important;font-weight:850!important;line-height:1.3!important;white-space:nowrap!important;box-shadow:none!important
  }
- html body.waste-authenticated #mainApp>nav.tabs>.tab:before{display:none!important;content:none!important}
- html body.waste-authenticated #mainApp>nav.tabs>.tab.active{
+ html body.waste-authenticated #appShell .sidebar>nav.tabs>.tab:before{display:none!important;content:none!important}
+ html body.waste-authenticated #appShell .sidebar>nav.tabs>.tab.active{
   border-color:#8bcbd2!important;background:linear-gradient(135deg,#dff7f5,#e4f0ff)!important;
   color:#075985!important;box-shadow:inset 0 -2px #0e9ca4!important
  }
@@ -1639,14 +1639,35 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
  }
 }
 @media screen and (max-width:380px){
- html body.waste-authenticated>header.waste-app-header{padding-right:6px!important;padding-left:6px!important}
- html body.waste-authenticated>header.waste-app-header .waste-header-action-btn{font-size:8px!important}
- html body.waste-authenticated>header.waste-app-header .waste-header-user-card{padding:3px 4px!important}
- html body.waste-authenticated>header.waste-app-header .waste-header-user-icon{flex-basis:27px!important;width:27px!important;height:27px!important}
+ #appShell .main>header.waste-app-header{padding-right:6px!important;padding-left:6px!important}
+ #appShell .main>header.waste-app-header .waste-header-action-btn{font-size:8px!important}
+ #appShell .main>header.waste-app-header .waste-header-user-card{padding:3px 4px!important}
+ #appShell .main>header.waste-app-header .waste-header-user-icon{flex-basis:27px!important;width:27px!important;height:27px!important}
 }
 @media(prefers-reduced-motion:reduce){
- html body.waste-authenticated #mainApp>nav.tabs>.tab,html body.waste-authenticated>header.waste-app-header *{animation:none!important;transition:none!important}
+ html body.waste-authenticated #appShell .sidebar>nav.tabs>.tab,#appShell .main>header.waste-app-header *{animation:none!important;transition:none!important}
 }
+</style>
+<style id="waste-reference-shell-v2">
+#appShell{min-height:100vh;padding:18px;box-sizing:border-box}#appShell .app{display:grid;grid-template-columns:252px minmax(0,1fr);gap:20px;align-items:start;max-width:1800px;margin:auto}
+#appShell .sidebar{position:sticky;top:18px;min-height:calc(100vh - 36px);padding:18px 14px;border-radius:24px;color:#fff;background:radial-gradient(circle at 100% 0%,#28558a 0,transparent 34%),linear-gradient(160deg,#101d3b,#173f70 65%,#087e9b);box-shadow:0 18px 42px #122b4a26;overflow:hidden}
+#appShell .sidebar .brand{display:flex;align-items:center;gap:11px;padding:7px 8px 20px;border-bottom:1px solid #ffffff22}#appShell .brand-mark{width:43px;height:43px;flex:0 0 43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#60a5fa,#06b6d4);font-weight:900;color:#fff}#appShell .brand strong{display:block;color:#fff;font-size:13px}#appShell .brand small{color:#b8cce1;font-size:10px}
+#appShell .nav-label{padding:19px 12px 8px;color:#8da9c6;font-size:10px;font-weight:800}#appShell .sidebar>nav.tabs{display:grid;gap:6px;position:static!important;width:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#appShell .sidebar>nav.tabs>.tab{display:flex;align-items:center;gap:11px;width:100%;min-width:0;max-width:none;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:#d9e7f6;font-weight:700;text-align:right;white-space:normal}
+#appShell .sidebar>nav.tabs>.tab .ico{width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:grid;place-items:center;background:#ffffff12;color:#fff;font-size:13px}#appShell .sidebar>nav.tabs>.tab .nav-text{display:block;color:inherit;font-size:12px}#appShell .sidebar>nav.tabs>.tab.active{background:linear-gradient(100deg,#ffffff24,#ffffff0d);color:#fff;box-shadow:inset -3px 0 #67e8f9}
+#appShell .main{min-width:0}#appShell .main>header.waste-app-header{position:relative!important;inset:auto!important;width:100%!important;margin:0 0 18px!important;box-sizing:border-box}#appShell .main>#mainApp{width:100%;max-width:none;min-width:0;box-sizing:border-box;margin:0 auto}
+#appShell .sidebar>nav.tabs>.tab[style*="display: none"],#appShell .sidebar>nav.tabs>.tab[hidden]{display:none!important}
+@media(max-width:900px),(pointer:coarse){html,body{min-width:0!important;width:100%!important}#appShell{min-height:100dvh;padding:8px 8px calc(88px + env(safe-area-inset-bottom))!important;box-sizing:border-box}#appShell .app{display:flex!important;flex-direction:column!important;gap:8px!important;min-height:100%;width:100%}#appShell .main{display:flex;flex-direction:column;min-height:0;width:100%}
+#appShell .main>header.waste-app-header{position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;margin:0 0 8px!important;padding:9px!important;border-radius:16px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}#appShell .main>header.waste-app-header h1{grid-column:1/-1!important;margin:0!important;text-align:center!important;font-size:14px!important}
+#appShell .main>header.waste-app-header .waste-header-clock{grid-column:1/3!important;grid-row:2!important;display:flex!important;gap:5px!important;min-width:0}#appShell .main>header.waste-app-header .waste-header-clock-box{flex:1 1 50%!important;min-width:0!important;padding:6px 3px!important}
+#appShell .main>header.waste-app-header .waste-header-actions{grid-column:1/-1!important;grid-row:3!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;min-width:0}#appShell .main>header.waste-app-header .waste-header-user-card{grid-column:3/5!important;grid-row:2!important;min-width:0!important;justify-content:center}#appShell .main>header.waste-app-header .waste-header-action-btn{min-width:0!important;padding:7px 2px!important;font-size:9px!important;white-space:normal!important}
+#appShell .sidebar{position:fixed!important;z-index:4000!important;right:8px!important;left:8px!important;bottom:env(safe-area-inset-bottom,0px)!important;top:auto!important;width:auto!important;min-height:0!important;height:auto!important;padding:5px 7px!important;margin:0!important;border-radius:17px 17px 0 0!important;box-shadow:0 -8px 25px #0a203b30!important}#appShell .sidebar .brand,#appShell .sidebar .nav-label{display:none!important}
+#appShell .sidebar>nav.tabs{display:flex!important;align-items:stretch!important;justify-content:space-between!important;gap:2px!important;width:100%!important;min-height:68px!important;overflow-x:auto!important;overflow-y:hidden!important}
+#appShell .sidebar>nav.tabs>.tab{display:flex!important;flex:1 0 0!important;min-width:0!important;max-width:none!important;min-height:66px!important;padding:3px 1px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border-radius:10px!important;background:transparent!important;color:#e4f4ff!important;text-align:center!important}
+#appShell .sidebar>nav.tabs>.tab .ico{width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:linear-gradient(145deg,#38cfc4,#167bb7)!important;color:#fff!important;font-size:20px!important;box-shadow:0 3px 10px #0003!important}#appShell .sidebar>nav.tabs>.tab .nav-text{display:block!important;width:100%!important;font-size:9px!important;font-weight:800!important;line-height:1.25!important;text-align:center!important;color:inherit!important}
+#appShell .sidebar>nav.tabs>.tab.active{background:transparent!important;color:#fff!important;box-shadow:none!important}#appShell .sidebar>nav.tabs>.tab.active .ico{box-shadow:0 0 0 3px #8ee8ee55,0 3px 12px #0004!important}#appShell #mainApp{padding-bottom:8px!important}
+#appShell #mainApp.mobile-menu-open>.panel,#appShell #mainApp.mobile-page-open>.panel{display:none!important}#appShell #mainApp.mobile-page-open>.panel.active{display:block!important}}
+@media(max-width:420px){#appShell .sidebar>nav.tabs>.tab .ico{width:40px!important;height:40px!important;flex-basis:40px!important}#appShell .sidebar>nav.tabs>.tab .nav-text{font-size:8px!important}}
 </style>
 </head>
 <body>
@@ -1666,7 +1687,14 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
  </div>
 </div>
 
-<header class="waste-app-header">
+<div id="appShell" class="shell" style="display:none"><div class="app"><aside class="sidebar"><div class="brand"><div class="brand-mark">QC</div><div><strong>سامانه ثبت و کنترل ضایعات</strong><small>WASTE CONTROL SYSTEM</small></div></div><div class="nav-label">منوی اصلی</div><nav class="tabs nav" aria-label="منوی اصلی">
+  <button class="tab active" data-tab="entry"><span class="ico" aria-hidden="true">✚</span><span class="nav-text">ثبت ضایعات</span></button>
+  <button class="tab" data-tab="records"><span class="ico" aria-hidden="true">▤</span><span class="nav-text">سوابق ثبت</span></button>
+  <button class="tab" data-tab="dashboardManagement"><span class="ico" aria-hidden="true">▦</span><span class="nav-text">داشبورد مدیریتی</span></button>
+  <button class="tab" data-tab="reportBuilder"><span class="ico" aria-hidden="true">▥</span><span class="nav-text">گزارش‌ساز مدیریت</span></button>
+  <button class="tab" data-tab="master"><span class="ico" aria-hidden="true">◫</span><span class="nav-text">اطلاعات پایه</span></button>
+  <button class="tab" data-tab="admin" id="adminTab" style="display:none"><span class="ico" aria-hidden="true">⚙</span><span class="nav-text">مدیریت</span></button>
+</nav></aside><main class="main"><header class="waste-app-header">
   <h1>سامانه ثبت و کنترل ضایعات</h1>
   <div class="waste-header-clock" aria-label="تاریخ و ساعت">
     <div class="waste-header-clock-box waste-date-box" aria-label="تاریخ روز">
@@ -1692,14 +1720,7 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
 <div class="wrap" id="mainApp" style="display:none">
 <div class="notice" id="appNotice" style="display:none;background:#e0f2fe;border-color:#7dd3fc;color:#0369a1"></div>
 
-<nav class="tabs">
-  <button class="tab active" data-tab="entry">ثبت ضایعات</button>
-  <button class="tab" data-tab="records">سوابق ثبت</button>
-  <button class="tab" data-tab="dashboardManagement">داشبورد مدیریتی</button>
-  <button class="tab" data-tab="reportBuilder">گزارش‌ساز مدیریت</button>
-  <button class="tab" data-tab="master">اطلاعات پایه</button>
-  <button class="tab" data-tab="admin" id="adminTab" style="display:none">مدیریت</button>
-</nav>
+
 <div id="mobilePageToolbar" class="mobile-page-toolbar" aria-label="نوار صفحه">
   <button type="button" id="mobileHomeButton" class="mobile-home-button" aria-label="بازگشت به منوی صفحات" title="منوی صفحات">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9a1.2 1.2 0 0 1-1.2 1.2h-5.1v-6.2H9.3V21H4.2A1.2 1.2 0 0 1 3 19.8z"/></svg>
@@ -1936,7 +1957,7 @@ body:not(.waste-authenticated)>.waste-app-header,body:not(.waste-authenticated) 
 </section>
 
 
-</div>
+</div></main></div></div>
 
 <script>
 // ============ داده‌های اولیه ============
@@ -3512,6 +3533,7 @@ function refreshDashboardData(silent){
 function showApp(){
   document.body.classList.add('waste-authenticated');
   document.getElementById('authGate').style.display='none';
+  document.getElementById('appShell').style.display='block';
   document.getElementById('mainApp').style.display='block';
   document.getElementById('whoAmI').textContent='کاربر: '+auth.username;
   var adminTab=document.getElementById('adminTab');
@@ -3820,6 +3842,7 @@ function logout(){
   // Return to the login screen without deleting the saved offline session,
   // password verifier, biometric enrollment, local records or sync queue.
   auth = null;
+  document.getElementById('appShell').style.display = 'none';
   document.getElementById('mainApp').style.display = 'none';
   document.getElementById('authGate').style.display = 'flex';
   var pass = document.getElementById('loginPass');
@@ -4704,7 +4727,7 @@ html body #recordsTable td:nth-child(9) {
 /* v40: right-side page navigation, direct logout-to-login, and tables fitted to their cards. */
 @media(min-width:901px){
   body #mainApp{display:block;position:relative;width:auto!important;max-width:none!important;margin:22px 270px 34px 22px!important;padding:0!important}
-  body #mainApp>nav.tabs{
+  body #appShell .sidebar>nav.tabs{
     position:fixed!important;top:132px!important;right:18px!important;left:auto!important;bottom:18px!important;
     width:230px!important;max-width:230px!important;height:auto!important;max-height:calc(100vh - 150px)!important;
     display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;
@@ -4714,7 +4737,7 @@ html body #recordsTable td:nth-child(9) {
 }
 @media(max-width:900px){
   body #mainApp{width:calc(100% - 20px)!important;max-width:none!important;margin:12px 10px 24px!important;padding:0!important}
-  body #mainApp>nav.tabs{
+  body #appShell .sidebar>nav.tabs{
     position:sticky!important;top:4px!important;right:auto!important;left:auto!important;bottom:auto!important;
     width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
     display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
@@ -4738,7 +4761,7 @@ html body #recordsTable td:nth-child(9) {
     align-items:start!important
   }
   body #mainApp>.notice{grid-area:notice!important;min-width:0!important;width:100%!important}
-  body #mainApp>nav.tabs{
+  body #appShell .sidebar>nav.tabs{
     grid-area:nav!important;
     position:sticky!important;
     top:14px!important;
@@ -4757,7 +4780,7 @@ html body #recordsTable td:nth-child(9) {
     width:calc(100% - 20px)!important;max-width:none!important;
     margin:10px auto 24px!important;gap:10px!important
   }
-  body #mainApp>nav.tabs{
+  body #appShell .sidebar>nav.tabs{
     position:sticky!important;top:4px!important;
     width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
     display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
@@ -4806,13 +4829,13 @@ html,body{min-width:320px!important}
 body{background-attachment:fixed!important}
 @media(min-width:901px){
   body #mainApp.wrap{display:grid!important;direction:rtl!important;grid-template-columns:220px minmax(0,1fr)!important;grid-template-areas:"nav notice" "nav panel"!important;column-gap:16px!important;row-gap:12px!important;width:calc(100% - 32px)!important;max-width:1760px!important;margin:14px auto 28px!important;padding:0!important;box-sizing:border-box!important;align-items:start!important}
-  body #mainApp>nav.tabs{grid-area:nav!important;position:sticky!important;top:12px!important;width:220px!important;max-width:220px!important;min-width:0!important;max-height:calc(100vh - 24px)!important;margin:0!important}
+  body #appShell .sidebar>nav.tabs{grid-area:nav!important;position:sticky!important;top:12px!important;width:220px!important;max-width:220px!important;min-width:0!important;max-height:calc(100vh - 24px)!important;margin:0!important}
   body #mainApp>.notice,body #mainApp>.panel{min-width:0!important;width:100%!important;margin:0!important}
   body #mainApp>.notice{grid-area:notice!important}body #mainApp>.panel{grid-area:panel!important}
 }
 @media(max-width:900px){
   body #mainApp.wrap{display:flex!important;flex-direction:column!important;width:calc(100% - 16px)!important;max-width:none!important;margin:8px auto 20px!important;gap:10px!important}
-  body #mainApp>nav.tabs{position:sticky!important;top:4px!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important}
+  body #appShell .sidebar>nav.tabs{position:sticky!important;top:4px!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important}
   body #mainApp>.notice,body #mainApp>.panel{width:100%!important;min-width:0!important}
 }
 body #mainApp>.panel.active{width:100%!important;min-width:0!important;box-sizing:border-box!important}
@@ -5178,7 +5201,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
   }
   body #mainApp.mobile-menu-open > .notice:before,
   body #mainApp.mobile-page-open > .notice:before { display: none !important; }
-  body #mainApp.mobile-menu-open > nav.tabs:before {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs:before {
     content: "شرکت پارس سهند رادیاتور\\A سامانه ثبت و کنترل ضایعات";
     display: flex !important;
     align-items: flex-end !important;
@@ -5200,7 +5223,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
       linear-gradient(135deg, #0b5b95, #9cc9e8) !important;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.55) !important;
   }
-  body #mainApp.mobile-menu-open > nav.tabs {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs {
     margin-top: auto !important;
     margin-bottom: auto !important;
     background: rgba(245,250,255,.94) !important;
@@ -5208,7 +5231,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     box-shadow: 0 18px 48px rgba(0,24,54,.28) !important;
     backdrop-filter: blur(7px) !important;
   }
-  body #mainApp.mobile-menu-open > nav.tabs {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs {
     display: flex !important;
     position: relative !important;
     inset: auto !important;
@@ -5232,7 +5255,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     background: rgba(255,255,255,.92) !important;
     box-shadow: 0 18px 48px rgba(20,54,91,.16) !important;
   }
-  body #mainApp.mobile-menu-open > nav.tabs > .tab {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs > .tab {
     display: flex !important;
     flex: 0 0 auto !important;
     align-items: center !important;
@@ -5255,7 +5278,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     font-weight: 800 !important;
     line-height: 1.5 !important;
   }
-  body #mainApp.mobile-menu-open > nav.tabs > .tab:after {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs > .tab:after {
     content: "‹";
     display: inline-flex;
     align-items: center;
@@ -5270,10 +5293,10 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     font-size: 23px;
     line-height: 1;
   }
-  body #mainApp.mobile-menu-open > nav.tabs > .tab[style*="display: none"] {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs > .tab[style*="display: none"] {
     display: none !important;
   }
-  body #mainApp.mobile-menu-open > nav.tabs > .tab.active {
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs > .tab.active {
     border-color: #9dc8ee !important;
     color: #075b99 !important;
     background: #f7fbff !important;
@@ -5287,7 +5310,7 @@ html body #reportBuilder #customReportTable td.numeric-cell{
     padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)) !important;
     background: #f1f5f9 !important;
   }
-  body #mainApp.mobile-page-open > nav.tabs { display: none !important; }
+  #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs { display: none !important; }
   body #mainApp.mobile-page-open > .notice {
     display: flex !important;
     position: relative !important;
@@ -5766,7 +5789,7 @@ html body #reportBuilder #customReportTable td.row-index-cell{
   body #mainApp.mobile-menu-open > .notice #syncState{display:none!important;}
   body #mainApp.mobile-menu-open > .notice #syncNow,
   body #mainApp.mobile-menu-open > .notice #logoutBtn{display:none!important;}
-  body #mainApp.mobile-menu-open > nav.tabs{
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs{
     order:1!important;flex:0 1 auto!important;align-self:center!important;
     width:min(440px,94vw)!important;max-width:440px!important;max-height:calc(100dvh - 90px)!important;
     margin:auto!important;padding:16px!important;box-sizing:border-box!important;overflow-y:auto!important;
@@ -5774,7 +5797,7 @@ html body #reportBuilder #customReportTable td.row-index-cell{
     background:linear-gradient(145deg,rgba(4,20,43,.97),rgba(7,43,78,.97) 58%,rgba(9,65,105,.97))!important;
     box-shadow:0 20px 52px rgba(0,8,24,.58),inset 0 0 0 1px rgba(255,255,255,.08)!important;
   }
-  body #mainApp.mobile-menu-open > nav.tabs:before{
+  #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs:before{
     content:"سامانه ثبت و کنترل ضایعات"!important;display:flex!important;
     align-items:center!important;justify-content:center!important;min-height:62px!important;
     margin:0 0 12px!important;padding:12px 10px!important;
@@ -5808,7 +5831,7 @@ body.custom-report-printing #mainApp.wrap.mobile-menu-open{
   flex:none!important;transform:none!important;background:#fff!important;background-image:none!important;box-sizing:border-box!important;
 }
 body.custom-report-printing #mainApp > .notice,
-body.custom-report-printing #mainApp > nav.tabs,
+body.custom-report-printing #appShell .sidebar>nav.tabs,
 body.custom-report-printing #mainApp > .mobile-page-toolbar,
 body.custom-report-printing #mainApp > #factoryMenuBackdrop{display:none!important;visibility:hidden!important;}
 body.custom-report-printing #mainApp > .panel{display:none!important;visibility:hidden!important;}
@@ -6699,7 +6722,7 @@ html body.custom-report-printing #reportBuilder .pareto-card{
     background:#123f6a!important;color:#fff!important;font-size:13px!important;
     font-weight:800!important;white-space:nowrap!important;
   }
-  html body #mainApp.mobile-menu-open>nav.tabs:before{
+  html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs:before{
     content:"سامانه ثبت و کنترل ضایعات"!important;
     min-height:82px!important;align-items:center!important;
     background:#082b50!important;border:2px solid #b8d5e9!important;
@@ -6810,7 +6833,7 @@ html body.custom-report-printing #reportBuilder .pareto-card{
     border:1px solid #d5e7f5!important;border-radius:9px!important;
     font-size:11px!important;font-weight:900!important;white-space:nowrap!important;
   }
-  html body #mainApp.mobile-menu-open>nav.tabs:before{
+  html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs:before{
     content:"سامانه ثبت و کنترل ضایعات"!important;
   }
 }
@@ -7214,10 +7237,10 @@ body>.waste-app-header{display:block!important;width:100%!important;margin:0!imp
 body>.waste-app-header h1{margin:0!important;color:#fff!important;font-size:clamp(20px,2.2vw,27px)!important;line-height:1.5!important;font-weight:900!important}
 html body #mainApp.wrap{width:min(1500px,calc(100% - 28px))!important;max-width:1500px!important;margin:18px auto 28px!important;padding:0!important;box-sizing:border-box!important}
 html body #mainApp>.notice{min-height:48px!important;margin:0 0 14px!important;padding:9px 14px!important;border:1px solid #b7d1e4!important;border-radius:13px!important;background:linear-gradient(110deg,#eaf5fc,#f7fbff)!important;color:#123b5b!important;box-shadow:0 3px 12px rgba(16,54,86,.07)!important}
-html body #mainApp>nav.tabs{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:9px!important;margin:0 0 17px!important;padding:10px!important;border:1px solid #c5d8e7!important;border-radius:16px!important;background:linear-gradient(180deg,#fff,#f3f8fc)!important;box-shadow:0 5px 18px rgba(15,48,76,.08)!important}
-html body #mainApp>nav.tabs>.tab{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:43px!important;padding:9px 17px!important;margin:0!important;border:1px solid #c5d8e7!important;border-radius:11px!important;background:#f7fbff!important;color:#173b5b!important;font:800 15px/1.4 Calibri,Arial,sans-serif!important;box-shadow:none!important;transition:background .2s,border-color .2s,transform .2s!important}
-html body #mainApp>nav.tabs>.tab:hover{background:#e6f4fb!important;border-color:#53a9ce!important;transform:translateY(-1px)!important}
-html body #mainApp>nav.tabs>.tab.active{color:#fff!important;border-color:#0b5b91!important;background:linear-gradient(110deg,#073b70,#087eae)!important;box-shadow:0 4px 11px rgba(5,63,105,.2)!important}
+html body #appShell .sidebar>nav.tabs{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:9px!important;margin:0 0 17px!important;padding:10px!important;border:1px solid #c5d8e7!important;border-radius:16px!important;background:linear-gradient(180deg,#fff,#f3f8fc)!important;box-shadow:0 5px 18px rgba(15,48,76,.08)!important}
+html body #appShell .sidebar>nav.tabs>.tab{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:43px!important;padding:9px 17px!important;margin:0!important;border:1px solid #c5d8e7!important;border-radius:11px!important;background:#f7fbff!important;color:#173b5b!important;font:800 15px/1.4 Calibri,Arial,sans-serif!important;box-shadow:none!important;transition:background .2s,border-color .2s,transform .2s!important}
+html body #appShell .sidebar>nav.tabs>.tab:hover{background:#e6f4fb!important;border-color:#53a9ce!important;transform:translateY(-1px)!important}
+html body #appShell .sidebar>nav.tabs>.tab.active{color:#fff!important;border-color:#0b5b91!important;background:linear-gradient(110deg,#073b70,#087eae)!important;box-shadow:0 4px 11px rgba(5,63,105,.2)!important}
 html body #mainApp>.panel{width:100%!important;min-width:0!important}
 html body #mainApp .card{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:0 0 16px!important;padding:20px!important;border:1px solid #d2e0eb!important;border-radius:17px!important;background:linear-gradient(180deg,#fff,#fbfdff)!important;box-shadow:0 7px 22px rgba(18,53,82,.075)!important}
 html body #mainApp .card>h2{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0 0 18px!important;padding:0 0 12px!important;border-bottom:2px solid #dceaf3!important;color:#123b5b!important;text-align:center!important;font-size:21px!important;line-height:1.5!important;font-weight:900!important}
@@ -7290,8 +7313,8 @@ html body #mainApp #entryForm #entryTotal{font-size:58px!important}
     flex:0 0 100%!important;width:100%!important;min-height:44px!important;
     margin:0!important;padding:4px 7px!important;box-sizing:border-box!important;
   }
-  html body #mainApp.mobile-menu-open>nav.tabs,
-  html body #mainApp.mobile-page-open>nav.tabs{
+  html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs,
+  html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs{
     display:flex!important;position:relative!important;inset:auto!important;
     order:2!important;flex:0 0 88px!important;width:88px!important;
     min-width:88px!important;max-width:88px!important;max-height:calc(100dvh - 112px)!important;
@@ -7303,10 +7326,10 @@ html body #mainApp #entryForm #entryTotal{font-size:58px!important}
     background:linear-gradient(180deg,#082d50,#0b4774)!important;
     box-shadow:0 5px 16px rgba(9,39,68,.2)!important;
   }
-  html body #mainApp.mobile-menu-open>nav.tabs:before,
-  html body #mainApp.mobile-page-open>nav.tabs:before{display:none!important;content:none!important}
-  html body #mainApp.mobile-menu-open>nav.tabs>.tab,
-  html body #mainApp.mobile-page-open>nav.tabs>.tab{
+  html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs:before,
+  html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs:before{display:none!important;content:none!important}
+  html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs>.tab,
+  html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs>.tab{
     display:flex!important;position:relative!important;flex:0 0 auto!important;
     flex-direction:column!important;align-items:center!important;justify-content:center!important;
     gap:5px!important;width:100%!important;min-width:0!important;max-width:100%!important;
@@ -7316,8 +7339,8 @@ html body #mainApp #entryForm #entryTotal{font-size:58px!important}
     text-align:center!important;white-space:normal!important;font-size:10px!important;
     line-height:1.25!important;font-weight:900!important;box-shadow:0 2px 6px rgba(0,15,35,.12)!important;
   }
-  html body #mainApp.mobile-menu-open>nav.tabs>.tab:before,
-  html body #mainApp.mobile-page-open>nav.tabs>.tab:before{
+  html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs>.tab:before,
+  html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs>.tab:before{
     display:flex!important;align-items:center!important;justify-content:center!important;
     flex:0 0 42px!important;width:42px!important;height:42px!important;
     border:2px solid #b8d7ed!important;border-radius:50%!important;
@@ -7331,10 +7354,10 @@ html body #mainApp #entryForm #entryTotal{font-size:58px!important}
   html body #mainApp nav.tabs>.tab[data-tab="reportBuilder"]:before{content:"▧"!important}
   html body #mainApp nav.tabs>.tab[data-tab="master"]:before{content:"⚙"!important}
   html body #mainApp nav.tabs>.tab[data-tab="admin"]:before{content:"♙"!important}
-  html body #mainApp.mobile-menu-open>nav.tabs>.tab:after,
-  html body #mainApp.mobile-page-open>nav.tabs>.tab:after{display:none!important;content:none!important}
-  html body #mainApp.mobile-menu-open>nav.tabs>.tab.active,
-  html body #mainApp.mobile-page-open>nav.tabs>.tab.active{
+  html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs>.tab:after,
+  html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs>.tab:after{display:none!important;content:none!important}
+  html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs>.tab.active,
+  html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs>.tab.active{
     border:2px solid #32b9c3!important;background:linear-gradient(145deg,#d9f5f5,#c6e7f5)!important;
     color:#07395d!important;box-shadow:0 0 0 2px rgba(39,180,190,.12)!important;
   }
@@ -8764,9 +8787,9 @@ html body #reportBuilder .dashboard-custom-report-card table#customReportTable>t
 
 <style id="waste-v87-permission-menu-visibility">
 /* Keep permission-hidden navigation items hidden despite legacy display:flex!important rules. */
-html body #mainApp>nav.tabs>.tab[style*="display: none"]{display:none!important}
+html body #appShell .sidebar>nav.tabs>.tab[style*="display: none"]{display:none!important}
 </style>
-\n<style id="waste-v88-admin-tab-hard-guard">\n/* The management page is reserved exclusively for system administrators. */\nhtml body #mainApp>nav.tabs>.tab#adminTab,\nhtml body #mainApp>nav.tabs>.tab#adminTab[hidden],\nhtml body #mainApp>nav.tabs>.tab#adminTab[aria-hidden="true"]{display:none!important;visibility:hidden!important;pointer-events:none!important}\nhtml body #mainApp>nav.tabs>.tab#adminTab:not([hidden])[aria-hidden="false"]{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important}\n</style>\n
+\n<style id="waste-v88-admin-tab-hard-guard">\n/* The management page is reserved exclusively for system administrators. */\nhtml body #appShell .sidebar>nav.tabs>.tab#adminTab,\nhtml body #appShell .sidebar>nav.tabs>.tab#adminTab[hidden],\nhtml body #appShell .sidebar>nav.tabs>.tab#adminTab[aria-hidden="true"]{display:none!important;visibility:hidden!important;pointer-events:none!important}\nhtml body #appShell .sidebar>nav.tabs>.tab#adminTab:not([hidden])[aria-hidden="false"]{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important}\n</style>\n
 <style id="waste-v89-master-admin-table-unification">
 /* Information-base and administration tables: match entry-history typography and grid alignment. */
 html body #mainApp #master .master-table-wrap,
@@ -8923,7 +8946,7 @@ html body #authGate .auth-card .password-toggle.is-visible .eye-closed{display:n
 
 <style id="waste-v104-header-sync-and-logout-actions">
 /* Keep connection status, sync and logout together in the top application header. */
-html body>header.waste-app-header .waste-header-actions{
+#appShell .main>header.waste-app-header .waste-header-actions{
   display:grid!important;
   grid-template-columns:minmax(0,1fr) auto auto!important;
   align-items:center!important;justify-content:stretch!important;
@@ -8934,7 +8957,7 @@ html body>header.waste-app-header .waste-header-actions{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 16px rgba(0,0,0,.12)!important;
   position:relative!important;z-index:25!important;overflow:visible!important;
 }
-html body>header.waste-app-header .waste-header-sync-state{
+#appShell .main>header.waste-app-header .waste-header-sync-state{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   min-width:0!important;min-height:38px!important;padding:7px 13px!important;
   border-radius:9px!important;background:rgba(16,185,129,.15)!important;
@@ -8942,7 +8965,7 @@ html body>header.waste-app-header .waste-header-sync-state{
   -webkit-text-fill-color:#fff!important;font-size:12px!important;font-weight:800!important;
   white-space:nowrap!important;direction:rtl!important;
 }
-html body>header.waste-app-header .waste-header-action-btn{
+#appShell .main>header.waste-app-header .waste-header-action-btn{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   width:auto!important;min-width:108px!important;min-height:38px!important;
   margin:0!important;padding:7px 15px!important;border-radius:9px!important;
@@ -8953,43 +8976,43 @@ html body>header.waste-app-header .waste-header-action-btn{
   box-shadow:0 3px 9px rgba(0,0,0,.15)!important;
   transition:transform .2s ease,filter .2s ease,box-shadow .2s ease!important;
 }
-html body>header.waste-app-header .waste-header-sync-btn{
+#appShell .main>header.waste-app-header .waste-header-sync-btn{
   background:linear-gradient(135deg,#0d9488,#047857)!important;
   border-color:rgba(167,243,208,.65)!important;
 }
-html body>header.waste-app-header .waste-header-logout-btn{
+#appShell .main>header.waste-app-header .waste-header-logout-btn{
   background:linear-gradient(135deg,#dc5b55,#b91c1c)!important;
   border-color:rgba(254,202,202,.65)!important;
 }
-html body>header.waste-app-header .waste-header-action-btn:hover{
+#appShell .main>header.waste-app-header .waste-header-action-btn:hover{
   filter:brightness(1.12)!important;transform:translateY(-2px)!important;
   box-shadow:0 6px 14px rgba(0,0,0,.22)!important;
 }
 @media(max-width:700px){
-  html body>header.waste-app-header .waste-header-actions{
+  #appShell .main>header.waste-app-header .waste-header-actions{
     grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
     gap:6px!important;padding:8px 6px!important;margin-top:3px!important;
   }
-  html body>header.waste-app-header .waste-header-sync-state{
+  #appShell .main>header.waste-app-header .waste-header-sync-state{
     grid-column:1 / -1!important;min-height:34px!important;font-size:11px!important;
   }
-  html body>header.waste-app-header .waste-header-action-btn{
+  #appShell .main>header.waste-app-header .waste-header-action-btn{
     width:100%!important;min-width:0!important;min-height:36px!important;
     padding:6px 8px!important;font-size:11px!important;
   }
 }
 @media(prefers-reduced-motion:reduce){
-  html body>header.waste-app-header .waste-header-action-btn{transition:none!important}
+  #appShell .main>header.waste-app-header .waste-header-action-btn{transition:none!important}
 }
 </style>
 
 <style id="waste-v105-native-installer-buttons">
-html body>header.waste-app-header .waste-header-install-btn{
+#appShell .main>header.waste-app-header .waste-header-install-btn{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   min-width:126px!important;background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;
   border:1px solid rgba(191,219,254,.8)!important;color:#fff!important;
 }
-html body>header.waste-app-header .waste-header-windows-btn{
+#appShell .main>header.waste-app-header .waste-header-windows-btn{
   background:linear-gradient(135deg,#475569,#1e293b)!important;border-color:rgba(203,213,225,.8)!important;
 }
 html body #mainApp>.notice #androidInstallBtn,
@@ -9029,12 +9052,12 @@ html body #mainApp>.notice #windowsInstallBtn{
 <style id="waste-v108-android-button-same-width-as-sync">
 /* Android button sits immediately below Sync and has exactly the same width. */
 @media screen and (min-width:701px){
- html body>header.waste-app-header .waste-header-actions{
+ #appShell .main>header.waste-app-header .waste-header-actions{
    grid-template-columns:minmax(0,1fr) 138px auto!important;
    grid-auto-rows:minmax(38px,auto)!important;
  }
- html body>header.waste-app-header .waste-header-actions #syncNow,
- html body>header.waste-app-header .waste-header-actions #androidInstallBtn{
+ #appShell .main>header.waste-app-header .waste-header-actions #syncNow,
+ #appShell .main>header.waste-app-header .waste-header-actions #androidInstallBtn{
    grid-column:2!important;
    width:138px!important;
    min-width:138px!important;
@@ -9042,32 +9065,32 @@ html body #mainApp>.notice #windowsInstallBtn{
    box-sizing:border-box!important;
    justify-self:stretch!important;
  }
- html body>header.waste-app-header .waste-header-actions #syncNow{grid-row:1!important}
- html body>header.waste-app-header .waste-header-actions #androidInstallBtn{grid-row:2!important}
+ #appShell .main>header.waste-app-header .waste-header-actions #syncNow{grid-row:1!important}
+ #appShell .main>header.waste-app-header .waste-header-actions #androidInstallBtn{grid-row:2!important}
 }
 </style>
 
 <style id="waste-v109-windows-button-under-logout">
 /* Windows installer sits below Logout and matches its width. */
 @media screen and (min-width:701px){
- html body>header.waste-app-header .waste-header-actions{
+ #appShell .main>header.waste-app-header .waste-header-actions{
    grid-template-columns:minmax(0,1fr) 138px 108px!important;
    grid-auto-rows:minmax(38px,auto)!important;
  }
- html body>header.waste-app-header .waste-header-actions #logoutBtn,
- html body>header.waste-app-header .waste-header-actions #windowsInstallBtn{
+ #appShell .main>header.waste-app-header .waste-header-actions #logoutBtn,
+ #appShell .main>header.waste-app-header .waste-header-actions #windowsInstallBtn{
    grid-column:3!important;
    width:108px!important;min-width:108px!important;max-width:108px!important;
    box-sizing:border-box!important;justify-self:stretch!important;
  }
- html body>header.waste-app-header .waste-header-actions #logoutBtn{grid-row:1!important}
- html body>header.waste-app-header .waste-header-actions #windowsInstallBtn{grid-row:2!important}
+ #appShell .main>header.waste-app-header .waste-header-actions #logoutBtn{grid-row:1!important}
+ #appShell .main>header.waste-app-header .waste-header-actions #windowsInstallBtn{grid-row:2!important}
 }
 </style>
 
 <style id="waste-v110-visible-current-user-header-card">
 /* Keep the signed-in user's identity visible in the fixed top header. */
-html body>header.waste-app-header .waste-header-user-card{
+#appShell .main>header.waste-app-header .waste-header-user-card{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   gap:10px!important;min-height:44px!important;max-width:100%!important;
   padding:8px 17px!important;margin:3px auto!important;
@@ -9076,14 +9099,14 @@ html body>header.waste-app-header .waste-header-user-card{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 15px rgba(0,0,0,.16)!important;
   color:#fff!important;white-space:nowrap!important;
 }
-html body>header.waste-app-header .waste-header-user-card:before{
+#appShell .main>header.waste-app-header .waste-header-user-card:before{
   content:"کاربر فعال";font-size:11px!important;font-weight:700!important;color:#bae6fd!important;
 }
-html body>header.waste-app-header .waste-header-user-card #whoAmI{
+#appShell .main>header.waste-app-header .waste-header-user-card #whoAmI{
   display:inline!important;font-size:14px!important;font-weight:900!important;
   color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
-html body>header.waste-app-header .waste-header-user-icon{
+#appShell .main>header.waste-app-header .waste-header-user-icon{
   width:9px!important;height:9px!important;flex:0 0 9px!important;
   border-radius:50%!important;background:#34d399!important;font-size:0!important;
   box-shadow:0 0 0 4px rgba(52,211,153,.16),0 0 12px rgba(52,211,153,.7)!important;
@@ -9091,14 +9114,14 @@ html body>header.waste-app-header .waste-header-user-icon{
 }
 @keyframes wasteUserOnlinePulse{0%,100%{box-shadow:0 0 0 4px rgba(52,211,153,.16),0 0 8px rgba(52,211,153,.45)}50%{box-shadow:0 0 0 7px rgba(52,211,153,.08),0 0 15px rgba(52,211,153,.8)}}
 @media(max-width:700px){
- html body>header.waste-app-header .waste-header-user-card{min-height:36px;padding:6px 12px!important;gap:7px!important;margin:2px auto!important}
- html body>header.waste-app-header .waste-header-user-card #whoAmI{font-size:12px!important}
+ #appShell .main>header.waste-app-header .waste-header-user-card{min-height:36px;padding:6px 12px!important;gap:7px!important;margin:2px auto!important}
+ #appShell .main>header.waste-app-header .waste-header-user-card #whoAmI{font-size:12px!important}
 }
-@media(prefers-reduced-motion:reduce){html body>header.waste-app-header .waste-header-user-icon{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#appShell .main>header.waste-app-header .waste-header-user-icon{animation:none!important}}
 </style>
 <style id="waste-v111-user-card-below-online-status">
 /* Place the active-user card directly under the online status, matching its column width and height. */
-html body>header.waste-app-header .waste-header-actions .waste-header-user-card{
+#appShell .main>header.waste-app-header .waste-header-actions .waste-header-user-card{
   grid-column:1!important;grid-row:2!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
   gap:10px!important;width:100%!important;min-height:38px!important;
@@ -9108,26 +9131,26 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-card{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 15px rgba(0,0,0,.16)!important;
   color:#fff!important;white-space:nowrap!important;box-sizing:border-box!important;
 }
-html body>header.waste-app-header .waste-header-actions .waste-header-user-card:before{
+#appShell .main>header.waste-app-header .waste-header-actions .waste-header-user-card:before{
   content:"کاربر فعال";font-size:11px!important;font-weight:700!important;color:#bae6fd!important;
 }
-html body>header.waste-app-header .waste-header-actions .waste-header-user-card #whoAmI{
+#appShell .main>header.waste-app-header .waste-header-actions .waste-header-user-card #whoAmI{
   display:inline!important;font-size:14px!important;font-weight:900!important;
   color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
-html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
+#appShell .main>header.waste-app-header .waste-header-actions .waste-header-user-icon{
   width:9px!important;height:9px!important;flex:0 0 9px!important;
   border-radius:50%!important;background:#34d399!important;font-size:0!important;
   box-shadow:0 0 0 4px rgba(52,211,153,.16),0 0 12px rgba(52,211,153,.7)!important;
   animation:wasteUserOnlinePulse 1.8s ease-in-out infinite!important;
 }
 @media(max-width:700px){
- html body>header.waste-app-header .waste-header-actions .waste-header-user-card{
+ #appShell .main>header.waste-app-header .waste-header-actions .waste-header-user-card{
    grid-column:1 / -1!important;grid-row:auto!important;order:2!important;
    width:100%!important;min-height:38px!important;margin:0!important;
    padding:7px 13px!important;gap:7px!important;
  }
- html body>header.waste-app-header .waste-header-actions .waste-header-user-card #whoAmI{font-size:12px!important}
+ #appShell .main>header.waste-app-header .waste-header-actions .waste-header-user-card #whoAmI{font-size:12px!important}
 }
 </style>
 
@@ -9140,16 +9163,16 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
  html body #mainApp>.notice #whoAmI{display:inline!important;color:#fff!important;font-weight:900!important}
  html body #mainApp>.notice #syncState{display:inline-flex!important;flex:1 0 100%!important;justify-content:center!important;color:#fff!important;text-align:center!important;white-space:normal!important}
  html body #mainApp>.notice #syncNow,html body #mainApp>.notice #logoutBtn,html body #mainApp>.notice #androidInstallBtn,html body #mainApp>.notice #windowsInstallBtn{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:1 1 calc(50% - 8px)!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:38px!important;margin:0!important;padding:7px 8px!important;box-sizing:border-box!important;justify-content:center!important;border-radius:9px!important;font-size:11px!important;white-space:nowrap!important}
- html body #mainApp.mobile-menu-open>nav.tabs{display:grid!important;position:relative!important;inset:auto!important;order:1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(76px,auto)!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;align-items:stretch!important;justify-content:stretch!important;gap:9px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
- html body #mainApp.mobile-menu-open>nav.tabs>.tab{display:flex!important;position:relative!important;flex:1 1 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:76px!important;margin:0!important;padding:12px!important;border:1px solid #b9d1e4!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#edf5fb)!important;color:#173b5b!important;text-align:right!important;white-space:normal!important;font-size:14px!important;line-height:1.35!important;box-shadow:0 5px 14px rgba(0,12,30,.18)!important}
- html body #mainApp.mobile-menu-open>nav.tabs>.tab:before{display:flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important;align-items:center!important;justify-content:center!important;border:2px solid #b8d7ed!important;border-radius:50%!important;background:linear-gradient(145deg,#0b4777,#087eae)!important;color:#fff!important;font-size:21px!important;line-height:1!important}
- html body #mainApp.mobile-menu-open>nav.tabs>.tab.active{border:2px solid #32b9c3!important;background:linear-gradient(145deg,#d9f5f5,#c6e7f5)!important;color:#07395d!important;box-shadow:0 0 0 3px rgba(39,180,190,.13)!important}
+ html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs{display:grid!important;position:relative!important;inset:auto!important;order:1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(76px,auto)!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;align-items:stretch!important;justify-content:stretch!important;gap:9px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs>.tab{display:flex!important;position:relative!important;flex:1 1 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:76px!important;margin:0!important;padding:12px!important;border:1px solid #b9d1e4!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#edf5fb)!important;color:#173b5b!important;text-align:right!important;white-space:normal!important;font-size:14px!important;line-height:1.35!important;box-shadow:0 5px 14px rgba(0,12,30,.18)!important}
+ html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs>.tab:before{display:flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important;align-items:center!important;justify-content:center!important;border:2px solid #b8d7ed!important;border-radius:50%!important;background:linear-gradient(145deg,#0b4777,#087eae)!important;color:#fff!important;font-size:21px!important;line-height:1!important}
+ html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs>.tab.active{border:2px solid #32b9c3!important;background:linear-gradient(145deg,#d9f5f5,#c6e7f5)!important;color:#07395d!important;box-shadow:0 0 0 3px rgba(39,180,190,.13)!important}
  html body #mainApp.mobile-menu-open>.panel{display:none!important}
  html body #mainApp.mobile-page-open>.mobile-page-toolbar{display:flex!important;position:sticky!important;top:0!important;z-index:10000!important;order:1!important;flex:0 0 auto!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:50px!important;height:auto!important;margin:0!important;padding:7px 9px!important;box-sizing:border-box!important;border:1px solid rgba(191,219,254,.35)!important;border-radius:12px!important;background:linear-gradient(110deg,#073b78,#087bc4)!important;box-shadow:0 5px 16px rgba(4,35,68,.24)!important}
- html body #mainApp.mobile-page-open>nav.tabs{display:flex!important;position:relative!important;inset:auto!important;order:2!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;margin:0!important;padding:6px!important;box-sizing:border-box!important;border:1px solid rgba(191,219,254,.35)!important;border-radius:12px!important;background:linear-gradient(110deg,#082d50,#0b4774)!important;box-shadow:0 4px 13px rgba(0,12,30,.18)!important;-webkit-overflow-scrolling:touch!important}
- html body #mainApp.mobile-page-open>nav.tabs>.tab{display:flex!important;position:relative!important;flex:0 0 76px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:76px!important;min-width:76px!important;max-width:76px!important;min-height:60px!important;margin:0!important;padding:5px 3px!important;border:1px solid #b9d1e4!important;border-radius:10px!important;background:linear-gradient(145deg,#fff,#edf5fb)!important;color:#173b5b!important;text-align:center!important;white-space:normal!important;font-size:10px!important;line-height:1.2!important}
- html body #mainApp.mobile-page-open>nav.tabs>.tab:before{display:flex!important;flex:0 0 28px!important;width:28px!important;height:28px!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:linear-gradient(145deg,#0b4777,#087eae)!important;color:#fff!important;font-size:16px!important}
- html body #mainApp.mobile-page-open>nav.tabs>.tab.active{border:2px solid #32b9c3!important;background:linear-gradient(145deg,#d9f5f5,#c6e7f5)!important;color:#07395d!important}
+ html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs{display:flex!important;position:relative!important;inset:auto!important;order:2!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;margin:0!important;padding:6px!important;box-sizing:border-box!important;border:1px solid rgba(191,219,254,.35)!important;border-radius:12px!important;background:linear-gradient(110deg,#082d50,#0b4774)!important;box-shadow:0 4px 13px rgba(0,12,30,.18)!important;-webkit-overflow-scrolling:touch!important}
+ html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs>.tab{display:flex!important;position:relative!important;flex:0 0 76px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:76px!important;min-width:76px!important;max-width:76px!important;min-height:60px!important;margin:0!important;padding:5px 3px!important;border:1px solid #b9d1e4!important;border-radius:10px!important;background:linear-gradient(145deg,#fff,#edf5fb)!important;color:#173b5b!important;text-align:center!important;white-space:normal!important;font-size:10px!important;line-height:1.2!important}
+ html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs>.tab:before{display:flex!important;flex:0 0 28px!important;width:28px!important;height:28px!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:linear-gradient(145deg,#0b4777,#087eae)!important;color:#fff!important;font-size:16px!important}
+ html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs>.tab.active{border:2px solid #32b9c3!important;background:linear-gradient(145deg,#d9f5f5,#c6e7f5)!important;color:#07395d!important}
  html body #mainApp.mobile-page-open>.panel{display:none!important;order:3!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;box-sizing:border-box!important}
  html body #mainApp.mobile-page-open>.panel.active{display:block!important}
  html body #mainApp.mobile-page-open>.panel>.card,html body #mainApp.mobile-page-open>.panel .card{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;margin:0 0 10px!important;padding:12px!important;box-sizing:border-box!important;border:1px solid #d2e0eb!important;border-radius:13px!important;background:#fff!important;box-shadow:0 5px 16px rgba(0,12,30,.12)!important}
@@ -9161,7 +9184,7 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
  html body #mainApp.mobile-page-open #entryForm #entryTotal{font-size:54px!important}
  html body #mainApp.mobile-page-open .table-wrap{display:block!important;width:100%!important;max-width:100%!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important}
 }
-@media screen and (max-width:380px){html body #mainApp.mobile-menu-open>nav.tabs{grid-template-columns:minmax(0,1fr)!important}html body #mainApp.mobile-page-open #entryForm .reasons{grid-template-columns:minmax(0,1fr)!important}}
+@media screen and (max-width:380px){html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs{grid-template-columns:minmax(0,1fr)!important}html body #mainApp.mobile-page-open #entryForm .reasons{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 
 <style id="waste-v128-mobile-native-shell">
@@ -9169,7 +9192,7 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
  :root{--m-safe-bottom:env(safe-area-inset-bottom,0px);--m-safe-top:env(safe-area-inset-top,0px);--m-pad:clamp(10px,3.2vw,17px);--m-radius:clamp(12px,3.5vw,19px)}
  html,body{width:100%!important;min-width:0!important;height:100%!important;min-height:100%!important;margin:0!important;overflow:hidden!important;background:linear-gradient(145deg,#071c34 0%,#10496b 48%,#087e7a 100%)!important}
  body{overscroll-behavior:none!important}
- body>header.waste-app-header{display:none!important}
+ #appShell .main>header.waste-app-header{display:none!important}
  html body #mainApp.wrap,html body #mainApp.wrap.mobile-menu-open,html body #mainApp.wrap.mobile-page-open{
   position:fixed!important;inset:0!important;z-index:3000!important;display:flex!important;flex-direction:column!important;
   align-items:stretch!important;justify-content:flex-start!important;gap:clamp(8px,2.2vw,13px)!important;
@@ -9262,7 +9285,7 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
   display:block!important;width:100%!important;max-width:100%!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important;
  }
  /* Persistent bottom navigation on BOTH the menu and every open page. */
- html body #mainApp>nav.tabs,html body #mainApp.mobile-menu-open>nav.tabs,html body #mainApp.mobile-page-open>nav.tabs{
+ html body #appShell .sidebar>nav.tabs,html body #appShell:has(#mainApp.mobile-menu-open) .sidebar>nav.tabs,html body #appShell:has(#mainApp.mobile-page-open) .sidebar>nav.tabs{
   display:flex!important;position:fixed!important;inset:auto 0 0 0!important;z-index:3100!important;order:9!important;
   flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
   gap:clamp(4px,1.5vw,8px)!important;width:100%!important;min-width:0!important;max-width:none!important;
@@ -9274,9 +9297,9 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
   box-shadow:0 -8px 28px rgba(0,10,25,.32)!important;backdrop-filter:blur(18px)!important;
   scrollbar-width:none!important;
  }
- html body #mainApp>nav.tabs::-webkit-scrollbar{display:none!important}
- html body #mainApp>nav.tabs:before{display:none!important;content:none!important}
- html body #mainApp>nav.tabs>.tab{
+ html body #appShell .sidebar>nav.tabs::-webkit-scrollbar{display:none!important}
+ html body #appShell .sidebar>nav.tabs:before{display:none!important;content:none!important}
+ html body #appShell .sidebar>nav.tabs>.tab{
   display:flex!important;position:relative!important;flex:1 0 clamp(65px,18vw,82px)!important;
   flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
   width:auto!important;min-width:clamp(65px,18vw,82px)!important;max-width:110px!important;min-height:54px!important;
@@ -9286,23 +9309,23 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
   font-family:inherit!important;font-size:clamp(9px,2.7vw,11px)!important;font-weight:800!important;
   line-height:1.25!important;white-space:normal!important;box-shadow:none!important;
  }
- html body #mainApp>nav.tabs>.tab:before{
+ html body #appShell .sidebar>nav.tabs>.tab:before{
   display:flex!important;flex:0 0 27px!important;align-items:center!important;justify-content:center!important;
   width:27px!important;height:27px!important;margin:0!important;padding:0!important;border:0!important;border-radius:9px!important;
   background:rgba(164,207,232,.13)!important;color:#d9f3ff!important;font-size:17px!important;line-height:1!important;
   box-shadow:none!important;
  }
- html body #mainApp>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
- html body #mainApp>nav.tabs>.tab.active{
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
+ html body #appShell .sidebar>nav.tabs>.tab.active{
   border-color:rgba(102,222,221,.35)!important;background:linear-gradient(145deg,rgba(41,174,184,.24),rgba(54,130,185,.2))!important;
   color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)!important;
  }
- html body #mainApp>nav.tabs>.tab.active:before{
+ html body #appShell .sidebar>nav.tabs>.tab.active:before{
   background:linear-gradient(145deg,#38c2bd,#2589c3)!important;color:#fff!important;
   box-shadow:0 3px 9px rgba(0,0,0,.2)!important;
  }
@@ -9311,7 +9334,7 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
 @media screen and (max-width:380px){
  html body #mainApp.wrap,html body #mainApp.wrap.mobile-menu-open,html body #mainApp.wrap.mobile-page-open{--m-pad:9px!important;gap:8px!important}
  html body #mainApp>.mobile-page-toolbar{min-height:108px!important}
- html body #mainApp>nav.tabs>.tab{flex-basis:64px!important;min-width:64px!important;font-size:9px!important}
+ html body #appShell .sidebar>nav.tabs>.tab{flex-basis:64px!important;min-width:64px!important;font-size:9px!important}
 }
 @media screen and (min-width:600px) and (max-width:900px){
  html body #mainApp.mobile-page-open .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -9323,12 +9346,12 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
 @keyframes wasteNavIconPulse{0%{box-shadow:0 0 0 0 rgba(68,218,222,.38)}70%{box-shadow:0 0 0 8px rgba(68,218,222,0)}100%{box-shadow:0 0 0 0 rgba(68,218,222,0)}}
 @keyframes wasteNavActiveGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(67,224,220,0))}50%{filter:drop-shadow(0 0 7px rgba(67,224,220,.65))}}
 @media screen and (max-width:900px),(pointer:coarse){
- html body #mainApp>nav.tabs>.tab{
+ html body #appShell .sidebar>nav.tabs>.tab{
   flex:1 0 clamp(66px,18vw,84px)!important;min-width:clamp(66px,18vw,84px)!important;
   gap:5px!important;padding:5px 3px!important;font-size:clamp(9px,2.7vw,11px)!important;
   overflow:visible!important;
  }
- html body #mainApp>nav.tabs>.tab:before{
+ html body #appShell .sidebar>nav.tabs>.tab:before{
   content:""!important;display:flex!important;align-items:center!important;justify-content:center!important;
   flex:0 0 clamp(39px,10.5vw,47px)!important;width:clamp(39px,10.5vw,47px)!important;
   height:clamp(39px,10.5vw,47px)!important;box-sizing:border-box!important;
@@ -9338,23 +9361,23 @@ html body>header.waste-app-header .waste-header-actions .waste-header-user-icon{
   line-height:1!important;box-shadow:inset 0 2px 5px rgba(255,255,255,.13),0 4px 10px rgba(0,0,0,.24)!important;
   animation:wasteNavIconFloat 3.8s ease-in-out infinite!important;
  }
- html body #mainApp>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}
- html body #mainApp>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
- html body #mainApp>nav.tabs>.tab.active:before{
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(1):before{content:"✚"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(2):before{content:"▤"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(3):before{content:"◫"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(4):before{content:"▥"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(5):before{content:"⚙"!important}
+ html body #appShell .sidebar>nav.tabs>.tab:nth-child(6):before{content:"♙"!important}
+ html body #appShell .sidebar>nav.tabs>.tab.active:before{
   border:2px solid #a8ffff!important;background:linear-gradient(145deg,#38cfc4,#167bb7)!important;
   color:#fff!important;transform:translateY(-5px) scale(1.08)!important;
   box-shadow:0 0 0 4px rgba(65,207,207,.14),0 5px 15px rgba(0,0,0,.28),inset 0 1px 5px rgba(255,255,255,.34)!important;
   animation:wasteNavIconPulse 2.2s ease-out infinite,wasteNavActiveGlow 2.8s ease-in-out infinite!important;
  }
- html body #mainApp>nav.tabs>.tab.active{color:#fff!important;font-weight:950!important}
- html body #mainApp>nav.tabs>.tab:active:before{transform:scale(.92)!important}
+ html body #appShell .sidebar>nav.tabs>.tab.active{color:#fff!important;font-weight:950!important}
+ html body #appShell .sidebar>nav.tabs>.tab:active:before{transform:scale(.92)!important}
 }
 @media (prefers-reduced-motion:reduce){
- html body #mainApp>nav.tabs>.tab:before,html body #mainApp>nav.tabs>.tab.active:before{animation:none!important}
+ html body #appShell .sidebar>nav.tabs>.tab:before,html body #appShell .sidebar>nav.tabs>.tab.active:before{animation:none!important}
 }
 </style>
 
@@ -9478,7 +9501,7 @@ html body:not(.waste-authenticated) #authGate{
 html,body{min-height:100%!important}
 html body:not(.waste-authenticated){background:#0b2038!important;background-image:none!important;overflow:hidden!important}
 html body:not(.waste-authenticated) #mainApp,
-html body:not(.waste-authenticated)>header.waste-app-header{
+#appShell:not([style*="display: block"]) .main>header.waste-app-header{
  display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
  position:absolute!important;left:-100000px!important
 }
